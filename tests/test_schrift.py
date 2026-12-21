@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import stat
@@ -879,7 +880,11 @@ class LoginTests(CliTestCase):
         sid = schrift._current_user_sid(system32)
         dacl = schrift.read_sddl(system32, path)
         self.assertTrue(dacl.startswith("D:P"), dacl)
-        self.assertEqual(dacl[dacl.index("(") :], "(A;;FA;;;" + sid + ")")
+        aces = re.findall(r"\(([^)]*)\)", dacl)
+        self.assertEqual(len(aces), 1, dacl)
+        fields = aces[0].split(";")
+        self.assertEqual(fields[:5], ["A", "", "FA", "", ""], dacl)
+        self.assertEqual(schrift.sid_bytes(fields[5]), schrift.sid_bytes(sid), dacl)
 
     @unittest.skipUnless(os.name == "nt", "Windows ACL")
     def test_windows_new_file_in_open_folder_is_owner_only(self):
@@ -897,6 +902,30 @@ class LoginTests(CliTestCase):
         code, _, err = self.login()
         self.assertEqual(code, 0, err)
         self.assertOwnerOnly(self.config)
+
+    @unittest.skipUnless(os.name == "nt", "Windows ACL")
+    def test_windows_acl_check_accepts_the_owner_written_as_an_alias(self):
+        # The built-in Administrator (RID 500, the GitHub Windows runner's account) comes back from icacls as "LA".
+        import ctypes
+        from ctypes import wintypes
+
+        convert = ctypes.WinDLL("advapi32").ConvertSidToStringSidW
+        convert.argtypes = [ctypes.c_char_p, ctypes.POINTER(wintypes.LPWSTR)]
+        convert.restype = wintypes.BOOL
+        text = wintypes.LPWSTR()
+        self.assertTrue(convert(schrift.sid_bytes("LA"), ctypes.byref(text)))
+        administrator = text.value
+        ctypes.WinDLL("kernel32").LocalFree(ctypes.cast(text, ctypes.c_void_p))
+        folder = os.path.dirname(self.config)
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, "owner.tmp")
+        with mock.patch.object(schrift, "_current_user_sid", return_value=administrator):
+            os.close(schrift._create_private_file(path))
+        system32, _ = self.windows_tools()
+        self.assertIn("(A;;FA;;;LA)", schrift.read_sddl(system32, path))
+        self.assertTrue(schrift._acl_is_owner_only(system32, path, administrator))
+        self.assertFalse(schrift._acl_is_owner_only(system32, path, "S-1-5-32-545"))
+        os.remove(path)
 
     @unittest.skipUnless(os.name == "nt", "Windows ACL")
     def test_windows_unconfirmed_acl_stores_nothing(self):

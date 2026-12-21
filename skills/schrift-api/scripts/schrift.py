@@ -30,7 +30,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-VERSION = "1.4.2"
+VERSION = "1.6.4"
 USER_AGENT = "schrift-agent-skill/" + VERSION
 DEFAULT_TIMEOUT = 100
 CHECK_PATH = "External/Documents/Tasks"
@@ -407,15 +407,44 @@ def read_sddl(system32, path):
     return match.group(0)
 
 
+def sid_bytes(text):
+    """Binary form of a SID written as S-1-... or as an SDDL alias (LA, BA, SY): the same account compares equal."""
+    import ctypes
+    from ctypes import wintypes
+
+    advapi = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    convert = advapi.ConvertStringSidToSidW
+    convert.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+    convert.restype = wintypes.BOOL
+    advapi.GetLengthSid.argtypes = [ctypes.c_void_p]
+    advapi.GetLengthSid.restype = wintypes.DWORD
+    kernel.LocalFree.argtypes = [ctypes.c_void_p]
+    sid = ctypes.c_void_p()
+    if not convert(text, ctypes.byref(sid)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        return ctypes.string_at(sid, advapi.GetLengthSid(sid))
+    finally:
+        kernel.LocalFree(sid)
+
+
 def _acl_is_owner_only(system32, path, sid):
     dacl = read_sddl(system32, path)
     flags = dacl[2 : dacl.index("(")]
     aces = re.findall(r"\(([^)]*)\)", dacl)
     if "P" not in flags or not aces:
         return False
+    owner = sid_bytes(sid)
     for ace in aces:
         fields = ace.split(";")
-        if len(fields) < 6 or fields[0] != "A" or fields[5] != sid:
+        if len(fields) < 6 or fields[0] != "A":
+            return False
+        # icacls writes well-known accounts as aliases, e.g. LA for the built-in Administrator the CI runner uses.
+        try:
+            if sid_bytes(fields[5]) != owner:
+                return False
+        except OSError:
             return False
     return True
 
