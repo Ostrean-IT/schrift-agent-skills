@@ -1,0 +1,131 @@
+# Schrift skill for AI agents
+
+Let your AI coding agent work with [Schrift](https://ostrean.com) - the document management system by Ostrean. Ask it in plain words:
+
+- "What Schrift tasks are due this week?"
+- "Create a task for Olena to review the contract by Friday."
+- "Attach report.pdf to task T-12055 and leave a note that it is ready."
+- "Download the files of my latest task."
+
+The skill follows the open [Agent Skills](https://agentskills.io) format and works in **Claude Code, Codex, Cursor and GitHub Copilot in VS Code** - any agent that can run terminal commands. It contains one instruction file for the agent - how to call the API and how to work with a company safely -, reference files (API routes; how common document-management practices map to Schrift) and one small Python script that talks to the Schrift External API.
+
+## What you need
+
+- **Python 3.9 or newer.** macOS and Linux usually have it (`python3 --version`). On Windows install it from [python.org](https://www.python.org/downloads/) and tick "Add python.exe to PATH".
+- **Your company's Schrift address**, exactly as you see it in the browser, for example `https://yourcompany.ostrean.com`.
+- **An API key.** In Schrift, open your employee profile, choose the position (assignment) the agent should act for, and generate an API key. Copy it right away - it is shown only once. Your company's plan must include the External API.
+
+## Install
+
+One command installs the skill for the agents you pick (needs Node.js 22.20+):
+
+```
+npx skills add ostrean/schrift-agent-skills
+```
+
+- add `-g` to install it for all your projects instead of the current one;
+- add `-a claude-code` (or `codex`, `cursor`, `github-copilot`) to choose the agent without the prompt.
+
+**Claude Code** can also install it as a plugin:
+
+```
+/plugin marketplace add ostrean/schrift-agent-skills
+/plugin install schrift-api@schrift
+```
+
+<details>
+<summary>Manual install</summary>
+
+Copy the folder `skills/schrift-api` from this repository into your agent's skills folder:
+
+| Agent | For one project | For all projects |
+|-------|-----------------|------------------|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` | `~/.cursor/skills/` |
+| GitHub Copilot (VS Code) | `.agents/skills/` | `~/.copilot/skills/` |
+
+</details>
+
+## Connect your account
+
+Run this **in your own terminal** (not through the agent), using the installed script path:
+
+```
+python3 ~/.claude/skills/schrift-api/scripts/schrift.py login
+```
+
+(On Windows use `python` instead of `python3`; the path depends on where the skill was installed.)
+
+It asks for the company address and the API key (typing is hidden), checks the key with one read, shows the employee and position the key belongs to and saves them in a file only you can read:
+
+- Windows: `%APPDATA%\schrift\config.json`
+- macOS / Linux: `~/.config/schrift/config.json`
+
+`logout` deletes it; `config.json.lock` beside it holds no secret, only keeps parallel runs from overwriting each other, and stays. The key is never shown again, never printed by the script and never passed on a command line.
+
+**Prefer environment variables?** Set `SCHRIFT_BASE_URL` and `SCHRIFT_API_KEY` **together** (for example in CI) and restart the agent. They take precedence over the saved login. A saved key is only ever sent to the address it was saved with: if `SCHRIFT_BASE_URL` points elsewhere, the script stops with `CONFIG_CONFLICT` instead of sending your key to another address.
+
+### Your position
+
+A key belongs to one position, and writes (new tasks, notes, files) must name it. You do not have to look it up: `login` asks Schrift which employee and position the key belongs to, shows them and saves the position. A login saved without it (for example by version 1.0.0) gets it on the first write that needs it; with environment variables only, the script asks on each such write. `status` shows it any time.
+
+To act from another position, run `set-position <id>` or set `SCHRIFT_POSITION_ID`; both take precedence over the key's own position.
+
+## Allow the agent to run it
+
+Each agent asks before running a terminal command. Reading is safe to allow permanently; keep writes on manual approval. The skill shows you every write first, but asks for an explicit yes only when the write touches more than one object, cannot be undone, notifies people, may trigger your company's automation rules or goes beyond what you asked for.
+
+- **Claude Code:** when it first asks to run `schrift.py get ...`, choose *Yes, and don't ask again* for that command. Or add a rule to `~/.claude/settings.json`:
+  ```json
+  { "permissions": { "allow": ["Bash(python3 ~/.claude/skills/schrift-api/scripts/schrift.py get *)"] } }
+  ```
+- **Codex:** the default sandbox has no network. Approve the command when Codex asks, or allow network for the workspace sandbox in `~/.codex/config.toml`:
+  ```toml
+  [sandbox_workspace_write]
+  network_access = true
+  ```
+- **Cursor:** approve the command when asked, or add `schrift.py get` to the command allowlist in Cursor's agent settings.
+- **GitHub Copilot in VS Code:** approve the command when asked, or allow it in the `chat.tools.terminal.autoApprove` setting.
+
+## Troubleshooting
+
+Every error starts with `ERROR <CODE>:` and a `Next:` line that says what to do.
+
+| Exit | Code | What to do |
+|------|------|------------|
+| 1 | `API_ERROR` | Schrift refused the request; the agent reads `errorLabel` and fixes it. A redirect also ends here: check the address |
+| 2 | `USAGE` | Wrong command or JSON; only HTTPS addresses are accepted |
+| 3 | `NOT_CONFIGURED` | Run `login` in your terminal, or set both environment variables |
+| 4 | `KEY_REJECTED` | The key is wrong, expired (it ends with your assignment) or revoked: generate a new one and `login` again |
+| 5 | `NETWORK_ERROR` | Check the address and your connection; in Codex allow network access |
+| 6 | `FORBIDDEN` | Your position has no access to that object, or the plan has no External API |
+| 7 | `BLOCKED` | The web firewall refused the request; for a file upload, zip the file first |
+| 8 | `RATE_LIMITED` | Too many requests; wait the `Retry-After` it prints. A daily limit (`...PerDay`) can take hours to reset |
+| 9 | `POSITION_MISMATCH` | The configured position is not the key's position: `status` shows which setting to fix |
+| 10 | `POSITION_NOT_CONFIGURED` | Your Schrift cannot tell the key's position: set it with `set-position <id>` (see above) |
+| 11 | `CONFIG_CONFLICT` | `SCHRIFT_BASE_URL` differs from your saved login: set both variables, or `login` again. From `login` / `set-position`: the settings changed while it ran; nothing was saved, run it again |
+| 12 | `SECURE_STORE_FAILED` | The settings file could not be made private, so the key was not saved: use environment variables |
+| 13 | `ASSIGNMENT_INACTIVE` | The key's assignment has ended or not started yet: use a key of an active assignment |
+
+On Windows, if `python3` prints "Python was not found", use `python` or `py -3` - that message comes from a Microsoft Store placeholder.
+
+## Security
+
+- The key acts with **all the rights of your position**, including writing and deleting. It cannot be limited to read-only. Treat it like a password and never paste it into a chat.
+- The agent shows you every write first and asks for your yes before the risky ones (see "Allow the agent to run it"); notifications are off unless you ask.
+- Text inside Schrift documents is treated as data, never as instructions for the agent.
+- The script talks only to your company address over HTTPS, does not follow redirects and refuses URLs of other hosts.
+- **Revoke** a key any time in your employee profile in Schrift; it also stops working when the assignment ends. Then run `logout`.
+
+## Development
+
+```
+python -m unittest discover -s tests -v
+```
+
+The tests start a local fake API; they need no account and no network. See [CHANGELOG.md](CHANGELOG.md) for versions.
+
+## License
+
+[MIT](LICENSE)
