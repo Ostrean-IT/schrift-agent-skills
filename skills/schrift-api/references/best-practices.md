@@ -4,7 +4,7 @@ Pointers for an agent that helps a company with its document work. Each one says
 
 Form of each pointer: the practice in general words → **In Schrift:** concepts, settings, limits → **See:** where to look (an API route of this skill, an operation name from the API documentation - its method and route are in [endpoints.md](endpoints.md), "Operation names" - or the web app) → **When not to use and what to ask.** "(no same-named concept)" marks a practice Schrift has no concept of that name for.
 
-Many settings named here (templates, routes, automation rules) are made in the Schrift web app, not through the External API; for them the agent explains and the user acts. The Schrift help center (https://help-ua.ostrean.com) describes the web app.
+Many settings named here (templates, routes) are made in the Schrift web app, not through the External API; for them the agent explains and the user acts. Automation rules can be made both in the web app and through the API ("Операції API", section "Правила автоматизації"). The Schrift help center (https://help-ua.ostrean.com) describes the web app.
 
 ## P0. Guard: a general request does not permit changing what works
 
