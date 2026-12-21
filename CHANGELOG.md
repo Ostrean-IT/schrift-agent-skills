@@ -1,5 +1,71 @@
 # Changelog
 
+## 1.6.4 - 2026-12-21
+
+The API key is saved on Windows under the built-in Administrator account too.
+
+- `login` on Windows: the check that the settings file is readable only by you compared the account names as text, and `icacls` writes the built-in Administrator (the account of GitHub's Windows runners and of some company computers) as `LA` instead of its full SID, so the key was not saved (`SECURE_STORE_FAILED`, "the file ACL grants access to someone else"). Accounts are now compared as Windows SIDs; the file still has to carry one protected entry for you alone.
+- CI: Python 3.9 runs on `ubuntu-24.04`, since `ubuntu-latest` no longer offers it.
+
+## 1.6.3 - 2026-12-21
+
+The first reply follows the goal and then the number of solutions; the skill turns on for Schrift questions that do not name Schrift; the daily email about today's tasks is the built-in repeat for overdue tasks.
+
+- "First reply: the goal, then the number of solutions" (renamed from "First reply: ask the goal before you answer"): when the goal is not clear or can be read two ways, the first reply still asks it with lettered options. Once the goal is clear, the number of solutions that serve it shapes the reply: one, or two small ones - at once; two big ones - the first now, the second as the next step; three or more - lettered options and "which one shall we look at, or one by one?". Details of the third level - where else a setting acts, what happens to what was already sent - only on request.
+- "How to answer", step 7: naming a setting, say whether it is a default for new items only or also changes what was already sent.
+- `references/goals.md`: the question "can it remind people by itself if they do not sign for a long time?" with three goals - every signer by the deadline, one person about one document on a chosen day (a reminder on the task, the person to remind can be someone else), or withdrawing the document from signing when the deadline passes.
+- `references/goals/control.md`, "Staying on top": a deadline in days in a plan or template row gets its date by itself when the row is sent, by the button or by auto-sending.
+- Description: use it also when the person asks about what Schrift does - signing, keys, the mobile app, documents, tasks, reminders, settings - without naming Schrift ("can I sign from my phone?"). In a test dialogue the skill was not loaded for that question and the agent promised a signing method the skill rules out.
+- `references/goals/control.md`, `references/goals/signing.md` and `references/goals/notifications.md`: the daily email about today's tasks counts tasks due by the end of today, overdue ones included, so it reminds again every day while a task is overdue; it goes only to someone active in the company within the last day. In a test dialogue the agent dropped this email as useless for late signers.
+- "First reply" and "How to answer", steps 2 and 7: the scope of a change - only new items, or also those already created or sent - is said in one short sentence whenever the reply tells the person to change a setting, a template or a rule, and stays when the reply is shortened; an unchecked scope is said to be unchecked. Before, the first section left it for a follow-up question.
+- `references/goals/signing.md`: a block "Sign from the phone in the mobile app" in "Signing itself" - how to sign in the app, which keys work there, and that a cloud key confirmed on the phone is web signing; the goal "sign from the phone" in `references/goals.md`, "Work from my phone" in `references/goals/notifications.md` and the web key block lead to it.
+
+## 1.6.2 - 2026-12-19
+
+Goal catalog corrected by the product owner's answers on the help center (17.12.2026).
+
+- Signing: no ban on several files, enveloped formats or ASiC with a cloud key; four Ukrainian cloud providers (with "АЦСК Україна"), European ones coming; a facsimile is an electronic signature too, higher levels need a qualified certificate; the mobile app signs with keys of Ukrainian and European issuers; "Стадія передпогодження" is "Рев'ю".
+- Tariffs: Schrift Encryption from Pro, priced per user; a second organization from Pro; Enterprise on the client's server by separate agreement, requested by "Відправити запит".
+- Names as in the interface: role "Зовнішні комунікації", "Email сповіщення", "Пропонувати доступ робочій групі до нової події", "Створити документ по email".
+- Who can: "Направити документ" - anyone with the right to act on the document; ending an acting or referent assignment early - a staff employee or an administrator; mandatory 2FA - anyone allowed to change company settings; spam - the role "Зовнішні комунікації".
+- Other: tags are the folders (no "document in a folder"); a chat without a topic is one per set of participants; push is switched off in the phone or browser settings; the call position is picked from assignments; Teams may need Microsoft 365 administrator consent; subordination settings explained; a task is created on the basis of an e-mail.
+- Source rule: the help center and the API stay first, except one help statement a goal block marks outdated by a dated product-owner correction; a contradiction from the API documentation or an API answer is checked, an unresolved one is said as uncertain. The help's "no chats without a topic" line is marked outdated.
+
+## 1.6.1 - 2026-12-17
+
+The first-reply rule is stronger: on a test with cold clients, 1.6.0 still answered most short questions with steps.
+
+- The section is now the first one in the skill, renamed "First reply: ask the goal before you answer", and the description says it too.
+- Any short message counts, whatever word it starts with: "where do I put ...", "is there ...", "why do I have ...", "make me a list of ...". The first reply also must not ask about details ("which document", "to whom").
+- One example of a whole first reply.
+- Narrower exceptions: the stated purpose must leave exactly one goal - a reason about a person or a preference is not a result; "all", "a list of", "every" is not one object.
+- A check before sending the first reply. `status` - to see whether the key works - stays allowed in the first reply.
+
+## 1.6.0 - 2026-12-17
+
+Find out the goal before answering a short question.
+
+- New section "First reply to a short question": to "can I ...", "how do I ...", "do X" without a stated result, the first reply is one line on the substance (yes, no, it exists; without a key - that the company's data is not visible) and one question "what do you want to get in the end?" with two or three goals, lettered, with a recommendation. Until the person answers - no steps, no instructions for every option, no reading of the company's data. Without the question, with "I understand it as: ..." and straight to work, only when the person wrote what the result is for, named one object and one action on it, or asked to just do it or keep it short.
+- "How to answer": the first sentence is still the answer; the question about the goal comes second and last, instead of "never open with a question back". Offering capabilities and ways ("Questions about how to do something", "Before you propose anything") now comes after the goal is known; reading the company's data comes after the person's answer.
+- `references/goals.md` opens with "One question - several goals": 22 frequent short questions, each with two or three different goals and links to their blocks.
+
+## 1.5.0 - 2026-12-17
+
+Goals behind client questions across the whole help center.
+
+- `references/goals.md` is now a table of contents: 244 goals from all 83 help center articles, each as the client's short question and the goal behind it, in blocks by topic. The details - capabilities, how each is switched on, who can, the tariff where the help names it, the article - are in seven section files under `references/goals/`: signing and approval; documents and templates; counterparties and exchange; people, roles and absence; tasks, control and analytics; notifications and messages; loading data and integrations. The agent reads only the block it needs.
+- A goal that is a business process links to its practice in `best-practices.md` instead of repeating it.
+- What the help center does not describe is marked "not described in the help": the agent checks before it says yes or no.
+- Automation rules through the API can be deleted (rule, step, action): for good, a key "Для ШІ" needs "Дозволити ШІ незворотні дії"; deactivation keeps the rule, and neither keeps its open rows on documents - the agent counts them first. A nudge to the signer no longer promises a push or an e-mail within an hour: both follow the signer's own notification settings.
+
+## 1.4.3 - 2026-12-17
+
+Search the API before saying no, an explicit yes, no promise of what was not checked.
+
+- "How do I..." questions: before saying that something cannot be done through the API, the agent searches the OpenAPI file of the API documentation (its public address is now in the skill; if it does not open, the agent says it could not check the API) by the object of the question and by the action, reading the summary and description of every path that names the object (the API names a part of an object in its own words, not the web app's; one path carries several methods, each with its own summary), and answering for each setting separately; it names the route it found, or says it did not find it in the API - never that it cannot be done.
+- Safety rules: a yes is an explicit agreement; a question back, even with an obvious answer, is not a yes - the agent answers it and asks again.
+- "Check before you state": "it will work", "it comes back as it was", "it fills in by itself" only about what was checked in the help center or the API documentation for this very case; otherwise "I did not find it - let's check", with how to check.
+
 ## 1.4.2 - 2026-12-17
 
 The goal behind the question, the point in bold, only what was checked.
