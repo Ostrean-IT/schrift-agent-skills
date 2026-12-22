@@ -174,6 +174,7 @@ Error answers carry `errorLabel` in the form `Exceptions.<Name>`. Frequent ones:
 | errorLabel / text | Meaning |
 |-------------------|---------|
 | `Couldn't Set Current Position` | The position in the body is not the key's position (script exit 9) |
+| `Exceptions.ApiKeyReadOnly` (HTTP 422) | The key is read-only: no write passes through it; a key without that mark, or a person in the web app, makes the change |
 | `Exceptions.NotActivePosition` | A target position is deactivated; leave it out |
 | `Exceptions.OnlyDocumentExecutorManageMainFile` | A main file (`Type` 0) on a task; use `Type` 1 |
 | `Exceptions.CannotAccessToFile` | `MainFileId` is not the current main version |

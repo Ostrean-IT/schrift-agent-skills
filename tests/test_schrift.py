@@ -1261,6 +1261,194 @@ class PositionTests(CliTestCase):
         self.assertIn("NOT active", out)
 
 
+class WorkspaceTests(CliTestCase):
+    def workspace_file(self, config=None):
+        path = config or self.config
+        return path[:-5] + ".workspace.json" if path.endswith(".json") else path + ".workspace"
+
+    def saved_workspace(self, company="", config=None):
+        with open(self.workspace_file(config), encoding="utf-8") as handle:
+            return json.load(handle)["companies"].get(company)
+
+    def login_to(self, api, config=None):
+        os.makedirs(os.path.dirname(config or self.config), mode=0o700, exist_ok=True)
+        with open(config or self.config, "w", encoding="utf-8") as handle:
+            json.dump({"base_url": api.origin, "api_key": KEY}, handle)
+
+    def test_set_and_show_without_a_key(self):
+        folder = os.path.join(self.temp, "work")
+        os.makedirs(folder)
+        code, out, err = self.run_cli("workspace", "set", "files", "--folder", folder)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.saved_workspace(), {"mode": "files", "folder": os.path.abspath(folder)})
+        self.assertFalse(os.path.exists(self.config))
+        code, out, err = self.run_cli("workspace")
+        self.assertEqual(code, 0, err)
+        self.assertIn("Company: no company address", out.splitlines())
+        self.assertIn("Workspace: files", out.splitlines())
+        self.assertIn("Folder: " + os.path.abspath(folder), out)
+
+    def test_set_keeps_earlier_options_and_changes_only_the_mode(self):
+        self.assertEqual(self.run_cli("workspace", "set", "schrift", "--document-type", "12", "--journal", "7")[0], 0)
+        self.assertEqual(self.run_cli("workspace", "set", "none")[0], 0)
+        self.assertEqual(self.saved_workspace(), {"mode": "none", "document_type": 12, "journal": 7})
+
+    def test_wrong_arguments_are_usage_errors_and_save_nothing(self):
+        for args in (
+            ("workspace", "set", "cloud"),
+            ("workspace", "set"),
+            ("workspace", "clear", "files"),
+            ("workspace", "set", "files", "--folder", os.path.join(self.temp, "missing")),
+            ("workspace", "set", "schrift", "--document-type", "x"),
+            ("workspace", "--journal", "3"),
+        ):
+            self.assertError(self.run_cli(*args), "USAGE", 2)
+        self.assertFalse(os.path.exists(self.workspace_file()))
+
+    def test_the_login_file_is_never_touched(self):
+        self.login_to(self.api)
+        with open(self.config, encoding="utf-8") as handle:
+            login = json.load(handle)
+        self.assertEqual(self.run_cli("workspace", "set", "schrift")[0], 0)
+        with open(self.config, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle), login)
+        self.assertNotIn(KEY, json.dumps(self.saved_workspace(self.api.origin)))
+        self.assertEqual(self.run_cli("logout")[0], 0)
+        self.assertEqual(self.saved_workspace(self.api.origin), {"mode": "schrift"})
+
+    def test_a_new_login_to_the_same_company_keeps_the_choice(self):
+        folder = os.path.abspath(os.path.join(self.temp, "a-work"))
+        os.makedirs(folder)
+        self.login_to(self.api)
+        self.assertEqual(self.run_cli("workspace", "set", "files", "--folder", folder)[0], 0)
+        self.assertEqual(self.run_cli("logout")[0], 0)
+        self.assertIn("Workspace: not set", self.run_cli("workspace")[1].splitlines())
+        self.login_to(self.api)
+        out = self.run_cli("workspace")[1].splitlines()
+        self.assertIn("Company: " + self.api.origin, out)
+        self.assertIn("Workspace: files", out)
+        self.assertIn("Folder: " + folder, out)
+
+    def test_another_company_never_sees_the_choice_of_the_first(self):
+        folder = os.path.abspath(os.path.join(self.temp, "a-work"))
+        os.makedirs(folder)
+        self.login_to(self.api)
+        self.assertEqual(self.run_cli("workspace", "set", "files", "--folder", folder, "--journal", "7")[0], 0)
+        self.assertEqual(self.run_cli("logout")[0], 0)
+        self.login_to(self.other)
+        self.key_assignment(position=321, api=self.other)
+        code, out, err = self.run_cli("status")
+        self.assertEqual(code, 0, err)
+        self.assertIn("Workspace: not set - for " + self.other.origin, out.splitlines())
+        self.assertNotIn(folder, out)
+        out = self.run_cli("workspace")[1]
+        self.assertNotIn(folder, out)
+        self.assertNotIn("Journal: 7", out)
+        self.assertEqual(self.run_cli("workspace", "set", "none")[0], 0)
+        self.assertEqual(self.saved_workspace(self.api.origin), {"mode": "files", "folder": folder, "journal": 7})
+        self.assertEqual(self.saved_workspace(self.other.origin), {"mode": "none"})
+
+    def test_the_environment_address_decides_the_company(self):
+        self.login_to(self.api)
+        self.assertEqual(self.run_cli("workspace", "set", "schrift", "--journal", "7")[0], 0)
+        self.use_env_pair(origin=self.other.origin)
+        out = self.run_cli("workspace")[1].splitlines()
+        self.assertIn("Company: " + self.other.origin, out)
+        self.assertIn("Workspace: not set", out)
+
+    def test_two_profiles_in_one_folder_keep_separate_choices(self):
+        folder = os.path.dirname(self.config)
+        for first, second in ((self.config, os.path.join(folder, "b.json")),
+                              (os.path.join(folder, "schrift.work"), os.path.join(folder, "schrift.home")),
+                              (os.path.join(folder, "work.json"), os.path.join(folder, "work")),
+                              (os.path.join(folder, "case.json"), os.path.join(folder, "case.JSON"))):
+            if os.path.normcase(first) == os.path.normcase(second):
+                continue  # one file on a case-insensitive system
+            self.login_to(self.api, first)
+            self.login_to(self.api, second)
+            self.env["SCHRIFT_CONFIG"] = first
+            self.assertEqual(self.run_cli("workspace", "set", "schrift", "--journal", "7")[0], 0)
+            self.env["SCHRIFT_CONFIG"] = second
+            self.assertEqual(self.run_cli("workspace", "set", "none")[0], 0)
+            self.assertNotEqual(self.workspace_file(first), self.workspace_file(second))
+            self.assertEqual(self.saved_workspace(self.api.origin, first), {"mode": "schrift", "journal": 7})
+            self.assertEqual(self.saved_workspace(self.api.origin, second), {"mode": "none"})
+
+    def test_a_broken_file_is_reported_and_rewritten_by_set(self):
+        os.makedirs(os.path.dirname(self.config), mode=0o700, exist_ok=True)
+        for broken in ("{broken", '{"mode": "files"}', '{"companies": {"": {"mode": "cloud"}}}'):
+            with open(self.workspace_file(), "w", encoding="utf-8") as handle:
+                handle.write(broken)
+            self.assertError(self.run_cli("workspace"), "USAGE", 2)
+        self.assertEqual(self.run_cli("workspace", "set", "files")[0], 0)
+        self.assertEqual(self.saved_workspace(), {"mode": "files"})
+
+    def test_status_shows_the_workspace_with_and_without_a_key(self):
+        code, out, _ = self.run_cli("status")
+        self.assertEqual(code, 3)
+        self.assertIn("Workspace: not set - for no company address", out)
+        self.assertEqual(self.run_cli("workspace", "set", "none")[0], 0)
+        code, out, _ = self.run_cli("status")
+        self.assertEqual(code, 3)
+        self.assertIn("Workspace: none - for no company address", out)
+        self.login_to(self.api)
+        self.key_assignment(position=321)
+        code, out, err = self.run_cli("status")
+        self.assertEqual(code, 0, err)
+        self.assertIn("Workspace: not set - for " + self.api.origin, out)
+        folder = os.path.abspath(os.path.join(self.temp, "work"))
+        os.makedirs(folder)
+        self.assertEqual(self.run_cli("workspace", "set", "files", "--folder", folder)[0], 0)
+        notes = os.path.join(folder, "schrift-ai", schrift.workspace_subfolder(self.api.origin))
+        self.assertIn("Workspace: files (" + notes + ") - for " + self.api.origin, self.run_cli("status")[1].splitlines())
+        self.assertEqual(self.run_cli("workspace", "set", "none")[0], 0)
+        self.assertIn("Workspace: none - for " + self.api.origin, self.run_cli("status")[1].splitlines())
+
+
+    def test_each_company_has_its_own_folder_name(self):
+        self.assertEqual(schrift.workspace_subfolder(""), "no-company")
+        self.assertEqual(schrift.workspace_subfolder("https://company-a.ostrean.com"), "company-a.ostrean.com")
+        names = [
+            schrift.workspace_subfolder(schrift.normalize_origin(address))
+            for address in ("company-a.ostrean.com", "company-b.ostrean.com", "https://company-a.ostrean.com:8443",
+                            "http://localhost:8443", "http://localhost", "http://[::1]:8443",
+                            "https://акме.com", "https://темп.com", "https://акме.com:8443")
+        ] + [schrift.workspace_subfolder("")]
+        self.assertEqual(len(set(names)), len(names), names)
+        for name in names:
+            self.assertRegex(name, r"^[a-z0-9._-]+$")
+
+    def test_two_companies_in_one_working_folder_never_share_notes(self):
+        folder = os.path.abspath(os.path.join(self.temp, "consulting"))
+        os.makedirs(folder)
+        notes = {}
+        for api in (self.api, self.other):
+            self.login_to(api)
+            self.assertEqual(self.run_cli("workspace", "set", "files", "--folder", folder)[0], 0)
+            out = self.run_cli("workspace")[1].splitlines()
+            notes[api.origin] = os.path.join(folder, "schrift-ai", schrift.workspace_subfolder(api.origin))
+            self.assertIn("Notes: " + notes[api.origin], out)
+        first, second = notes[self.api.origin], notes[self.other.origin]
+        self.assertNotEqual(os.path.normcase(first), os.path.normcase(second))
+        self.assertNotEqual(os.path.dirname(first), first)
+        self.assertEqual(os.path.dirname(first), os.path.dirname(second))  # siblings: neither holds the other
+        self.login_to(self.api)
+        self.assertIn("Notes: " + first, self.run_cli("workspace")[1].splitlines())
+        self.assertNotIn(second, self.run_cli("workspace")[1])
+
+    def test_a_choice_that_cannot_be_saved_points_to_this_companys_folder(self):
+        self.login_to(self.api)
+        with mock.patch.object(schrift, "save_file", side_effect=schrift.SchriftError("SECURE_STORE_FAILED", "denied")):
+            code, out, err = self.run_inprocess(["workspace", "set", "none"])
+        self.assertNotEqual(code, 0)
+        self.assertIn(os.path.join("schrift-ai", schrift.workspace_subfolder(self.api.origin)), err)
+        self.assertNotIn("schrift-ai/settings.md", err)
+
+    def test_notes_without_a_company_or_folder(self):
+        out = self.run_cli("workspace")[1].splitlines()
+        self.assertIn("Notes: " + os.path.join("schrift-ai", "no-company") + os.sep + " in the working folder", out)
+
+
 class ReleaseVersionTests(unittest.TestCase):
     def test_every_published_version_is_the_script_version(self):
         def read(*parts):

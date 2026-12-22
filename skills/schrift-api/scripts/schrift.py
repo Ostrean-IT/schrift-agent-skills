@@ -30,7 +30,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-VERSION = "1.6.5"
+VERSION = "1.7.0"
 USER_AGENT = "schrift-agent-skill/" + VERSION
 DEFAULT_TIMEOUT = 100
 CHECK_PATH = "External/Documents/Tasks"
@@ -449,8 +449,8 @@ def _acl_is_owner_only(system32, path, sid):
     return True
 
 
-def save_file(data):
-    path = config_path()
+def save_file(data, path=None):
+    path = path or config_path()
     folder = os.path.dirname(path)
     content = json.dumps(data, indent=2).encode("utf-8")
     temp = os.path.join(folder, "." + os.path.basename(path) + "." + uuid.uuid4().hex + ".tmp")
@@ -487,6 +487,95 @@ def save_file(data):
             "Could not create a settings file readable only by you (" + str(error) + ").",
         )
     return path
+
+
+# ---------------------------------------------------------------- workspace choice
+
+WORKSPACE_MODES = ("none", "files", "schrift")
+
+
+def workspace_path():
+    """One choice file per settings profile, beside it and named after it; it never holds the key."""
+    path = config_path()
+    # One file per profile and no two profiles on one file: "work.json" -> "work.workspace.json", "work" -> "work.workspace".
+    if path.endswith(".json"):  # case-sensitive, or "work.JSON" would share the file of "work.json"
+        return path[:-5] + ".workspace.json"
+    return path + ".workspace"
+
+
+def workspace_company():
+    """The company the script talks to now, the same address 'status' shows; '' when no address is configured."""
+    return resolve_settings(require_key=False).origin or ""
+
+
+def _workspace_file():
+    """Return the whole per-profile file: {"companies": {address: choice}}; raise USAGE when it cannot be read."""
+    path = workspace_path()
+    if not os.path.exists(path):
+        return {"companies": {}}
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        data = None
+    companies = data.get("companies") if isinstance(data, dict) else None
+    if not isinstance(companies, dict) or not all(
+        isinstance(item, dict) and item.get("mode") in WORKSPACE_MODES for item in companies.values()
+    ):
+        raise SchriftError(
+            "USAGE",
+            "The workspace file " + path + " cannot be read or is not valid.",
+            "Ask the user which mode to keep, then run 'schrift.py workspace set <none|files|schrift>' to rewrite it.",
+        )
+    return data
+
+
+def load_workspace(company):
+    """Return the choice saved for this company of this profile, None when there is none."""
+    return _workspace_file()["companies"].get(company)
+
+
+def describe_company(company):
+    return company or "no company address"
+
+
+def workspace_subfolder(company):
+    """The company's own folder inside schrift-ai/, so two companies in one working folder share no file."""
+    if not company:
+        return "no-company"
+    scheme, rest = company.split("://", 1)
+    # A non-Latin label becomes its punycode form, as a browser shows it, so two such addresses never share a name.
+    if not rest.isascii():
+        host, sep, port = rest.partition(":")  # not an IPv6 literal, so ":" can only start the port
+        labels = [label if label.isascii() else "xn--" + label.encode("punycode").decode("ascii") for label in host.split(".")]
+        rest = ".".join(labels) + sep + port
+    # Port and IPv6 brackets -> characters every file system accepts; a host name never holds "_".
+    name = re.sub(r"[^a-z0-9.-]", "_", rest)
+    return name if scheme == "https" else scheme + "_" + name
+
+
+def workspace_notes(company, folder=None):
+    """Where the notes, index and archives of this company live."""
+    relative = os.path.join("schrift-ai", workspace_subfolder(company))
+    if folder:
+        return os.path.join(folder, relative)
+    return relative + os.sep + " in the working folder"
+
+
+def describe_workspace(data, company):
+    text = data["mode"]
+    # Earlier options stay stored for a later switch back; only files mode uses the folder.
+    if data["mode"] == "files" and data.get("folder"):
+        text += " (" + workspace_notes(company, data["folder"]) + ")"
+    return text
+
+
+def _workspace_status_line(company):
+    try:
+        data = load_workspace(company)
+    except SchriftError:
+        return "Workspace: unreadable - " + workspace_path() + "; 'workspace set <mode>' rewrites it"
+    return "Workspace: " + (describe_workspace(data, company) if data else "not set") + " - for " + describe_company(company)
 
 
 def _try_lock(descriptor):
@@ -934,6 +1023,7 @@ def cmd_status(args):
         out("Position: " + str(settings.position) + " (" + settings.position_source + ")")
     else:
         out("Position: not saved - writes that need CurrentPositionId read the key's own position first")
+    out(_workspace_status_line(settings.origin or ""))
     if not settings.key:
         raise SchriftError("NOT_CONFIGURED", "No API key is configured.")
     _check(settings, args.timeout)
@@ -1109,6 +1199,65 @@ def cmd_set_position(args):
     return 0
 
 
+def _workspace_id(value, name):
+    try:
+        number = int(value)
+    except ValueError:
+        number = 0
+    if number <= 0:
+        raise SchriftError("USAGE", name + " must be a positive whole number, not '" + value + "'.")
+    return number
+
+
+def cmd_workspace(args):
+    company = workspace_company()
+    if args.action is None:
+        if args.mode or args.folder or args.document_type or args.journal:
+            raise SchriftError("USAGE", "Use 'workspace set <none|files|schrift> [options]' to save a choice.")
+        data = load_workspace(company)
+        out("Company: " + describe_company(company))
+        out("Workspace: " + (data["mode"] if data else "not set"))
+        out("Notes: " + workspace_notes(company, data.get("folder") if data else None))
+        if data:
+            out("Folder: " + (data.get("folder") or "not set"))
+            out("Document type: " + str(data.get("document_type") or "not set"))
+            out("Journal: " + str(data.get("journal") or "not set"))
+        out("Saved in " + workspace_path() + (" (exists)" if os.path.exists(workspace_path()) else " (none)"))
+        return 0
+    if args.action != "set":
+        raise SchriftError("USAGE", "Unknown workspace action '" + args.action + "'; use 'workspace set <mode>'.")
+    if args.mode not in WORKSPACE_MODES:
+        raise SchriftError("USAGE", "The workspace mode must be one of: " + ", ".join(WORKSPACE_MODES) + ".")
+    try:
+        whole = _workspace_file()
+    except SchriftError:
+        whole = {"companies": {}}  # 'set' is the documented way to rewrite a broken file
+    data = dict(whole["companies"].get(company) or {})
+    data["mode"] = args.mode
+    if args.folder:
+        folder = os.path.abspath(os.path.expanduser(args.folder))
+        if not os.path.isdir(folder):
+            raise SchriftError("USAGE", "The folder " + folder + " does not exist.")
+        data["folder"] = folder
+    if args.document_type:
+        data["document_type"] = _workspace_id(args.document_type, "The document type id")
+    if args.journal:
+        data["journal"] = _workspace_id(args.journal, "The journal id")
+    whole["companies"][company] = data
+    try:
+        path = save_file(whole, workspace_path())
+    except SchriftError as error:
+        raise SchriftError(
+            "SECURE_STORE_FAILED",
+            error.message,
+            "The choice was not saved. Tell the user and keep it in settings.md of this company's notes folder instead: "
+            + workspace_notes(company, data.get("folder"))
+            + ".",
+        )
+    out("Workspace: " + describe_workspace(data, company) + " - for " + describe_company(company) + ". Saved in " + path + ".")
+    return 0
+
+
 def _multipart(field, filename, content):
     boundary = "----schrift" + uuid.uuid4().hex
     safe = filename.replace("\r", "").replace("\n", "").replace('"', "%22")
@@ -1231,6 +1380,12 @@ def build_parser():
     commands.add_parser("logout", help="delete the saved login")
     position = commands.add_parser("set-position", parents=[common], help="save another position for writes instead of the key's own")
     position.add_argument("position_id")
+    workspace = commands.add_parser("workspace", help="show or save where the agent keeps working topics (no key needed)")
+    workspace.add_argument("action", nargs="?", help="'set' to save a choice; nothing to show the saved one")
+    workspace.add_argument("mode", nargs="?", help="none, files or schrift")
+    workspace.add_argument("--folder", help="working folder that holds schrift-ai/ (mode files)")
+    workspace.add_argument("--document-type", help="document type id for topic documents (mode schrift)")
+    workspace.add_argument("--journal", help="journal id for topic documents (mode schrift)")
 
     for name in ("get", "post", "put", "patch", "delete"):
         sub = commands.add_parser(name, parents=[common], help=name.upper() + " an External API path")
@@ -1262,6 +1417,7 @@ HANDLERS = {
     "login": cmd_login,
     "logout": cmd_logout,
     "set-position": cmd_set_position,
+    "workspace": cmd_workspace,
     "get": cmd_request,
     "post": cmd_request,
     "put": cmd_request,

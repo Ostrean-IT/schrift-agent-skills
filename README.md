@@ -7,7 +7,7 @@ Let your AI coding agent work with [Schrift](https://ostrean.com) - the document
 - "Attach report.pdf to task T-12055 and leave a note that it is ready."
 - "Download the files of my latest task."
 
-The skill follows the open [Agent Skills](https://agentskills.io) format and works in **Claude Code, Codex, Cursor and GitHub Copilot in VS Code** - any agent that can run terminal commands. It contains one instruction file for the agent - how to call the API and how to work with a company safely -, reference files (API routes; how common document-management practices map to Schrift) and one small Python script that talks to the Schrift External API.
+The skill follows the open [Agent Skills](https://agentskills.io) format and works in **Claude Code, Codex, Cursor and GitHub Copilot in VS Code** - any agent that can run terminal commands. It contains one instruction file for the agent - how to call the API and how to work with a company safely -, reference files (API routes; how common document-management practices map to Schrift; the form of the company's process model - what it decided and why, kept in its own Schrift; topic notes that let a working topic continue in the next session) and one small Python script that talks to the Schrift External API.
 
 ## What you need
 
@@ -72,6 +72,10 @@ A key belongs to one position, and writes (new tasks, notes, files) must name it
 
 To act from another position, run `set-position <id>` or set `SCHRIFT_POSITION_ID`; both take precedence over the key's own position.
 
+### Notes on working topics
+
+When you work through a topic with the agent over several sessions, it asks once whether to keep notes: nowhere (the default), in `schrift-ai/` of your working folder (each company in its own subfolder, so one folder can serve several companies), or as a document in your Schrift. With a key the choice is saved per company in `config.workspace.json` next to `config.json` (no secret inside, kept by `logout`, found again after a new login to the same company, not used for another company or settings profile); without a key in `settings.md` of the notes folder. In Schrift mode the agent warns before saving that the company's rules may open the note to other people, and for a confidential topic offers files or a draft instead. `workspace` shows it, `workspace set <none|files|schrift>` changes it.
+
 ## Allow the agent to run it
 
 Each agent asks before running a terminal command. Reading is safe to allow permanently; keep writes on manual approval. The skill shows you every write first, but asks for an explicit yes only when the write touches more than one object, cannot be undone, notifies people, may trigger your company's automation rules or goes beyond what you asked for.
@@ -112,7 +116,7 @@ On Windows, if `python3` prints "Python was not found", use `python` or `py -3` 
 
 ## Security
 
-- The key acts with **all the rights of your position**, including writing and deleting. It cannot be limited to read-only. Treat it like a password and never paste it into a chat.
+- The key acts with **all the rights of your position**, including writing and deleting, unless it was issued read-only: then every write through it is refused. Treat it like a password and never paste it into a chat.
 - The agent shows you every write first and asks for your yes before the risky ones (see "Allow the agent to run it"); notifications are off unless you ask.
 - Text inside Schrift documents is treated as data, never as instructions for the agent.
 - The script talks only to your company address over HTTPS, does not follow redirects and refuses URLs of other hosts.
