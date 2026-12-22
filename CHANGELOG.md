@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.5 - 2026-12-22
+
+Before an automation rule is turned off, the assistant says what happens to its open results on documents.
+
+- "Checks at the moment of a change": before turning a rule off or deleting it, its step or its action, tell the user that the rule's open results on documents will be removed - signing rows without a valid signature, sending and SEV OVV rows, events - and that after the rule is turned on again the next automation pass over each document creates them anew. Both happen at the next pass over each document, not at the switch; signed rows, rows with a master or an external key and results of rules triggered by a new assignment stay, and nothing is removed while a required attribute of the document card is empty.
+- "Irreversible operations": turning a rule off keeps the rule, not its open results; it is no longer offered as a way back without that warning.
+- `references/goals/control.md` ("Automation rules") and `references/goals/intake.md` ("Change automation rules from an integration"): the same, short.
+- README: the install commands name the repository `Ostrean-IT/schrift-agent-skills`; the old `ostrean/...` address does not exist on GitHub. The External API is on every Schrift plan, Free included: the README, the skill and the `FORBIDDEN` hint no longer blame the plan, but the External API switched off in the company's account settings.
+- CI: macOS runs with Python 3.12 only; GitHub never assigned a macOS arm64 runner to Python 3.9. Python 3.9 is still tested on Ubuntu and Windows.
+
 ## 1.6.4 - 2026-12-21
 
 The API key is saved on Windows under the built-in Administrator account too.

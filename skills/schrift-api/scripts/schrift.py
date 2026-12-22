@@ -30,7 +30,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-VERSION = "1.6.4"
+VERSION = "1.6.5"
 USER_AGENT = "schrift-agent-skill/" + VERSION
 DEFAULT_TIMEOUT = 100
 CHECK_PATH = "External/Documents/Tasks"
@@ -81,7 +81,7 @@ ERRORS = {
     ),
     "FORBIDDEN": (
         6,
-        "The position has no access to this object, or the company's plan has no External API. "
+        "The position has no access to this object, or the External API is switched off in the company's account settings. "
         "Do not retry; tell the user.",
     ),
     "BLOCKED": (

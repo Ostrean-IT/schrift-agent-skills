@@ -13,14 +13,14 @@ The skill follows the open [Agent Skills](https://agentskills.io) format and wor
 
 - **Python 3.9 or newer.** macOS and Linux usually have it (`python3 --version`). On Windows install it from [python.org](https://www.python.org/downloads/) and tick "Add python.exe to PATH".
 - **Your company's Schrift address**, exactly as you see it in the browser, for example `https://yourcompany.ostrean.com`.
-- **An API key.** In Schrift, open your employee profile, choose the position (assignment) the agent should act for, and generate an API key. Copy it right away - it is shown only once. Your company's plan must include the External API.
+- **An API key.** In Schrift, open your employee profile, choose the position (assignment) the agent should act for, and create an API key; for an AI agent tick "Для ШІ" (For AI). Copy it right away - it is shown only once. Keep the key out of the chat with the agent: you type it yourself when you connect your account (below).
 
 ## Install
 
 One command installs the skill for the agents you pick (needs Node.js 22.20+):
 
 ```
-npx skills add ostrean/schrift-agent-skills
+npx skills add Ostrean-IT/schrift-agent-skills
 ```
 
 - add `-g` to install it for all your projects instead of the current one;
@@ -29,7 +29,7 @@ npx skills add ostrean/schrift-agent-skills
 **Claude Code** can also install it as a plugin:
 
 ```
-/plugin marketplace add ostrean/schrift-agent-skills
+/plugin marketplace add Ostrean-IT/schrift-agent-skills
 /plugin install schrift-api@schrift
 ```
 
@@ -99,7 +99,7 @@ Every error starts with `ERROR <CODE>:` and a `Next:` line that says what to do.
 | 3 | `NOT_CONFIGURED` | Run `login` in your terminal, or set both environment variables |
 | 4 | `KEY_REJECTED` | The key is wrong, expired (it ends with your assignment) or revoked: generate a new one and `login` again |
 | 5 | `NETWORK_ERROR` | Check the address and your connection; in Codex allow network access |
-| 6 | `FORBIDDEN` | Your position has no access to that object, or the plan has no External API |
+| 6 | `FORBIDDEN` | Your position has no access to that object, or the External API is switched off in your company's account settings |
 | 7 | `BLOCKED` | The web firewall refused the request; for a file upload, zip the file first |
 | 8 | `RATE_LIMITED` | Too many requests; wait the `Retry-After` it prints. A daily limit (`...PerDay`) can take hours to reset |
 | 9 | `POSITION_MISMATCH` | The configured position is not the key's position: `status` shows which setting to fix |

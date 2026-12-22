@@ -4,7 +4,7 @@ description: Work with Schrift (the SCHRIFT document management system by Ostrea
 license: MIT
 compatibility: Needs Python 3.9+ and network access to the company's Schrift address. Works in any agent that can run shell commands.
 metadata:
-  version: "1.6.4"
+  version: "1.6.5"
 ---
 
 # Schrift External API
@@ -158,13 +158,13 @@ On top of "Show every write; ask before the risky ones":
 
 ### Irreversible operations
 
-Before an operation that cannot be undone, name its consequences - what disappears, who learns what, what cannot be brought back - and ask the user, even when the user asked for it. This covers deleting what has no restore (a task with its events, a file version, a dictionary entry; a document already in the trash, which is deleted for good - a document in work goes to the trash first and `RestoreDocument` brings it back), merging or blocking anything, signing, and every message or notification people will see. When you advise a change in the web app, the same applies to deleting a rule, a rule step, an action or a template: say that turning it off keeps a way back (and count its open rows first, see below).
+Before an operation that cannot be undone, name its consequences - what disappears, who learns what, what cannot be brought back - and ask the user, even when the user asked for it. This covers deleting what has no restore (a task with its events, a file version, a dictionary entry; a document already in the trash, which is deleted for good - a document in work goes to the trash first and `RestoreDocument` brings it back), merging or blocking anything, signing, and every message or notification people will see. When you advise a change in the web app, the same applies to deleting a rule, a rule step, an action or a template: say that turning it off keeps the rule, so it can be turned on again, but not its open results on documents (see below).
 
 ### Checks at the moment of a change
 
 Do each check right before the action it guards. When the user makes the change in the web app, give them the same check as a step.
 - **Many objects at once:** count exactly what the change touches - documents, values, positions. If the count includes anything the user did not name, show it and ask.
-- **Turning an automation rule off, or deleting it, its step or its action:** first count the open plan rows (approvals, signatures, sendings) that the rule created on documents still in work. Either can remove the rows not yet signed at the next automation pass. Show the number and ask.
+- **Turning an automation rule off, or deleting it, its step or its action:** before it, tell the user that the rule's open results on documents will be removed - signing rows without a valid signature, sending and SEV OVV rows, events the rule added - and that after the rule is turned on again, the next automation pass over each document creates them anew. Neither happens at the moment of the switch: a document loses them at its next automation pass (a change of the document or a recalculation) while the company has another active rule triggered by document changes, and gets them back at its next pass after the rule is on again. Signed rows, rows with a master or an external key, and results of rules triggered by a new assignment stay; nothing is removed while a required attribute of the document card is empty. Then count the open rows the rule created on documents still in work, show the number and ask.
 - **A condition "not equal" or "not greater than":** count the documents where the value is empty. An empty value satisfies a negative comparison, so they fall under the rule. Ask what has to happen to them.
 - **A rule whose condition group is empty:** an empty group is true for every document in the rule's scope. Before such a rule is turned on, count the documents it covers and ask.
 - **A field whose allowed values depend on another field:** when the other field changes on a document - by hand, through the API or by a rule - Schrift removes the dependent values that no longer fit, and an emptied field removes them all. Before adding such a filter, or before changing or clearing the other field on many documents, count the documents whose dependent values would go; ask when the number is not zero.
@@ -214,7 +214,7 @@ Errors go to stderr as `ERROR <CODE>: <message>` followed by `Next: <what to do>
 | 3 | `NOT_CONFIGURED` | No address or key: the user runs `login` in their own terminal; see First-time setup |
 | 4 | `KEY_REJECTED` | Key wrong, expired or revoked: the user issues a new one and runs `login` |
 | 5 | `NETWORK_ERROR` | No connection. In a sandboxed agent (Codex), network access must be allowed |
-| 6 | `FORBIDDEN` | The position has no access, or the company's plan has no External API |
+| 6 | `FORBIDDEN` | The position has no access, or the External API is switched off in the company's account settings |
 | 7 | `BLOCKED` | The web firewall refused the request; for `upload`, zip the file and upload the archive |
 | 8 | `RATE_LIMITED` | Too many requests; see "Changes and limits": wait `Retry-After` once or stop, never retry in a loop |
 | 9 | `POSITION_MISMATCH` | The position sent is not the key's position; run `status` and fix the setting it names |
