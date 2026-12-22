@@ -259,6 +259,9 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Automation rule** - trigger + condition (for example amount, region, type "Договір" (contract)) + action (signer, access, template, status, task); results roll back when the condition stops ("Зворотна дія" (reverse action)).
   - How to switch it on: directory "Правила автоматизації" (automation rules), status "Активне" (active); the owner, an administrator or a custom role with that right.
   - Source: -48, -51, -1376258795
+- **Turning a rule off ("Неактивне")** - keeps the rule, not its open results: at the next automation pass over each document its signing rows without a valid signature, sending and SEV OVV rows and events are removed; once the rule is "Активне" again, the next pass creates them anew. Tell the user before the switch (the skill's "Checks at the moment of a change").
+  - How to switch it on: the status badge in the rule header, or `UpdateAutoRule` through the API.
+  - Source: API documentation (UpdateAutoRule); automation cleanup in the Docum code (22.12.2026)
 - **Route rebuilds itself** - at creation or when data change.
   - How to switch it on: automatic; manual update in the document by its owner or editors.
   - Source: 827971532
