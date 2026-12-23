@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.2 - 2026-12-23
+
+Checks before writing the company's setup through the API.
+
+- New reference `references/settings-writes.md`: for each write to templates and their routes, template files, e-mail templates and mailing rules, send groups, table types, company settings and profile (language, invoice recipients, sealed invoices and acts), quality score weights, spam rules, attributes, document and e-mail types, other dictionaries, custom tables and functions, journals, roles and department administrators - what to count, show or ask before the write and what to read back after it, by `operationId`. Operations not open on every server yet are marked "after the release"; when one answers 404 or 405, the assistant offers the same change in the web app with the same checks.
+- "Checks at the moment of a change" sends the assistant to this reference before any such write.
+- Journal rights (`UpdatePositionJournals`, `UpdateJournalPositions`): both flags are always sent, because a left-out flag takes the right away. Mailing rules (`CreateTemplateEMailItem`, `UpdateTemplateEMailItem`, `DeleteTemplateEMailItem`): who gets the letters, from whom and by which template is shown before the write, since letters of a rule go to people.
+
 ## 1.7.1 - 2026-12-23
 
 The assistant finds every way to do what the person wants and looks into its own files before it says "I did not find it".
