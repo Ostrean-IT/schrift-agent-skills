@@ -18,27 +18,35 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Demo company and tour** - a test company filled with data where any action is allowed; the introductory tour can be repeated.
   - How to switch it on: avatar menu -> "Гід з використання Шрифт" (guide); tour - avatar menu.
   - Source: -5
+- **Every path (by hand, template, rule, API, import):** [Start working: create a company, try for free, demo company](../functions/people.md#start-working-create-a-company-try-for-free-demo-company); [First steps: guided tour and tariff placeholders](../functions/people.md#first-steps-guided-tour-and-tariff-placeholders); [Free tariff limits: what it includes and what happens at the limit](../functions/people.md#free-tariff-limits-what-it-includes-and-what-happens-at-the-limit)
 
 ### "We need more users / what does a paid tariff give?"
 **Goal behind it:** grow beyond Free.
 - **Pro and Premium** - unlimited employees and events, 100 GB / 300 GB per company (extra 50 GB blocks for a surcharge); billed by employees with assignments in the previous period; bank transfer or card; available at once.
   - How to switch it on: "Акаунт компанії" (company account) -> "Тарифний план" (tariff plan) -> choose, invoice details, confirm; who may switch: not described in the help. Prices - read the article.
   - Source: -19
+- **Who sees invoices and payments** - the tab "Начисления и оплаты" in the company account is shown to anyone with the right to read payments (not only Власник/Адміністратор), so an accountant can have it; "Посмотреть счет" opens the invoice (or the receipt when ready); the block "Рассылка счетов / квитанций" lists the positions that receive invoice letters and is changed only by someone with the right to change payments (the list cannot be empty).
+  - How to switch it on: role right for payments (read / change); "Акаунт компанії" -> "Начисления и оплаты".
+  - Source: product specification (BUI-03, BUI-09, BUI-11, UI-BILL-02), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Choose a tariff and pay: card or bank transfer](../functions/people.md#choose-a-tariff-and-pay-card-or-bank-transfer)
 
 ### "Change the company name, logo or web address"
 **Goal behind it:** the company looks and is addressed as itself.
 - **Company info** - name, domain name (used in every company link), avatar, language and country; domain changeable at most once an hour, links keep working for the last 3 domain names.
   - How to switch it on: "Адміністрування" -> "Акаунт компанії" -> tab "Інформація про компанію" (company info); the owner or an administrator; domain change on paid tariffs.
   - Source: -15
+- **Every path (by hand, template, rule, API, import):** [Change the company name, logo, country, language or web address](../functions/people.md#change-the-company-name-logo-country-language-or-web-address)
 
 ### "Close the company or my own account"
 **Goal behind it:** leave cleanly, with a way back after a mistake.
 - **Company deletion** - by an employee with role "Власник"; can be cancelled within 2 weeks via the link "Відновити" (restore); after final deletion no restore. Auto-deletion after 365 days of inactivity on Free or 365 days of payment delay on paid tariffs, with warning e-mails to owners and administrators.
   - How to switch it on: "Акаунт компанії" page; exact button: not described in the help.
   - Source: -15
+  - Source: product specification (CMP-09), 22.12.2026 - the help statement "Auto-deletion after 365 days of inactivity on Free" (-15) is outdated: on Free the warning e-mail goes after 365 days without activity, the company is marked for deletion about 441 days and deleted after 455 days (14 days to restore after the mark). On paid tariffs the warning goes at 355 days of payment delay and the company is marked at 365 days, deleted 14 days later.
 - **User account deletion** - any time; a sole owner first transfers ownership or deletes the company; 2 weeks to restore by logging in.
   - How to switch it on: user account settings.
   - Source: -11
+- **Every path (by hand, template, rule, API, import):** [Close the company, restore it, or take a copy of its documents](../functions/people.md#close-the-company-restore-it-or-take-a-copy-of-its-documents); [Delete my own account](../functions/people.md#delete-my-own-account)
 
 ## Company structure and employees
 
@@ -53,6 +61,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Position card on hover** - administrative and functional manager, referents, acting persons, the holder's name and contacts.
   - How to switch it on: hover over an employee avatar.
   - Source: -17
+- **Every path (by hand, template, rule, API, import):** [Build the structure: organizations, departments, positions](../functions/people.md#build-the-structure-organizations-departments-positions)
 
 ### "Several legal entities (ТОВ/ФОП) in one account"
 **Goal behind it:** one workspace for a group of companies.
@@ -62,6 +71,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Two staff assignments of one person** - e.g. a manager in sales of the main company and director of the second ТОВ: works and approves from one, signs with counterparties from the other.
   - How to switch it on: add a second staff assignment on a position of the second organization.
   - Source: -17
+- **Every path (by hand, template, rule, API, import):** [Build the structure: organizations, departments, positions](../functions/people.md#build-the-structure-organizations-departments-positions)
 
 ### "Reorganize: move, hide or remove departments and positions"
 **Goal behind it:** change the structure without losing data or redoing rights.
@@ -74,6 +84,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **History** - tab "Історія змін" (change history) of each element; events show the position, assignment and employee as at the event time (inside the company; external contacts see current data).
   - How to switch it on: automatic.
   - Source: -17, -7
+- **Every path (by hand, template, rule, API, import):** [Reorganize: move, deactivate or delete departments and positions](../functions/people.md#reorganize-move-deactivate-or-delete-departments-and-positions)
 
 ### "Hire: add an employee and give access"
 **Goal behind it:** a new person works from day one.
@@ -86,6 +97,10 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Invitation status** - valid 7 days from the last send; "Скасувати запрошення" (cancel); "Дія запрошення закінчилася" (expired) - resend; the letter may be in "Спам".
   - How to switch it on: employee card -> block "Авторизація"; administrator.
   - Source: -18
+- **Invitation only once the assignment is in effect** - an invitation can be sent only to an employee whose assignment (призначення) is already in effect; with a later start date the invitation section of the creation form is hidden and the API answers `EmployeeHasNotAssignment`. Invite from the employee card on the start day, or set the start date to today.
+  - How to switch it on: employee card -> "Запросити" / "Надіслати повторно"; needs the right "Запрошення співробітника" (employee invitation).
+  - Source: product specification (ONB-INV-SEND-01), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Add an employee and invite them](../functions/people.md#add-an-employee-and-invite-them)
 
 ### "An employee lost the account or wants another login e-mail"
 **Goal behind it:** the same person keeps working on the same position.
@@ -98,6 +113,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Forgotten password** - "Скинути пароль?" on the login page, "Не пам'ятаєте пароль?" in account settings; a Google/Apple-only user creates a password the same way.
   - How to switch it on: login page / account settings.
   - Source: -11
+- **Every path (by hand, template, rule, API, import):** [Change an employee's login e-mail](../functions/people.md#change-an-employees-login-e-mail)
 
 ### "An employee leaves or works for a fixed term"
 **Goal behind it:** access ends at the right moment, the work stays.
@@ -109,6 +125,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - Source: -18, -10, -6, -11
 - **Their documents and tasks** - see "An employee leaves: hand their work to a successor".
 - Practice: [P9 Staff change](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [Put an employee on a position: staff, acting, referent, for a period](../functions/people.md#put-an-employee-on-a-position-staff-acting-referent-for-a-period); [End access: finish an assignment, deactivate or block an employee](../functions/people.md#end-access-finish-an-assignment-deactivate-or-block-an-employee)
 
 ## Roles and administrative rights
 
@@ -123,6 +140,10 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Roles per assignment** - a position's role is not given to every assignment automatically.
   - How to switch it on: employee row, tab "Ролі" -> "Редагувати".
   - Source: -16, -10
+- **Score section** - the role "Користувач, Score" is the only one that gets the Score section (right «Доступ к разделу Score») by default; for other roles an administrator turns it on by hand.
+  - How to switch it on: directory "Ролі", the role's rights.
+  - Source: product specification (ReportScore default in search/reports), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Give each person exactly the rights they need: roles and access levels](../functions/people.md#give-each-person-exactly-the-rights-they-need-roles-and-access-levels)
 
 ### "A department head manages only their department"
 **Goal behind it:** delegate administration without full admin rights.
@@ -132,6 +153,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Right "Управління доступом до об'єктів"** (manage access to objects) - by default only Власник and Адміністратор; others via a custom role.
   - How to switch it on: custom role on the position.
   - Source: -10, -3
+- **Every path (by hand, template, rule, API, import):** [A department head administers only their department](../functions/people.md#a-department-head-administers-only-their-department)
 
 ### "Who controls the company if the owner left or is absent?"
 **Goal behind it:** the company never stays without an owner.
@@ -141,6 +163,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Nobody acts in your name** - the user-employee link made by accepting the invitation cannot be broken; when a privileged employee assigns himself to another position, its staff employee gets an e-mail and a system notice, and the change is logged.
   - How to switch it on: automatic.
   - Source: -10, -12, -6, -11
+- **Every path (by hand, template, rule, API, import):** [Owner role, owner left, superadmin mode](../functions/people.md#owner-role-owner-left-superadmin-mode)
 
 ### "Who may write to or assign tasks to whom"
 **Goal behind it:** communication follows the hierarchy.
@@ -150,12 +173,14 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Role "Зовнішні комунікації"** - added to new positions by default; tuned per position or employee through role rights.
   - How to switch it on: role settings; owner or administrator.
   - Source: -15
+- **Every path (by hand, template, rule, API, import):** [Company-wide settings and defaults](../functions/people.md#company-wide-settings-and-defaults); [Who may write to whom and assign tasks to whom](../functions/people.md#who-may-write-to-whom-and-assign-tasks-to-whom)
 
 ### "Fix a problem or check who did what (superadmin)"
 **Goal behind it:** an emergency tool and audit.
 - **"Режим суперадміна"** (superadmin mode) - panoramic access to documents, tasks, correspondence; acts on behalf of the position matching the context; the real actor is recorded in event details; key business logic still applies.
   - How to switch it on: checkbox "Режим суперадміна"; only an employee with a staff assignment and role "Власник" gives the permission.
   - Source: -16, -3
+- **Every path (by hand, template, rule, API, import):** [Owner role, owner left, superadmin mode](../functions/people.md#owner-role-owner-left-superadmin-mode)
 
 ## Who sees a document
 
@@ -170,6 +195,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Linked objects** - after linking or creating a linked document a form offers to open the linked objects to the recipients.
   - How to switch it on: appears automatically; "Продовжити"/"Скасувати".
   - Source: -14
+- **Every path (by hand, template, rule, API, import):** [Access to a document: work group, open access, guest link](../functions/documents.md#access-to-a-document-work-group-open-access-guest-link); [Give a colleague or an outside contact access to a document](../functions/signing.md#give-a-colleague-or-an-outside-contact-access-to-a-document)
 
 ### "See who has access and switch between view and edit"
 **Goal behind it:** control over a sensitive document.
@@ -179,6 +205,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Default edit right** - company-wide for employees and external contacts; the document owner overrides it at creation or later.
   - How to switch it on: company account general settings; creation form; "Налаштування доступу".
   - Source: -3
+- **Every path (by hand, template, rule, API, import):** [See who has access and switch between viewing and editing](../functions/signing.md#see-who-has-access-and-switch-between-viewing-and-editing)
 
 ### "Take back access given by mistake"
 **Goal behind it:** undo a wrong recipient without an admin.
@@ -188,12 +215,14 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Close access to one event** - only the position that gave it; not for author, controller or automatic access.
   - How to switch it on: event window "Деталі події".
   - Source: -3
+- **Every path (by hand, template, rule, API, import):** [Take access back or leave a document](../functions/signing.md#take-access-back-or-leave-a-document)
 
 ### "I no longer want to see this document"
 **Goal behind it:** a clean personal list.
 - **"Вийти з робочої групи"** (leave the working group) / **"Закрити собі доступ"** (close access for myself) - not when access comes from journal read right, with open tasks, or as owner of an unregistered project.
   - How to switch it on: "Налаштування доступу" or the object action.
   - Source: -3, -24
+- **Every path (by hand, template, rule, API, import):** [Take access back or leave a document](../functions/signing.md#take-access-back-or-leave-a-document)
 
 ### "Keep confidential documents among trusted people"
 **Goal behind it:** confidentiality inside the company.
@@ -206,6 +235,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Rule action "Скасувати доступ"** (revoke access) - removes access at a certain stage; not when the person has an active control task or journal read right.
   - How to switch it on: directory "Правила автоматизації" (automation rules).
   - Source: 899539613
+- **Every path (by hand, template, rule, API, import):** [Company-wide settings and defaults](../functions/people.md#company-wide-settings-and-defaults); [Keep a document confidential (access level)](../functions/signing.md#keep-a-document-confidential-access-level)
 
 ### "A clerk or auditor sees every document of a journal"
 **Goal behind it:** automatic visibility by register.
@@ -213,6 +243,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - How to switch it on: journal access rights, tick "Читання"; directory editors.
   - Source: -21
 - Practice: [P5 Registering incoming documents in a journal](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Registration journals: who registers and who sees every document of a journal](../functions/people.md#registration-journals-who-registers-and-who-sees-every-document-of-a-journal); [A department head or auditor sees every document of a journal](../functions/signing.md#a-department-head-or-auditor-sees-every-document-of-a-journal)
 
 ### "Access opens by itself to the right people"
 **Goal behind it:** project team, counterparty manager, mail recipients see things without manual sharing.
@@ -248,6 +279,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - How to switch it on: employee profile.
   - Source: -12
 - Practice: [P22 Replacement of an absent employee](../best-practices.md#hr-documents-absences-and-personal-files)
+- **Every path (by hand, template, rule, API, import):** [Cover an absent person: delegate to an acting person or a referent](../functions/people.md#cover-an-absent-person-delegate-to-an-acting-person-or-a-referent)
 
 ### "An employee leaves: hand their work to a successor"
 **Goal behind it:** nothing is lost when a position changes hands.
@@ -264,6 +296,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - How to switch it on: in the document; exact control: not described in the help.
   - Source: -8
 - Practice: [P9 Staff change](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [Hand a person's documents to another position (staff change)](../functions/documents.md#hand-a-persons-documents-to-another-position-staff-change); [Hand over a position's documents and tasks to a successor](../functions/people.md#hand-over-a-positions-documents-and-tasks-to-a-successor)
 
 ### "A new person on a position gets the needed documents automatically"
 **Goal behind it:** onboarding without manual sending.
@@ -271,6 +304,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - How to switch it on: "Довідники" -> "Правила автоматизації" -> new rule -> field "Тригер".
   - Source: -48, 899539613
 - Practice: [P8 An order that employees acknowledge](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [New person on a position gets the right documents (assignment trigger)](../functions/control.md#new-person-on-a-position-gets-the-right-documents-assignment-trigger); [Put an employee on a position: staff, acting, referent, for a period](../functions/people.md#put-an-employee-on-a-position-staff-acting-referent-for-a-period)
 
 ## Login protection and data security
 
@@ -282,6 +316,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Account protection** - new-device e-mail, list of devices, alerts on password reset, brute force, e-mail change; more than 5 wrong passwords block for 5 minutes.
   - How to switch it on: automatic; devices in the user account.
   - Source: -11
+- **Every path (by hand, template, rule, API, import):** [Register, sign in, recover the password, manage devices](../functions/people.md#register-sign-in-recover-the-password-manage-devices); [Two-factor authentication: own and required for the company](../functions/people.md#two-factor-authentication-own-and-required-for-the-company)
 
 ### "Require 2FA or a КЕП from all employees"
 **Goal behind it:** only the real employee enters the company.
@@ -291,6 +326,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Identification by КЕП/УЕП** - the code in the certificate must match the employee's code in "Співробітники" (filled at first identification if empty); per device/browser, validity 1 day to unlimited; at activation users lose access until identified.
   - How to switch it on: "Акаунт компанії" -> "Налаштування" -> "Безпека"; company account administrator.
   - Source: -34, -15, -24, -6
+- **Every path (by hand, template, rule, API, import):** [Two-factor authentication: own and required for the company](../functions/people.md#two-factor-authentication-own-and-required-for-the-company); [Require identification by a qualified electronic signature (КЕП/УЕП)](../functions/people.md#require-identification-by-a-qualified-electronic-signature-кепуеп)
 
 ### "Log in with our corporate account (SSO)"
 **Goal behind it:** access managed centrally.
@@ -302,6 +338,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Hybrid login** - "Активувати гібридну авторизацію (без SSO) для співробітника": login and password for freelancers, partners, admins during a provider outage.
   - How to switch it on: employee properties; administrator.
   - Source: sso
+- **Every path (by hand, template, rule, API, import):** [Log in through the corporate account (SSO)](../functions/people.md#log-in-through-the-corporate-account-sso)
 
 ### "Is our data safe? (for an auditor or partner)"
 **Goal behind it:** evidence of security.
@@ -320,6 +357,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Never lose the keys** - "Зберегти резервну копію ключів" (backup with a password); "Відновити ключі шифрування" (restore); API key replaced without re-encryption; "Дешифрувати" (decrypt).
   - How to switch it on: agent page "Стан агента" and tab "Безпека".
   - Source: schrift-encryption-1
+- **Every path (by hand, template, rule, API, import):** [Encrypt the company's documents](../functions/documents.md#encrypt-the-companys-documents); [Encryption add-on and Enterprise request](../functions/people.md#encryption-add-on-and-enterprise-request)
 
 ### "Let an AI assistant work without risk"
 **Goal behind it:** the AI helps but cannot damage anything.
@@ -335,6 +373,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Answer seeing only what a person sees** - right "API лише ActAs (читання очима посад)", read-only, includes full-text search.
   - How to switch it on: the right in a role of the key's assignment; only the owner adds it.
   - Source: api-concepts
+- **Every path (by hand, template, rule, API, import):** [Keys for integrations and the AI assistant](../functions/people.md#keys-for-integrations-and-the-ai-assistant)
 
 ### "Can a call be overheard? Who gets into my meeting?"
 **Goal behind it:** private conversations.
@@ -344,6 +383,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Admission** - "Впускає лише організатор", "Співробітники інших компаній входять без очікування" (both off by default).
   - How to switch it on: meeting settings in desktop and web (not mobile); only the organizer.
   - Source: -1752433352
+- **Every path (by hand, template, rule, API, import):** [Hold a meeting by Room ID, also with people outside Schrift](../functions/people.md#hold-a-meeting-by-room-id-also-with-people-outside-schrift)
 
 ## My own workspace
 
@@ -361,6 +401,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Own companies** - up to 5 free companies per user.
   - How to switch it on: company list or user account.
   - Source: -11
+- **Every path (by hand, template, rule, API, import):** [Work in several companies and positions](../functions/people.md#work-in-several-companies-and-positions)
 
 ### "Make the interface fit me"
 **Goal behind it:** less clutter, readable screen.
@@ -370,6 +411,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Language, time zone, photo** - about 20 languages; time zone from the device or manual (also for new recurring calendar events); avatar in all companies.
   - How to switch it on: user account via the avatar.
   - Source: -11, -5
+- **Every path (by hand, template, rule, API, import):** [Own profile, appearance and availability status](../functions/people.md#own-profile-appearance-and-availability-status)
 
 ### "Let colleagues see whether I am available"
 **Goal behind it:** fewer pings at the wrong moment.
@@ -379,3 +421,4 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Contact data** - in the employee profile, editable any time; times shown in each user's own time zone.
   - How to switch it on: employee profile.
   - Source: -12
+- **Every path (by hand, template, rule, API, import):** [Own profile, appearance and availability status](../functions/people.md#own-profile-appearance-and-availability-status)

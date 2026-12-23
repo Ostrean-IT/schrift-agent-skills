@@ -20,14 +20,19 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Template only when ready** - a new or copied template is not offered to employees until access to it is granted; a template whose "Рівень доступу" (confidentiality level) is above the employee's level is hidden from that employee.
   - How to switch it on: template settings -> access; level in the template.
   - Source: -20, -40
+  - Source: product specification (TPL-05, TPL-06, TPL-13, template screens), 22.12.2026 - the help statement "not offered to employees until access to it is granted" (-20) is outdated: a new or copied template stays hidden until its switch "Доступен сотрудникам для выбора" (available to employees for selection; spec wording) is turned on; the access list ("Хто може створювати документи за шаблоном") only narrows who may use it, and an empty list means everyone.
 - **Retiring a template** - delete (only if unused) or deactivate to "Архів". Source: -20
 - Practice: [P1 Contract approval sheet](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Start every document of one kind with the same data](../functions/control.md#start-every-document-of-one-kind-with-the-same-data); [Limit who may use a template, archive or copy it](../functions/control.md#limit-who-may-use-a-template-archive-or-copy-it); [Create a new document (by hand, from a template, from another system)](../functions/documents.md#create-a-new-document-by-hand-from-a-template-from-another-system); [Allow or forbid documents without a template](../functions/documents.md#allow-or-forbid-documents-without-a-template)
 
 ### "Documents fill in by themselves"
 **Goal behind it:** less retyping.
 - **Templates with content fields** - "Контент-поля" in a DOCX template pull system data (number, name, date, parties, counterparty data) and filled attributes into the file; free fields are typed by hand; "Зберегти поля" refreshes values after data change.
-  - How to switch it on: directory "Шаблони документів" (owner, administrator, department administrator or a role with access); open the template's DOCX in the editor and drag fields from the right panel; grant access to the template after creating it.
+  - How to switch it on: directory "Шаблони документів" (owner, administrator, department administrator or a role with access); open the template's DOCX in the editor and drag fields from the right panel; after creating it, turn on the template's "available for selection" switch (and set access if only some people may use it).
   - Source: -20, -1
+- **Ready counterparty fields** - when the template uses "Поле Сторони", the field panel offers ready fields "Контрагент: …" filled from the first counterparty among the document's parties: "Ідентифікатор" (company code ЄДРПОУ or personal tax number), "Повна назва чи ім'я", "Міжнародна назва", "Адреса", "Коментар", "Телефон", "Email", "Основна контактна особа: телефон" / "email", and every active attribute of the counterparty card; an empty value stays empty. So the buyer's name, address and code come into the contract by picking the buyer in the parties. Whether a field typed over by hand in the file is refreshed later is not described - do not promise either way.
+  - How to switch it on: open the template's DOCX in the editor, drag the "Контрагент: …" fields from the right panel; the template must have the parties field on.
+  - Source: product specification (template file fields, ready counterparty fields), 22.12.2026 - not described in the help.
 - **Prefilled parties and signing route in a template** - "Поле Сторони" (parties; the block can also be hidden), signature route, registration and distribution preset; template files can be downloaded as "Друкована форма" (PDF) or "Оригінальний файл".
   - How to switch it on: template settings.
   - Source: -20
@@ -36,6 +41,10 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - Source: 899539613, -48
 - **Default value of a list** - see "Pick values from a list instead of typing".
 - **Create and sign in one step** - with only your own signature and automatic registration, "Створити і підписати" (create and sign) opens signing, then the document is registered and sent out. How to switch it on: not described beyond the creation form. Source: -40
+- **Table part in a template** - a document template can carry specification (table) types; the row sum and the sum with tax are computed from quantity, price, discount and tax rate when those columns are on, and a hand-typed value that differs from the computed one is refused.
+  - How to switch it on: template card, block «Типы спецификаций» (specification types; spec wording).
+  - Source: product specification (TPL-17, DSPEC-21), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Rule action: change the document (type, template, status, fields, parties, tags, links)](../functions/control.md#rule-action-change-the-document-type-template-status-fields-parties-tags-links); [Create a new document (by hand, from a template, from another system)](../functions/documents.md#create-a-new-document-by-hand-from-a-template-from-another-system)
 
 ### "Make a new document like an old one"
 **Goal behind it:** no retyping of participants, files and details.
@@ -46,6 +55,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: "Створити копію" -> dropdown "Шаблон документа".
   - Source: -40
 - Practice: [P2 Supplementary agreement to a contract](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Copy a document, also into another kind of document](../functions/documents.md#copy-a-document-also-into-another-kind-of-document)
 
 ### "Write letters from a template"
 **Goal behind it:** same greeting, signature and language every time.
@@ -53,6 +63,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: create a letter template, give employees access, add placeholders at the end of the text; who can: not described in the help.
   - Source: -46
 - **Draft and evidence copy** - save as "Чернетка" (draft); any letter downloads as .eml (place not described in the help). Source: -46
+- **Every path (by hand, template, rule, API, import):** [Write letters from an e-mail template](../functions/control.md#write-letters-from-an-e-mail-template)
 
 ### "Where did the document I just created go?"
 **Goal behind it:** land on the new object at once.
@@ -71,6 +82,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: tab "Файли" -> "+Файл" -> "Створити".
   - Source: -1, -24
 - **Files from a counterparty** - a guest views, downloads and uploads files. Source: -13
+- **Every path (by hand, template, rule, API, import):** [Attach or create a file in a document](../functions/documents.md#attach-or-create-a-file-in-a-document)
 
 ### "Which files are signed and which are just for reference?"
 **Goal behind it:** signers see what they sign; supporting material stays apart.
@@ -83,6 +95,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Document card PDF** - generated automatically, updates when the main details change; opened by double click or context menu.
   - How to switch it on: automatic.
   - Source: -40, -8
+- **Every path (by hand, template, rule, API, import):** [Attach or create a file in a document](../functions/documents.md#attach-or-create-a-file-in-a-document)
 
 ### "Edit a contract file together, without breaking the wording"
 **Goal behind it:** agreed text, controlled changes.
@@ -98,6 +111,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Pre-agreement stage and version comparison** - discussing versions before signing and comparing them are named in the product overview; how to switch it on: not described in the help.
   - Source: schrift, -26
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Versions of a file and accepting changes](../functions/documents.md#versions-of-a-file-and-accepting-changes)
 
 ### "Look at files without downloading them"
 **Goal behind it:** quick reading.
@@ -105,6 +119,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: tab "Файли"; on mobile tap the file icon, swipe left for actions.
   - Source: -1, -24, -30
 - **Which event added the file** - file menu "Перейти до події". Source: -1
+- **Every path (by hand, template, rule, API, import):** [View, edit and download a file](../functions/documents.md#view-edit-and-download-a-file)
 
 ### "Send a colleague a link to a file"
 **Goal behind it:** share without widening access by mistake.
@@ -112,6 +127,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: hover the file row or thumbnail -> quick actions -> copy link.
   - Source: -1, -24, -3
 - **Group actions** - select several files: share, delete, download as zip. Source: -1
+- **Every path (by hand, template, rule, API, import):** [View, edit and download a file](../functions/documents.md#view-edit-and-download-a-file)
 
 ### "Is it safe? Will my text be lost?"
 **Goal behind it:** no viruses, no lost work.
@@ -121,6 +137,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Unsaved text restored** - after a reload or power cut unsaved edits (docx and html too) are offered back; unsent message text is kept up to 30 days in this browser.
   - How to switch it on: automatic.
   - Source: -5, -24
+- **Every path (by hand, template, rule, API, import):** [Trash for files and protection of files](../functions/documents.md#trash-for-files-and-protection-of-files)
 
 ## Registration and numbering
 
@@ -133,6 +150,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: automatic after registration.
   - Source: -27, -24
 - Practice: [P5 Registering incoming documents in a journal](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Register a signed document (number and date)](../functions/signing.md#register-a-signed-document-number-and-date)
 
 ### "Who registers: me, a clerk, or nobody?"
 **Goal behind it:** registration fits the company's way of working.
@@ -145,6 +163,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Rule action "Зареєструвати документ"** - registers in a given journal regardless of the document's method, even if the responsible person lacks journal access; the journal can be chosen by a function; an administrator can run the rule by hand.
   - How to switch it on: directory "Правила автоматизації".
   - Source: 899539613, -27
+- **Every path (by hand, template, rule, API, import):** [Rule action: register the document](../functions/control.md#rule-action-register-the-document); [Choose who registers: owner, another position, automatically](../functions/signing.md#choose-who-registers-owner-another-position-automatically)
 
 ### "Number documents in our format"
 **Goal behind it:** numbers like the company is used to.
@@ -154,9 +173,11 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Digits and prefix** - "Правила нумерації об'єктів": number of digits (5 -> 00001) and prefix.
   - How to switch it on: "Акаунт компанії" -> general settings.
   - Source: -15, -27
-- **Number reserved in advance** - the owner reserves a number (date from today up to 10 days ahead) to put into the text or tell a client; it is assigned at registration.
+- **Number reserved in advance** - the owner reserves a number (date from today up to 9 days after today) to put into the text or tell a client; it is assigned at registration.
   - How to switch it on: in the document; exact place not described in the help.
   - Source: -27
+  - Source: product specification (REG-UI-02), 22.12.2026 - the help statement "up to 10 days ahead" (-27) is outdated: with registration-data control on, the planned date may be at most the end of the day nine days after today.
+- **Every path (by hand, template, rule, API, import):** [Number objects in the company format](../functions/signing.md#number-objects-in-the-company-format)
 
 ### "Number and date must match the accounting records"
 **Goal behind it:** the same requisites in Schrift, in accounting and on paper.
@@ -175,6 +196,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Delete the registration event** - also deletes the mailing events; later events may block it.
   - How to switch it on: tab "Події"; the author of the registration event.
   - Source: -27
+- **Every path (by hand, template, rule, API, import):** [Undo a registration](../functions/signing.md#undo-a-registration)
 
 ### "Set up registration journals"
 **Goal behind it:** separate incoming, outgoing, internal documents and valuables.
@@ -190,7 +212,11 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Retiring a journal** - delete (only if empty and unused) or archive (no new registration, read access stays, filter "Архів").
   - How to switch it on: directory "Журнали реєстрації".
   - Source: -21
+- **Registration right is per journal** - a position may register only in journals where it is listed among the positions with the registration right; the administrator is not limited. The specification does not say that a new position gets this right automatically: check the journal's list of positions.
+  - How to switch it on: see "Who may register where" above.
+  - Source: product specification (registration (journal positions with the right to register)), 22.12.2026 - not described in the help.
 - Practice: [P6 File plan / nomenclature of cases](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Registration journals and who may register in them](../functions/signing.md#registration-journals-and-who-may-register-in-them)
 
 ## Changing, rejecting, deleting
 
@@ -216,6 +242,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: switch in the document card (exact name not described in the help); with company option "Управління етапністю підписання та правилами автоматизації в документі" only owner, administrator or a role with "Особливі права в документах".
   - Source: 717510934
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Change the card of a document (subject, description, type, parties, attributes)](../functions/documents.md#change-the-card-of-a-document-subject-description-type-parties-attributes); [Edit a document that is already signed or registered](../functions/documents.md#edit-a-document-that-is-already-signed-or-registered)
 
 ### "Stop a duplicate or outdated document"
 **Goal behind it:** close it and free colleagues from its tasks.
@@ -225,12 +252,16 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Rejection by a rule** - rule action "Відхилити документ" for drafts; no reversal described.
   - How to switch it on: directory "Правила автоматизації".
   - Source: -48, 717510934
+- **Every path (by hand, template, rule, API, import):** [Reject (cancel) a document that is not registered](../functions/documents.md#reject-cancel-a-document-that-is-not-registered)
 
 ### "A document vanished: find it, restore it, see who did what"
 **Goal behind it:** recover and trace.
 - **Trash and restore** - deleted documents get status "Видалено"; actions "Відновити" and "Видалити остаточно"; only the owner (author) deletes, and not after others have acted in it or the company time limit has passed; rules cannot finally delete from the trash; files leave the trash for good after 14 days.
   - How to switch it on: open the document or the filter "Видалено" in "Комунікації"; time limit in company general settings.
   - Source: -8, --, -3, -1, 717510934
+- **How long a deleted document stays** - a deleted document stays in "Видалено" until someone chooses "Видалити остаточно" (delete for good); no automatic emptying of deleted documents after some days is described - do not name a term. Only files leave the trash for good after 14 days.
+  - How to switch it on: nothing to switch on.
+  - Source: product specification (LIFE-04, DOCOP-10), 22.12.2026 - not described in the help.
 - **Search** - filters and universal search; full-text search from 3 characters, file text only on Premium.
   - How to switch it on: data search panel.
   - Source: copy-of
@@ -240,6 +271,10 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Access reasons** - why a document is or is not visible (rejected or deleted documents drop out of journal-based access).
   - How to switch it on: not described in the help as a setting.
   - Source: -25, -3
+- **Restore recalculates the state** - restoring recalculates the document's state from its history; do not promise it returns exactly as it was (for example not always as a project). A number taken by another object meanwhile is not duplicated.
+  - How to switch it on: "Відновити" on a deleted document.
+  - Source: product specification (LIFE-04), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Delete a document, restore it, delete for good](../functions/documents.md#delete-a-document-restore-it-delete-for-good); [Events history of a document](../functions/documents.md#events-history-of-a-document); [Trash for files and protection of files](../functions/documents.md#trash-for-files-and-protection-of-files)
 
 ### "A document exchanged through Вчасно"
 **Goal behind it:** both sides see the same, valid document.
@@ -262,6 +297,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: document type settings; filled in "Деталі".
   - Source: -51
 - Practice: [P4 Contract register with details](../best-practices.md#contract-work), [P14 Validity term and upcoming expiry](../best-practices.md#contract-work-term-renewal-claims)
+- **Every path (by hand, template, rule, API, import):** [Types of documents, valuables, mail, contacts, storage places, custom statuses](../functions/documents.md#types-of-documents-valuables-mail-contacts-storage-places-custom-statuses)
 
 ### "Add our own fields to documents"
 **Goal behind it:** describe documents the company's way and use it in automation.
@@ -275,6 +311,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Change type, retire, delete** - type changes only while no value exists (otherwise copy the attribute, swap it everywhere, "Деактивувати" the old one); a deactivated attribute keeps values read-only and rules keep working; delete only when unused.
   - How to switch it on: attribute card, "Скопіювати", "Деактивувати", "Видалити".
   - Source: -49
+- **Every path (by hand, template, rule, API, import):** [Own fields (attributes) of documents and other records](../functions/documents.md#own-fields-attributes-of-documents-and-other-records)
 
 ### "Pick values from a list instead of typing"
 **Goal behind it:** uniform input.
@@ -289,6 +326,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - Source: -49, -20
 - **Safe removal** - a used list cannot be deleted; a used value is deactivated. Source: -49
 - Practice: [P4 Contract register with details](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Pick values from a list (custom lists)](../functions/documents.md#pick-values-from-a-list-custom-lists)
 
 ### "Only certain people may change a field"
 **Goal behind it:** protect key details such as a discount or a signed amount.
@@ -302,6 +340,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: attribute card or template.
   - Source: -49
 - **No bypass** - server-side checks, also for API and super-admin keys; rules and template values skip them. Source: -49
+- **Every path (by hand, template, rule, API, import):** [Own fields (attributes) of documents and other records](../functions/documents.md#own-fields-attributes-of-documents-and-other-records)
 
 ### "Required fields must be filled"
 **Goal behind it:** complete data without blocking creation.
@@ -309,6 +348,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Rule action "Блокування документа" (document blocking)** - no changes until the condition is met (for example a project tag); not for "Відхилено" / "Зареєстровано".
   - How to switch it on: directory "Правила автоматизації".
   - Source: 899539613, -49
+- **Every path (by hand, template, rule, API, import):** [Block a document until a condition is met](../functions/documents.md#block-a-document-until-a-condition-is-met)
 
 ### "Show the real stage of a document"
 **Goal behind it:** "На оплаті", "Оплачений", "На доопрацюванні" visible in the list.
@@ -316,6 +356,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: directory "Кастомні статуси"; menu path and who can: not described in the help.
   - Source: -1376258795, -8, 899539613
 - Practice: [P25 Payment status of an invoice](../best-practices.md#procurement-invoices-payment-tender)
+- **Every path (by hand, template, rule, API, import):** [Types of documents, valuables, mail, contacts, storage places, custom statuses](../functions/documents.md#types-of-documents-valuables-mail-contacts-storage-places-custom-statuses)
 
 ### "Link an invoice to its contract"
 **Goal behind it:** pick the related document from a list.
@@ -338,12 +379,24 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: "Комунікації", tab "Події".
   - Source: -7
 - **On the phone** - header search with recent queries and filters. Source: -30
+- **Every path (by hand, template, rule, API, import):** [Find documents with filters and saved selections](../functions/documents.md#find-documents-with-filters-and-saved-selections); [Search everything you may see (global search)](../functions/documents.md#search-everything-you-may-see-global-search); [Search inside file text](../functions/documents.md#search-inside-file-text)
 
 ### "My usual selection in one click"
 **Goal behind it:** "my contracts on signing" without rebuilding the filter.
 - **"Мої фільтри" (my filters)** - saved per section, visible only to you; relative periods stay relative; the search text is not saved.
   - How to switch it on: filter window -> blue plus -> name -> green tick.
   - Source: copy-of, -46
+- **Every path (by hand, template, rule, API, import):** [Find documents with filters and saved selections](../functions/documents.md#find-documents-with-filters-and-saved-selections)
+
+### "A list of documents in Excel - a register for the accountant"
+**Goal behind it:** a monthly register (for example, of tax invoices) without copying rows by hand.
+- **Export the document list to Excel** - the list with the current filter goes to Documents.xlsx (sheet Data): the first 300 documents the person can see; the rows can be sorted by date, status, executor or number of files. Narrow the filter (type, period) so the month fits into 300.
+  - How to switch it on: the document list, Excel export; not described in the help.
+  - Source: product specification (document lists, Excel export), 22.12.2026
+- **Columns of the file** - «Номер», «Тема», «Дата», «Статус», «Исполнитель», «Подписанты», «Стороны», «Файлы», «Журнал регистрации», «Сумма» (number format #,##0.00; spec wording); only objects the person may see.
+  - How to switch it on: document list, button «xlsx» (hint «Отчеты») or «Экспортировать список в XLSX», window «Скачать отчет».
+  - Source: product specification (document lists, Excel export), 22.12.2026 - not described in the help.
+- **Every path (by hand, template, rule, API, import):** [Export the document list to Excel](../functions/documents.md#export-the-document-list-to-excel)
 
 ### "Group documents by project without folders"
 **Goal behind it:** one document in several groups.
@@ -359,6 +412,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: "Адміністрування" -> "Довідники" -> "Теги"; option in company general settings.
   - Source: -35, -15
 - Practice: [P6 File plan / nomenclature of cases](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Tags on documents, tasks and files](../functions/documents.md#tags-on-documents-tasks-and-files); [Folders (a container object)](../functions/documents.md#folders-a-container-object); [Tidy tags: rename, merge, archive, export](../functions/documents.md#tidy-tags-rename-merge-archive-export)
 
 ### "Everything about one case in one place"
 **Goal behind it:** contract, replies, tasks and chats together.
@@ -366,6 +420,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: tab "Зв'язки" -> "+ Зв'язок", or create a linked object from the object menu; anyone for objects they can access.
   - Source: -14, -46, copy-of, -7
 - Practice: [P2 Supplementary agreement to a contract](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Create a linked object from a document (document, task, chat, folder, valuable, letter)](../functions/documents.md#create-a-linked-object-from-a-document-document-task-chat-folder-valuable-letter); [Links between documents and other objects](../functions/documents.md#links-between-documents-and-other-objects); [Open the card of a document or task](../functions/documents.md#open-the-card-of-a-document-or-task)
 
 ## Access, distribution and keeping
 
@@ -374,6 +429,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **"Відкрити доступ" (open access)** - at creation, with a message, with a file, or later; any employee with access opens it to employees; to counterparties only with role "Зовнішні комунікації"; the person joins the work group.
   - How to switch it on: creation form or action "Відкрити доступ"; list of who has access in "Налаштування доступу".
   - Source: -25, -3
+- **Every path (by hand, template, rule, API, import):** [Share a document by a guest link](../functions/signing.md#share-a-document-by-a-guest-link)
 
 ### "A department head or secretary sees all documents of a journal"
 **Goal behind it:** automatic access without asking the author.
@@ -396,6 +452,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - How to switch it on: save a mailing as a template, or in template settings.
   - Source: -28
 - Practice: [P7 A manager's resolution](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Keep a reusable list of recipients (recipient group, mailing template)](../functions/control.md#keep-a-reusable-list-of-recipients-recipient-group-mailing-template); [Send a document to participants, for acquaintance or further after registration](../functions/documents.md#send-a-document-to-participants-for-acquaintance-or-further-after-registration)
 
 ### "Download a document with all signatures"
 **Goal behind it:** hand it to an auditor, a court or a partner.
@@ -405,6 +462,8 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Many documents at once** - "Завантажити архів документів" for the current filter and period; "Вибрати для архіву" gives PDFs with signature stamps and QR code for chosen documents.
   - How to switch it on: "Документи" -> "..." top right.
   - Source: -8
+  - Source: product specification (DOCOP-15), 22.12.2026 - the help statement "PDFs with signature stamps and QR code for chosen documents" (-8) is outdated: the archive of chosen documents is built in the browser, up to 100 documents at once; a document with a qualified signature or seal gets the "Повний архів документа" as from its card, one with only a facsimile gets a PDF with stamps, an unsigned one its original files, one without files its card; documents that could not be collected are listed in a text file inside. The archive of the current filter is built by the server.
+- **Every path (by hand, template, rule, API, import):** [Download documents with their signature files (archive)](../functions/documents.md#download-documents-with-their-signature-files-archive)
 
 ### "Keep our own copy and keep documents for years"
 **Goal behind it:** safety, audit, no archive hand-over.
@@ -414,9 +473,11 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **No archive module** - registered documents stay searchable with full history; no "Передати в архів" button. Source: -8
 - **Company knowledge in a "Папка" (folder)** - files with discussion and rights; how to switch it on: not described in the help. Source: -1
 - Practice: [P31 Archive of completed documents](../best-practices.md#powers-of-attorney-memos-archive), [P32 Retention periods](../best-practices.md#powers-of-attorney-memos-archive)
+- **Every path (by hand, template, rule, API, import):** [Archive a registered document](../functions/documents.md#archive-a-registered-document)
 
 ### "Where are the seals and original contracts?"
 **Goal behind it:** know who holds valuables and where.
 - **"Цінності" (valuables)** - responsible employee, storage place, scans or photos; registered in a journal allowed for valuables; read access to the journal shows the valuables of departments.
   - How to switch it on: "Створити" in the valuables section; the position needs access to such a journal.
   - Source: -9, -21
+- **Every path (by hand, template, rule, API, import):** [Register a valuable and keep its history](../functions/documents.md#register-a-valuable-and-keep-its-history)

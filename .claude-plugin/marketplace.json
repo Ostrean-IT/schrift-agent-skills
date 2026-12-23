@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Skills for working with Schrift, the document management system by Ostrean",
-    "version": "1.7.0"
+    "version": "1.7.1"
   },
   "plugins": [
     {
       "name": "schrift-api",
       "description": "Find, read and create Schrift tasks and documents, add notes, messages and files through the External API",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "source": "./",
       "strict": false,
       "skills": ["./skills/schrift-api"],

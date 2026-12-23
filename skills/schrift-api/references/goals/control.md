@@ -16,6 +16,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: choose that status by hand in the creation window.
   - Source: -42, api-glossary
 - Practice: [P12 An assignment with control of execution](../best-practices.md#assignments-and-control)
+- **Every path (by hand, template, rule, API, import):** [Give a task to a colleague (executor, owner, deadline)](../functions/control.md#give-a-task-to-a-colleague-executor-owner-deadline); [Start a task as a draft or through a confirmer](../functions/control.md#start-a-task-as-a-draft-or-through-a-confirmer)
 
 ### "A to-do list for myself"
 **Goal behind it:** my own work in the same place.
@@ -24,6 +25,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: -4, -41
 - **"Обрані" (starred)** - a star only I see; starred tasks are shown above the list.
   - Source: 905401367
+- **Every path (by hand, template, rule, API, import):** [A to-do list for myself, starred tasks](../functions/control.md#a-to-do-list-for-myself-starred-tasks)
 
 ### "Turn a document into assignments"
 **Goal behind it:** what a document requires gets an executor and a deadline.
@@ -43,6 +45,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: automation rule.
   - Source: 899539613
 - Practice: [P12 An assignment with control of execution](../best-practices.md#assignments-and-control), [P27 Meeting minutes with follow-up assignments](../best-practices.md#assignments-meetings-and-recurring-work)
+- **Every path (by hand, template, rule, API, import):** [Turn a document into assignments (execution, resolution, for information)](../functions/control.md#turn-a-document-into-assignments-execution-resolution-for-information); [Preset the signing and distribution route in a template](../functions/control.md#preset-the-signing-and-distribution-route-in-a-template); [Rule action: send to execution, resolution, for information](../functions/control.md#rule-action-send-to-execution-resolution-for-information); [Rule action: create a task](../functions/control.md#rule-action-create-a-task)
 
 ### "The director puts resolutions on incoming mail"
 **Goal behind it:** a manager decides who does what with an incoming document.
@@ -52,6 +55,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Draft resolution** - a referent prepares it, the manager confirms in one click.
   - Source: -28
 - Practice: [P7 A manager's resolution on an incoming document](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Turn a document into assignments (execution, resolution, for information)](../functions/control.md#turn-a-document-into-assignments-execution-resolution-for-information)
 
 ### "Who accepts the result, and when is a task closed"
 **Goal behind it:** trust style or a mandatory check.
@@ -60,7 +64,11 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: -41
 - **Two-step close** - "Відзвітувати про виконання" (report completion) -> "На розгляді" (under review) -> owner "Прийняти результат" (accept) or "Відхилити" (reject); mandatory with subordination.
   - Source: -41, -4
+- **Who may close, cancel, delete** - close, cancel and resume: the task owner or the task manager (the line manager or anyone allowed to control the executor; with "Вільна постановка задач" any own position that sees the task); otherwise the executor only rejects ("Відхилити") or reports completion ("Відзвітувати про виконання"); delete: the owner or the source of the task. This agrees with the help statement above.
+  - How to switch it on: task action menu.
+  - Source: product specification (tasks rules 8, 9, 10, 12 and the task manager role), 22.12.2026 - not described in the help.
 - Practice: [P12 An assignment with control of execution](../best-practices.md#assignments-and-control)
+- **Every path (by hand, template, rule, API, import):** [Report completion, accept or reject a result, close a task](../functions/control.md#report-completion-accept-or-reject-a-result-close-a-task)
 
 ### "The executor needs more time"
 **Goal behind it:** deadlines move openly.
@@ -68,6 +76,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: task card, by the executor.
   - Source: -41
 - Practice: [P12 An assignment with control of execution](../best-practices.md#assignments-and-control)
+- **Every path (by hand, template, rule, API, import):** [Move a deadline openly](../functions/control.md#move-a-deadline-openly)
 
 ### "Hand a task to someone else (vacation, overload)"
 **Goal behind it:** the work goes on with a realistic deadline.
@@ -75,6 +84,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: task field "Виконавець" -> "Підтвердити"; right "Об'єкти - Дії" (objects - actions); with subordination also the owner or a position that may assign to the owner.
   - Source: -41, -42
 - Practice: [P22 Replacement of an absent employee](../best-practices.md#hr-documents-absences-and-personal-files)
+- **Every path (by hand, template, rule, API, import):** [Change the executor or the task](../functions/control.md#change-the-executor-or-the-task); [Rule action: change the document's executor](../functions/control.md#rule-action-change-the-documents-executor)
 
 ## Staying on top: today, reminders, boards
 
@@ -89,7 +99,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Company default deadline and working-hours counting** - default deadline for sign/visa/approval/approve tasks (the help gives 2 days) and checkbox "Рахувати терміни задач лише в робочий час" (count deadlines in working time only).
   - How to switch it on: "Акаунт компанії" (company account) settings; who can open it: the owner, an administrator or a custom role with that right.
   - Source: -15
-- **Overdue marking and "Запитати стан виконання" (ask for status)** - an overdue task is marked "Прострочена" in red and the executor gets an automatic notification; the owner of a task in "В роботі" can ask the executor for status.
+- **Overdue marking and "Запитати стан виконання" (ask for status)** - an overdue task is marked "Прострочена" in red (the help adds an automatic notification to the executor; the product sends none at the deadline - only reminders notify); the owner of a task in "В роботі" can ask the executor for status.
   - How to switch it on: overdue marking is automatic per the help; status request is done from the task as its owner.
   - Source: -41
 - **Personal reminders on a task** - puts the task into the "На сьогодні" (for today) list at a chosen day/time; employees or contacts can be added to a reminder with or without notification.
@@ -104,13 +114,15 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Your own AI checks and reminds** - an AI assistant working with an API key marked "Для ШІ" can look for stalled or near-deadline assignments ("Контроль доручень") and tell people.
   - How to switch it on: employee profile, tab "Мої посади" -> "Створення API ключа" -> mark "Для ШІ" ("Тільки для читання" is enough for checking).
   - Source: -1904621295
-- **The deadline reminds by itself** - when a signing or other task with a deadline reaches it, the executor gets a notification in Schrift; a task without a deadline gets none. So the first step is a signing deadline on each row (or in the template).
+- **The deadline alone notifies nobody** - reaching a deadline sends no notification or push in Schrift (the help says the executor is notified - the product does not do it). A notification comes at the moment of a reminder ("нагадування") marked to notify, for the people added to it. The deadline still matters: the task appears in "На сьогодні" (for today), in the morning e-mail "Контрольні задачі на сьогодні" for those who turned it on, and is marked "Прострочена" (overdue) once it passes. So: a signing deadline on each row (or in the template) for control, plus a reminder with notification when the signer must be nudged at a set time.
+  - Source: product specification (RT-DOC-11, PUSH-TASK-DUE), 22.12.2026 - the help statement "надсилає автоматичне сповіщення Виконавцю" (-41) is outdated.
 - **The deadline set once, in days, in the template or route row** - a plan or template row keeps its deadline as a number of days; when the row is sent - by the "Надіслати" (send) button or by auto-sending ("автонаправлення") - the task gets its date by itself, nobody sets it by hand each time. A row sent by the button gets exactly N × 24 hours; auto-sending counts to 15:00 UTC of the N-th day; with working-time counting on, both count N working days. A date instead of days makes the deadline the same either way.
   - How to switch it on: the deadline field of the plan or template row; auto-sending of the row.
   - Source: -15 ("Рядки плану і шаблону", "Надсилання рядка вручну й автонаправленням")
 - **A nudge to the signer** - there is no separate built-in recurring mailing to signers. Send the signer a message in the document: it reaches them as a new event; a mobile push and an e-mail while it is unread come as the signer's own settings allow (push may be off, e-mail every 1 or 4 hours or off - [Too many or too few notifications](notifications.md#too-many-or-too-few-notifications)), so do not promise a channel or a time. The daily email about today's tasks above counts every overdue task too - the only built-in repeat after the deadline; offer it, do not drop it.
   - How to switch it on: document, write a message to the signer.
 - Practice: [P13 Escalation of overdue work](../best-practices.md#assignments-and-control)
+- **Every path (by hand, template, rule, API, import):** [Ask the executor for status](../functions/control.md#ask-the-executor-for-status); [Remind me or a colleague about a task at a set time](../functions/control.md#remind-me-or-a-colleague-about-a-task-at-a-set-time); [Set a deadline once and have it counted for every sent row](../functions/control.md#set-a-deadline-once-and-have-it-counted-for-every-sent-row)
 
 ### "What do I have to do today"
 **Goal behind it:** nothing that needs me is forgotten.
@@ -123,6 +135,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **In the calendar** - tasks with a deadline and reminders with an exact time appear in the Calendar grid.
   - How to switch it on: automatic.
   - Source: -41
+- **Every path (by hand, template, rule, API, import):** [See what needs me today](../functions/control.md#see-what-needs-me-today)
 
 ### "Remind me to do something at the right moment"
 **Goal behind it:** a check, a call or a letter happens on the planned day.
@@ -131,6 +144,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: -43, 905401367
 - **On a document or chat** - a reminder there creates a personal child task "До виконання" or joins the existing one.
   - Source: -42, -4
+- **Every path (by hand, template, rule, API, import):** [Put a document under control (a task for the document)](../functions/control.md#put-a-document-under-control-a-task-for-the-document); [Remind me or a colleague about a task at a set time](../functions/control.md#remind-me-or-a-colleague-about-a-task-at-a-set-time)
 
 ### "Prepare for a talk with a colleague"
 **Goal behind it:** see everything open with this person.
@@ -139,6 +153,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **My outgoing tasks with this person** - "ФІЛЬТРИ" (filters): "Напрямок" (direction) "Вихідні" (outgoing), "Статус" "В роботі", "Виконавці" (executors).
   - How to switch it on: "Задачі" -> "ФІЛЬТРИ".
   - Source: copy-of
+- **Every path (by hand, template, rule, API, import):** [See what needs me today](../functions/control.md#see-what-needs-me-today)
 
 ### "See at a glance at which stage every task is"
 **Goal behind it:** spot stuck work and overloaded people.
@@ -150,6 +165,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Export to Excel** - the task list goes to xlsx.
   - How to switch it on: xlsx button on the top panel.
   - Source: -1759596962
+- **Every path (by hand, template, rule, API, import):** [See the stage of every task (board, export, tags as projects)](../functions/control.md#see-the-stage-of-every-task-board-export-tags-as-projects)
 
 ### "A big project split into many tasks"
 **Goal behind it:** see what is in progress, done or overdue in one project.
@@ -158,6 +174,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: 905401367, -35
 - **Saved views and links** - "Зберегти як новий фільтр" (save as new filter); "Пов'язана задача" (linked task) and graph "Зв'язки" (links).
   - Source: 905401367, -4
+- **Every path (by hand, template, rule, API, import):** [See the stage of every task (board, export, tags as projects)](../functions/control.md#see-the-stage-of-every-task-board-export-tags-as-projects)
 
 ### "Seeing what is going on without digging through folders"
 **Goal behind it:** manager control and overview.
@@ -187,6 +204,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **One card per meeting** - tabs "Події" (history and chat), "Файли", "Задачі" (tasks), "Зв'язки" (linked documents).
   - Source: 184613143
 - Practice: [P27 Meeting minutes with follow-up assignments](../best-practices.md#assignments-meetings-and-recurring-work)
+- **Every path (by hand, template, rule, API, import):** [Schedule a meeting and see when everyone is free](../functions/control.md#schedule-a-meeting-and-see-when-everyone-is-free)
 
 ### "A weekly meeting that repeats"
 **Goal behind it:** a regular slot that does not drift.
@@ -194,6 +212,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: block "повторення" (recurrence) in the event form.
   - Source: 184613143
 - Practice: [P28 Recurring assignments](../best-practices.md#assignments-meetings-and-recurring-work)
+- **Every path (by hand, template, rule, API, import):** [Answer an invitation, change or move a meeting](../functions/control.md#answer-an-invitation-change-or-move-a-meeting); [A weekly meeting that repeats](../functions/control.md#a-weekly-meeting-that-repeats)
 
 ### "Separate calendars: per position, project, payments"
 **Goal behind it:** see the right plan and share only part of it.
@@ -203,12 +222,15 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Share one calendar** - with users, positions, departments, work groups.
   - How to switch it on: "Календарі" -> hover the calendar -> "Відкрити доступ" (open access).
   - Source: 184613143
+- **Every path (by hand, template, rule, API, import):** [Separate calendars (per position, project, payments) and sharing](../functions/control.md#separate-calendars-per-position-project-payments-and-sharing)
 
 ### "Not enter meetings twice - Microsoft Teams"
 **Goal behind it:** one schedule in both systems.
-- **Teams calendar sync** - both ways (default) or one way; new events can get a Teams link; earlier events are not moved.
+- **Teams calendar sync** - both ways (default) or one way; every new event created in Schrift in a Microsoft calendar that supports Teams becomes a Teams meeting by itself, with no choice, and the link appears in the event's "Опис" a little later; earlier events are not moved.
   - How to switch it on: "Календар" -> "Зовнішні календарі" (external calendars) -> "Підключити новий акаунт" -> "Додати календар"; tariff not described in the help. If Microsoft asks for an administrator's consent, the client's IT must grant the Microsoft 365 administrator consent (product owner, 17.12.2026).
   - Source: 184613143
+  - Source: product specification (calendars/meetings.md, rule 7 "Создание Teams"), 22.12.2026 - the help statement that new events "can get" a Teams link (184613143) is outdated: every new event in a Teams-capable Microsoft calendar becomes a Teams meeting, the user has no choice.
+- **Every path (by hand, template, rule, API, import):** [Not enter meetings twice: sync with Microsoft (Teams) calendar](../functions/control.md#not-enter-meetings-twice-sync-with-microsoft-teams-calendar)
 
 ## Analytics and Score
 
@@ -226,6 +248,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Own dashboard** - "+ Картка показника" (KPI card), "+ Графік" (chart), "+ Таблиця" (table); "Загальний" (shared) shows it to colleagues.
   - How to switch it on: "Аналітика" -> "Дашборди" -> "+ Створити"; right to change the Score report.
   - Source: -1509480748
+- **Every path (by hand, template, rule, API, import):** [Dashboards and own charts](../functions/documents.md#dashboards-and-own-charts)
 
 ### "How on time does each person work"
 **Goal behind it:** a fair measure for motivation and coaching.
@@ -235,12 +258,14 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Weights** - sum 100%, 0 switches an indicator off; from the current month on.
   - How to switch it on: "Налаштування компанії" (company settings) -> "Ваги показників «Здоров'я процесів»"; an administrator with that right.
   - Source: score, -15
+- **Every path (by hand, template, rule, API, import):** [Reports: reading speed, task execution, created objects, Score](../functions/documents.md#reports-reading-speed-task-execution-created-objects-score)
 
 ### "Deadlines count in working days only"
 **Goal behind it:** a 2-day deadline set on Friday evening does not fall on Sunday.
 - **"Рахувати терміни задач лише в робочий час"** (count deadlines in working time only) - with "Графік роботи" (work schedule; default Mon-Fri 09-13, 14-18); holidays are not counted yet; analytics always uses the schedule.
   - How to switch it on: "Загальні налаштування" (general settings), under "Термін"; the owner, an administrator or a custom role with that right.
   - Source: -15, -1509480748
+- **Every path (by hand, template, rule, API, import):** [Set a deadline once and have it counted for every sent row](../functions/control.md#set-a-deadline-once-and-have-it-counted-for-every-sent-row)
 
 ### "Our own AI watches deadlines and reports"
 **Goal behind it:** routine checks without a person spending time.
@@ -266,6 +291,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - How to switch it on: automatic; manual update in the document by its owner or editors.
   - Source: 827971532
 - Practice: [P11 Approval above an amount threshold](../best-practices.md#procurement), [P1 Contract approval sheet](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Let data decide signers, access, tasks and status (the rule itself)](../functions/control.md#let-data-decide-signers-access-tasks-and-status-the-rule-itself)
 
 ### "One table instead of dozens of rules"
 **Goal behind it:** route by project, region or counterparty and change it in one row.
@@ -277,6 +303,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: -49
 - **"Лише один результат"** (one result only) - one person when several match.
   - Source: 899539613
+- **Every path (by hand, template, rule, API, import):** [Conditions: when a step applies](../functions/control.md#conditions-when-a-step-applies); [Custom tables and functions for conditions](../functions/documents.md#custom-tables-and-functions-for-conditions)
 
 ### "Incoming from Вчасно gets the right owner"
 **Goal behind it:** our signer owns the document, not a general mailbox.
@@ -295,6 +322,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: 717510934, -15
 - **"Універсальне блокування"** (universal block) - blocks a document until fields are filled.
   - Source: 53834441
+- **Every path (by hand, template, rule, API, import):** [Rule action: open or close access to the document](../functions/control.md#rule-action-open-or-close-access-to-the-document)
 
 ### "Change rules safely and see why one failed"
 **Goal behind it:** test without harm, find the cause yourself.
@@ -305,6 +333,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: -48
 - **Logs** - "Журнал правила" (rule log) and the counter "Документів з помилками налаштування" (documents with setup errors).
   - Source: -48, 717510934
+- **Every path (by hand, template, rule, API, import):** [Apply a changed rule to existing documents, stop and resume rules](../functions/control.md#apply-a-changed-rule-to-existing-documents-stop-and-resume-rules); [See why a rule did or did not work](../functions/control.md#see-why-a-rule-did-or-did-not-work)
 
 ### "Apply a changed rule to existing documents"
 **Goal behind it:** old documents follow the new logic.
@@ -314,6 +343,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Full reset of one document** - hard-update to what the rules say.
   - How to switch it on: a user with the right to change rules.
   - Source: 827971532
+- **Every path (by hand, template, rule, API, import):** [Apply a changed rule to existing documents, stop and resume rules](../functions/control.md#apply-a-changed-rule-to-existing-documents-stop-and-resume-rules)
 
 ## Audit trail, valuables and service
 
@@ -327,6 +357,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Company settings history** - "Історія змін" (change history), read-only.
   - How to switch it on: "Акаунт компанії"; owner, administrator or custom role; paid tariffs.
   - Source: -15, -6
+- **Every path (by hand, template, rule, API, import):** [Events history of a document](../functions/documents.md#events-history-of-a-document)
 
 ### "Shared information is not deleted later"
 **Goal behind it:** what colleagues saw stays as it was.
@@ -342,6 +373,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Transfer block** - a move needs the blocker's permission.
   - Source: -9
 - Practice: [P9 Staff change: an employee leaves or moves](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [Register a valuable and keep its history](../functions/documents.md#register-a-valuable-and-keep-its-history); [Hand over, accept, write off a valuable](../functions/documents.md#hand-over-accept-write-off-a-valuable); [Inventory of valuables](../functions/documents.md#inventory-of-valuables)
 
 ### "Is our encryption agent working"
 **Goal behind it:** know its state and what happens if it stops.
@@ -354,6 +386,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **External API** - tasks, reminders, approvals, automation rules.
   - How to switch it on: external API option and an API key.
   - Source: api-scenarios, api-operations
+- **Every path (by hand, template, rule, API, import):** [Follow what happens to documents from an external system](../functions/signing.md#follow-what-happens-to-documents-from-an-external-system)
 
 ### "Hide the overdue-payment banner"
 **Goal behind it:** the team is not alarmed while payment is on its way.
