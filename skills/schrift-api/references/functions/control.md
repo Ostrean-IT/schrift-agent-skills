@@ -161,7 +161,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Send one letter to many persons by a schedule (mailing rules)
 - **Manually:** tab "Правила розсилки" of "Шаблони листів": template, sender position, persons filter by attributes, period, extra addressees; a recipient who unsubscribed or has no e-mail is skipped; availability depends on the company's rights (it is tied to the vendor-side client list).
 - **Automation rule:** no.
-- **API:** ListTemplateEMailItems, GetTemplateEMailItem, CreateTemplateEMailItem, UpdateTemplateEMailItem, DeleteTemplateEMailItem; a new rule sends nothing until its campaign is started, and starting, pausing or stopping the campaign is done only in the web app.
+- **API:** ListTemplateEMailItems, GetTemplateEMailItem, CreateTemplateEMailItem, UpdateTemplateEMailItem, DeleteTemplateEMailItem; a new rule sends nothing until its campaign is started, and starting, pausing or stopping the campaign is done in the web app (an API route for it is not listed here - search the OpenAPI file).
 - **Goals:** not in the help
 
 ## Automation rules
@@ -241,7 +241,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Schedule a meeting and see when everyone is free
 - **Manually:** "Календар" -> a slot: subject, start, end, "Весь день", participants (colleagues, contacts, groups, positions), place, description, files, reminders (default 15 minutes before); busy/free of the participants is shown; others see a private meeting as "Зайнято".
 - **Template / rule:** no.
-- **API:** ListCalendarEvents (`GET External/Documents/CalendarEvents`), InviteCalendarEventAttendees; no route to create an event.
+- **API:** ListCalendarEvents (`GET External/Documents/CalendarEvents`), InviteCalendarEventAttendees; creating an event: not listed here - search the OpenAPI file.
 - **Import:** external calendar sync (below).
 - **Grows into:** manual meeting -> recurrence -> external calendar sync -> Teams meetings.
 - **Goals:** [Schedule a meeting and see when everyone is free](../goals/control.md#schedule-a-meeting-and-see-when-everyone-is-free)

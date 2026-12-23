@@ -158,7 +158,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 ### "See at a glance at which stage every task is"
 **Goal behind it:** spot stuck work and overloaded people.
 - **"Канбан-дошка" (Kanban board)** - columns "Чернетка", "На підтвердженні", "У роботі", "Виконана" (done) with counts and sub-columns for custom statuses; filters by direction, type, tags, "Мої фільтри" (my filters).
-  - How to switch it on: "Задачі" -> left panel "Канбан-дошка"; web only.
+  - How to switch it on: "Задачі" -> left panel "Канбан-дошка" in the web app.
   - Source: -1759596962
 - **Drag a card** - changes the status of "Виконання" (execution) tasks; if an action is needed its window opens.
   - Source: -1759596962

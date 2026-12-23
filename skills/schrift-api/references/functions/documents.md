@@ -92,7 +92,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Hand a person's documents to another position (staff change)
 - **Manually:** an authorized administrator picks the objects or the whole set and the target position; the transfer runs as a background job.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** one-off transfer -> successor access rules by position.
 - **Goals:** [An employee leaves: hand their work to a successor](../goals/people.md#an-employee-leaves-hand-their-work-to-a-successor)
 
@@ -131,7 +131,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Favourites and watching
 - **Manually:** star a document, task, event or file; switch on watching to get notifications about all actions; both marks are personal per position.
-- **API:** filter `IsFavorite` in the lists; no write route.
+- **API:** filter `IsFavorite` in the lists; marking: not listed here - search the OpenAPI file.
 - **Grows into:** personal marks -> saved filter "favourites".
 - **Goals:** [Too many or too few notifications](../goals/notifications.md#too-many-or-too-few-notifications)
 
@@ -229,7 +229,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Tidy tags: rename, merge, archive, export
 - **Manually:** "Довідники" -> "Теги": rename, deactivate to "Архів", delete, mark AI categories with a hint for the AI, export to XLSX; "Замінити" moves one tag to other tags in all documents, tasks and files and deletes the source.
-- **API:** `GET External/Dictionaries/Tags`, `GET External/Tags`; `POST/PATCH/DELETE External/Dictionaries/Tags`; `PUT External/Tags/{TagId}/Active` after the release (in the API documentation, not in endpoints.md); no route merges tags.
+- **API:** `GET External/Dictionaries/Tags`, `GET External/Tags`; `POST/PATCH/DELETE External/Dictionaries/Tags`; `PUT External/Tags/{TagId}/Active` after the release (in the API documentation, not in endpoints.md); merging tags: not listed here - search the OpenAPI file.
 - **Import:** tags can come with dictionary import.
 - **Grows into:** free tags -> tidy directory -> AI categories.
 - **Goals:** [Group documents by project without folders](../goals/documents.md#group-documents-by-project-without-folders)
@@ -243,7 +243,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Directory changes reach all users by themselves
 - **Manually:** a changed directory appears in every open browser and on mobile without reload; the history of directory changes is a screen of its own.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Goals:** not in the help
 
 ## Files
@@ -276,7 +276,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Section "Файли": one list of files of all objects
 - **Manually:** main menu "Файли": filters "Мої файли", "На розгляді", "Видалені"; mode "Папки"; the page address keeps the filter.
-- **API:** `GET External/Documents/{DocumentId}/Files` per document; no route lists the files of all objects.
+- **API:** `GET External/Documents/{DocumentId}/Files` per document; the files of all objects at once: not listed here - search the OpenAPI file.
 - **Grows into:** file search -> folders.
 - **Goals:** not in the help
 
@@ -288,7 +288,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Encrypt the company's documents
 - **Manually:** the company starts encryption or decryption in company settings; keys live with the company's own agent; some features (AI tags, the full document archive) are limited in an encrypted company.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** one company key -> agent on the company's own server.
 - **Goals:** [Nobody, not even the vendor, can read our documents](../goals/people.md#nobody-not-even-the-vendor-can-read-our-documents) | [Install the encryption agent](../goals/intake.md#install-the-encryption-agent)
 
@@ -308,13 +308,13 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Dashboards and own charts
 - **Manually:** an analyst creates, saves and copies dashboards from widgets and filters within read and edit rights; indicators come from analytical cubes and lead from a group to the documents and tasks behind it.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** one chart -> a management dashboard.
 - **Goals:** [My own report or chart for the management](../goals/control.md#my-own-report-or-chart-for-the-management)
 
 ### Reports: reading speed, task execution, created objects, Score
 - **Manually:** section "Звіти": "Прочтение действия", "Исполнение задач", "Созданные объекты" by department and period; "Score" rates positions monthly with awards, "Мій SCORE" for the employee; export of the results.
-- **API:** no route for the reports; the Score weights: `GET External/QualityScore/weights`, `PUT` of the same address after the release (all five weights are replaced) (in the API documentation, not in endpoints.md).
+- **API:** the reports: not listed here - search the OpenAPI file; the Score weights: `GET External/QualityScore/weights`, `PUT` of the same address after the release (all five weights are replaced) (in the API documentation, not in endpoints.md).
 - **Grows into:** report by hand -> rule that watches deadlines.
 - **Goals:** [How on time does each person work](../goals/control.md#how-on-time-does-each-person-work)
 
@@ -335,6 +335,6 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Inventory of valuables
 - **Manually:** a manual inventory creates a task for the checked position, which confirms each valuable; it can be finished only when all current valuables are confirmed.
 - **Automation rule:** a schedule in company settings starts it by itself: frequency (quarter, year; year by default) and day of month; zero switches it off.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** yearly inventory -> quarterly inventory by department.
 - **Goals:** [Keep track of company valuables](../goals/control.md#keep-track-of-company-valuables)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.3 - 2026-12-23
+
+Lessons from practice; the skill no longer says what the API lacks.
+
+- "Lessons from practice" holds its first fifteen lessons, each checked by people who know the product: changing the registration mode, the condition "party field is empty", a request to raise the API limit, "put it into the creator's task", editing a signed document card, "the rules do not work on this document", empty strings from an integration, the stage of a plan row, editing a rule, what waits for a position, a counterparty with contacts in one import (a resend with an existing key does not update the record - change values with `ModifyContacts` or `UpdateContact`), a link to a document, a contractor's key, two "До виконання" items, and a manager who should learn of an overdue task.
+- The reference files no longer state that an operation has no API route or is only read or only in the web app: they say "not listed here - search the OpenAPI file", because the API grows every week. A new test, `tests/test_skill_text.py`, fails the release when such a statement comes back.
+- Tax invoices: the M.E.Doc exchange carries primary documents; tax documents stay in the tax program, do not come into Schrift by themselves and are not registered from Schrift; copies can be kept as documents of their own type, linked to the act.
+- Restoring a deleted document: a free number is kept; a number taken meanwhile needs the agreement to a suffix (238/1); the assistant does not promise the number before checking.
+- "How to answer", step 8: "Set it up?" is offered only with a working key and an API route found for the setting; otherwise the reply gives the steps in the web app.
+- The description also calls the skill on "how do I set up ... in Schrift" and "let us discuss the options".
+
 ## 1.7.2 - 2026-12-23
 
 Checks before writing the company's setup through the API.

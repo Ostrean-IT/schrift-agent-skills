@@ -41,7 +41,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** tick the alternative-execution mark in the row and pick several positions, a department, an organisation or a recipient group; the first to sign closes the task for the rest
 - **Template:** the mark is stored in template rows
 - **Automation rule:** the mark is stored in rule actions
-- **API:** no External API route of its own (the mark is part of the plan row and of the task)
+- **API:** not listed here - search the OpenAPI file (the mark is part of the plan row and of the task)
 - **Grows into:** a row for one named person -> a row for a group "whoever is free" -> a recipient group reused in rules
 - **Goals:** [Any one of them can sign](../goals/signing.md#any-one-of-them-can-sign---whoever-is-free)
 
@@ -91,7 +91,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Pick signers by department, region, project or amount
 - **Automation rule:** signer formula in a rule row: a fixed value, the document owner, a lookup by a shared attribute, or a table; department hierarchy elements; step condition "Сума документа"; step condition "Підписант" (exists / none / all, by kind and state)
-- **API:** rules are read and written through the External rule routes (`External/AutoRules`, `External/AutoRule/...`); custom tables are read (`External/CustomTables`) and written after the release; no route builds a signer by formula in one call
+- **API:** rules are read and written through the External rule routes (`External/AutoRules`, `External/AutoRule/...`); custom tables are read (`External/CustomTables`) and written after the release; a signer by formula in one call: not listed here - search the OpenAPI file
 - **Grows into:** manual choice -> rule with a formula -> one table instead of dozens of rules
 - **Goals:** [Signers should be picked by department, region, project or amount](../goals/signing.md#signers-should-be-picked-by-department-region-project-or-amount)
 
@@ -132,7 +132,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** an administrator switches on "Рев'ю"; add a row "Рев'ю"; the review row warns when the version changed after your review
 - **Template:** review row in the template
 - **Automation rule:** review row in the rule
-- **API:** no External API route of its own (row type of the plan)
+- **API:** not listed here - search the OpenAPI file (a row type of the plan)
 - **Grows into:** informal chat about the text -> review stage -> locked route
 - **Goals:** [Agree the text first](../goals/signing.md#agree-the-text-first-so-that-small-edits-do-not-break-approvals)
 
@@ -140,7 +140,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** field "Організація" (organisation) in the expanded signature or seal row
 - **Template:** the field in the template row
 - **Automation rule:** the field in the rule row; changeable only by a super-administrator in linked, alternative, template and rule rows
-- **API:** no External API route of its own
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** one entity -> several entities with code checks of keys -> exchange with Вчасно/ПТАХ that requires the organisation
 - **Goals:** [We have several legal entities](../goals/signing.md#we-have-several-legal-entities---which-one-signs)
 
@@ -184,19 +184,19 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** row type "Печатка" (seal) in "Процес підписання"; the saved pair of file keys is one tile; a seal cannot be signed with a cloud key
 - **Template:** seal row in the template
 - **Automation rule:** seal row in the rule
-- **API:** no External API route of its own
+- **API:** not listed here - search the OpenAPI file.
 - **Grows into:** seal by a named employee -> saved pair -> company seal applied through the service
 - **Goals:** [Signature and company seal in one click](../goals/signing.md#signature-and-company-seal-in-one-click)
 
 ### Sign many documents at once
 - **Manually:** central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; a mass refusal also exists
-- **API:** no External API route for the batch (sign each task)
+- **API:** the batch: not listed here - search the OpenAPI file (or sign each task)
 - **Grows into:** one signature -> mass signing with a saved key
 - **Goals:** [Sign many documents at once](../goals/signing.md#sign-many-documents-at-once)
 
 ### Sign from the phone
 - **Manually:** the signer gets an event in the mobile app and signs from the signing task
-- **API:** no External API route of its own
+- **API:** not listed here - search the OpenAPI file.
 - **Goals:** [Sign from the phone in the mobile app](../goals/signing.md#sign-from-the-phone-in-the-mobile-app)
 
 ### Prove that a signature is valid and choose its file format
@@ -220,7 +220,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Public signing for people without a company
 - **Manually:** public.ostrean.com, "Підписати документ" ("Шрифт.Підпис"): upload files, add signers by e-mail, sign, download the protocol; the draft can be moved into Schrift
-- **API:** no External API route (a separate public facade)
+- **API:** not listed here - search the OpenAPI file (a separate public facade)
 - **Grows into:** free one-off signing -> own company in Schrift with the same document
 - **Goals:** [I have no company in Schrift, but need signatures](../goals/external.md#i-have-no-company-in-schrift-but-need-signatures)
 
@@ -300,7 +300,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Favourites and watching a document or a task
 - **Manually:** star ("Обране") a document, task, event or file; switch watching on or off to get notices of every action; the author watches by default
-- **API:** no External API route (personal marks of the employee)
+- **API:** not listed here - search the OpenAPI file (personal marks of the employee)
 - **Goals:** not in the help
 
 ### Send a message or a note inside a document

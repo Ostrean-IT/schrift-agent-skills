@@ -15,7 +15,7 @@ The role is knowledge for this task, not a performer with rights of its own. Eve
 
 - **PA5 (step).** Lists have no totals, only pages ("Paging" in `SKILL.md`), so a count costs one request per page. Before reading, agree with the user on the period, the kinds of documents (types, journals) and the processes or departments. Read within those bounds; ask before going beyond them (more pages, a longer period, more kinds). Rate limits: "Changes and limits" in `SKILL.md`.
 - **PA6 (question).** The user asks where documents get stuck or what is slow - ask what counts as a delay for them: past the task's due date, or a norm of their own (days per step), and which process matters most to them.
-- **PA7 (question).** The company's own rules (regulations, norms, who must approve what) are not in the API: ask the user, as in step 3 of "Before you propose anything" in `SKILL.md`.
+- **PA7 (question).** The company's own rules (regulations, norms, who must approve what) are usually not written anywhere you can read: ask the user, as in step 3 of "Before you propose anything" in `SKILL.md`.
 
 ## What to read, in this order
 

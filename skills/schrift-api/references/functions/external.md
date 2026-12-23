@@ -40,14 +40,14 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Fix, archive, merge or delete counterparty records
 - **Manually:** edit in the directory or info window; "Архівувати" (archive) closes the guest access of the counterparty and its contacts; delete only a record with no references; card menu "Об'єднати з дублікатом" [merge with duplicate] with "Поміняти місцями" [swap which stays] - irreversible; contacts merge the same way.
-- **API:** `PATCH` and `DELETE External/Dictionaries/Agents`; no External API route for merging.
+- **API:** `PATCH` and `DELETE External/Dictionaries/Agents`; merging: not listed here - search the OpenAPI file.
 - **Import:** a batch can change and archive records (a code change to a duplicate together with archiving is refused).
 - **Grows into:** one-off clean-up -> regular de-duplication when the directory is fed by an import.
 - **Goals:** [Fix or clean up counterparty data](../goals/external.md#fix-or-clean-up-counterparty-data)
 
 ### See the history of changes of a counterparty
 - **Manually:** counterparty card -> history (who added, changed, archived, deleted or merged a counterparty, contact or contact detail); needs the extended-administration part of the tariff.
-- **API:** no External API route for the counterparty history (company change log is a separate read).
+- **API:** the counterparty history: not listed here - search the OpenAPI file (the company change log is a separate read).
 - **Grows into:** audit of directory changes after an import goes wrong.
 - **Goals:** not in the help
 
@@ -92,7 +92,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Decide who in the company may deal with outside parties
 - **Manually:** three switches: the organization tab "Зовнішні комунікації" (contact with counterparties on or off for all its positions), the role "Зовнішні комунікації" on a position (also needed to send letters and to integrate mail), and the company setting that adds this role to every new position (on by default).
 - **Template:** a template's executors and recipients still need the role to reach counterparties.
-- **API:** `GET External/Dictionaries/Roles`; the role is given to a position (`PositionRoles` in `PATCH External/Dictionaries/Positions`) or to an assignment (`Roles`/`AddRoles`/`DeleteRoles` in `PATCH External/Dictionaries/Assignments`); the company setting is in `External/Customers/Settings` (in the API documentation, not in endpoints.md); no route changes the organization switch.
+- **API:** `GET External/Dictionaries/Roles`; the role is given to a position (`PositionRoles` in `PATCH External/Dictionaries/Positions`) or to an assignment (`Roles`/`AddRoles`/`DeleteRoles` in `PATCH External/Dictionaries/Assignments`); the company setting is in `External/Customers/Settings` (in the API documentation, not in endpoints.md); the organization switch: not listed here - search the OpenAPI file.
 - **Import:** roles of assignments can be set by the assignments batch.
 - **Grows into:** a few trusted people -> role granted by default to every new position -> organization-level switches per legal entity.
 - **Goals:** [Who in our company may write to counterparties?](../goals/external.md#who-in-our-company-may-write-to-counterparties)
@@ -113,21 +113,21 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Collect signatures without a Schrift company
 - **Manually:** public site "Шрифт.Підпис": upload files, add signers by email, everyone signs one document; the creator can "Продовжити у Шрифт" [continue in Schrift] and move everything to a company; unfinished documents are deleted after a period of inactivity with a warning; a counterparty that cannot open links can sign in its own system and send the signature file back.
-- **API:** no External API route (the site has its own public interface).
+- **API:** not listed here - search the OpenAPI file (the site has its own public interface).
 - **Import:** import of an outside signature file into the signing row.
 - **Grows into:** free one-off signing -> own company with templates and routes.
 - **Goals:** [I have no company in Schrift, but need signatures](../goals/external.md#i-have-no-company-in-schrift-but-need-signatures); [The counterparty won't open our links](../goals/external.md#the-counterparty-wont-open-our-links)
 
 ### Work with a partner who also uses Schrift (Intercompany)
 - **Manually:** the partner presses "Продовжити у Шрифт" in the guest view and moves the document to a position with the role "Зовнішні комунікації"; each company then keeps its own synchronised copy (documents, tasks, files, routes, signatures); a common signing order is shown with copies of partner rows; "Дозволити зміну документа" [allow change] after signatures; the Communications list per position shows who talks to whom.
-- **API:** the shared document is read as any document; access and guest calls as above; no External API route for the Intercompany move itself.
+- **API:** the shared document is read as any document; access and guest calls as above; the Intercompany move itself: not listed here - search the OpenAPI file.
 - **Import:** counterparty cards of partner companies arrive by themselves and update when the partner changes its card.
 - **Grows into:** guest link -> partner moves to Schrift -> both sides on one route -> shared card updates.
 - **Goals:** [Our partner also uses Schrift](../goals/external.md#our-partner-also-uses-schrift); [Signing order with another company](../goals/external.md#signing-order-with-another-company); [Change a contract after the counterparty signed](../goals/external.md#change-a-contract-after-the-counterparty-signed)
 
 ### Stop contact with a company or a person
 - **Manually:** block one contact or counterparty for your own position (mutual, only for that position) in the employee profile or the counterparty window; deactivate for the whole company in the directory or the organization tab "Зовнішні комунікації"; a non-administrator can block only if the organization allows external contact and the position holds the role.
-- **API:** `IsActive=false` in `PATCH External/Dictionaries/Agents` or `.../Persons` deactivates a counterparty or a contact person for the whole company (in the API documentation, not in endpoints.md); no route blocks a contact for one position.
+- **API:** `IsActive=false` in `PATCH External/Dictionaries/Agents` or `.../Persons` deactivates a counterparty or a contact person for the whole company (in the API documentation, not in endpoints.md); blocking a contact for one position: not listed here - search the OpenAPI file.
 - **Grows into:** one blocked contact -> deactivated counterparty for the company.
 - **Goals:** [Stop all contact with this company or person](../goals/external.md#stop-all-contact-with-this-company-or-person)
 
@@ -136,7 +136,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Connect Вчасно and set who receives incoming documents
 - **Manually:** "Адміністрування" -> "Акаунт компанії" -> "Інтеграції" -> "Інтеграція з Вчасно" -> "Підключити": API key and ЄДРПОУ, default signer, position that receives incoming documents, option of automatic state sync (about once a minute; Schrift turns it off after two refusals of the key in a row), field of own-side emails that must not decide the owner, table "Типи документів Вчасно" (document categories), turn the connection off or delete it.
 - **Automation rule:** formula "Об'єкт.Інтеграції.Наш підписант Вчасно за email.Посада" with "Змінити власника" and "Записати посаду в атрибут контрагента" routes an incoming document to the right owner.
-- **API:** no External API route for the connection settings.
+- **API:** the connection settings: not listed here - search the OpenAPI file.
 - **Import:** history loads below.
 - **Grows into:** one key -> categories mapped to document types -> rules by our signer's email -> history load.
 - **Goals:** [Exchange documents through Вчасно](../goals/external.md#exchange-documents-through-вчасно); [Incoming from Вчасно should reach the right person](../goals/external.md#incoming-from-вчасно-should-reach-the-right-person)
@@ -151,7 +151,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Bring documents from Вчасно: history, one document, failed ones
 - **Manually:** integration card -> "Додатково" [Advanced]: "Завантажити документи за період з Вчасно", "Оновити документ Вчасно в Шрифт" (by document id), "Синхронізувати з Вчасно документи, не оброблені в Шрифт", "Не оновлювати документи, що знаходяться у Вчасно на поточний момент" (before turning auto sync on); only one process runs at a time; counters show total and unprocessed.
-- **API:** no route for the loads from Вчасно; `POST External/Documents/{DocumentId}/CheckVchasnoDocumentDeleted` checks one document (in the API documentation, not in endpoints.md).
+- **API:** the loads from Вчасно: not listed here - search the OpenAPI file; `POST External/Documents/{DocumentId}/CheckVchasnoDocumentDeleted` checks one document (in the API documentation, not in endpoints.md).
 - **Import:** this is the import path for Вчасно.
 - **Grows into:** history by years -> auto sync on.
 - **Goals:** [Can we bring in the documents we already have in Вчасно?](../goals/intake.md#can-we-bring-in-the-documents-we-already-have-in-вчасно)
@@ -159,14 +159,14 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Exchange documents with counterparties who use M.E.Doc (ПТАХ)
 - **Manually:** "Акаунт компанії" -> "Інтеграції" -> "ПТАХ": create the agent key, install the agent on a company computer, add own organizations with the receiving position and default signer, optional "Лише читання" and auto sync; the card shows agent status ("На зв'язку" / "Немає зв'язку"), licence and last received document; outgoing: own signers first, then the counterparty row with platform "ПТАХ", PDF first, up to 30 attachments of 50 MB; states from "Підготовка XML" to "Підписано отримувачем" / "Відхилено отримувачем"; recall and retry actions; incoming: "Надіслати" to the signer, "Прийняти" (КЕП) or "Відхилити" with a reason.
 - **Template:** a template route with a ПТАХ row and own signers.
-- **API:** `POST External/Documents/{DocumentId}/SendPtakh` (send), `.../WithdrawSendPtakh` and `.../WithdrawSendPtakhEnforce` (withdraw before delivery), `.../RecallPtakh` (recall a delivered one), `.../RetrySendPtakh` (retry an attempt with an unknown outcome), `.../ResendPtakh` (send the company's answer again), `.../ConvertPtakhMainFileToPdf` (in the API documentation, not in endpoints.md); the agent and the organizations are set only in the web app.
+- **API:** `POST External/Documents/{DocumentId}/SendPtakh` (send), `.../WithdrawSendPtakh` and `.../WithdrawSendPtakhEnforce` (withdraw before delivery), `.../RecallPtakh` (recall a delivered one), `.../RetrySendPtakh` (retry an attempt with an unknown outcome), `.../ResendPtakh` (send the company's answer again), `.../ConvertPtakhMainFileToPdf` (in the API documentation, not in endpoints.md); the agent and the organizations are set in the web app (an API route for them is not listed here - search the OpenAPI file).
 - **Import:** incoming documents arrive on their own while the agent is online; the queues survive a pause, except "Результат невідомий" [result unknown].
 - **Grows into:** key and agent -> organizations and signers -> templates for acts and invoices -> read-only mode while another system handles incoming.
 - **Goals:** [Our counterparties work in M.E.Doc](../goals/external.md#our-counterparties-work-in-medoc); [Send a document to M.E.Doc and see where it is](../goals/external.md#send-a-document-to-medoc-and-see-where-it-is); [Accept a document that came from M.E.Doc](../goals/external.md#accept-a-document-that-came-from-medoc); [Is the ПТАХ exchange working?](../goals/external.md#is-the-птах-exchange-working)
 
 ### Exchange documents with state bodies through СЕВ ОВВ
 - **Manually:** after joining on the Дія portal, "Акаунт компанії" -> "Інтеграції": organization with ЄДРПОУ, "СЕВ ОВВ ID", password and the receiving position; up to three connection points per company, and the same organization or system id cannot be connected twice; a connection can be turned off or deleted, the receiving position changed; a participant of СЕВ ОВВ is found by name or ЄДРПОУ (also in the new-counterparty window); a manual "check now" for incoming.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Import:** incoming messages are fetched by the background poll and become documents with files and events.
 - **Grows into:** one connection -> several organizations -> templates for official correspondence.
 - **Goals:** [Send documents to state bodies](../goals/external.md#send-documents-to-state-bodies)
@@ -177,14 +177,14 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** the employee profile tab "Email інтеграції": a Schrift mailbox per position (no mail server needed), or any number of own external mailboxes over IMAP (receive, send or both; sender name; option to delete letters from the mailbox after import); Gmail needs an app password because Google sign-in is not offered; the poll is frequent for active users and rarer for idle ones; "Перевірити нову пошту зараз" checks now; administrators can check the mailboxes of chosen positions.
 - **Template:** a document template can be applied when a document is made from a letter.
 - **Automation rule:** rules handle a letter as any incoming document once it exists; known senders never go to spam.
-- **API:** no External API route to connect or poll a mailbox; received letters are read as objects with `EntityType` 50 (`GET External/Documents`).
+- **API:** connecting or polling a mailbox: not listed here - search the OpenAPI file; received letters are read as objects with `EntityType` 50 (`GET External/Documents`).
 - **Import:** the letter and its allowed attachments are saved first, and the original is deleted from the mailbox only afterwards when the option is on; a failing mailbox is retried with growing pauses and shows its error in the profile; encrypted companies are read through the encryption agent.
 - **Grows into:** personal mailbox -> mailboxes of all positions loaded from Excel -> shared mailbox of a position for assistants and acting persons -> letters turned into documents by a rule.
 - **Goals:** [Can letters come straight into Schrift?](../goals/intake.md#can-letters-come-straight-into-schrift); [Why has a letter not arrived yet?](../goals/intake.md#why-has-a-letter-not-arrived-yet)
 
 ### Connect mailboxes for the whole company and handle leavers
 - **Manually:** "Акаунт компанії" -> tab "Інтеграція": upload the list of emails from Excel; position card in "Організаційна структура" -> "Email інтеграції" manages any position; "Деактивувати" stops import and sending and keeps the settings, the bin icon disconnects fully; the mailbox of a position is open to its assistants and acting persons.
-- **API:** no External API route.
+- **API:** not listed here - search the OpenAPI file.
 - **Import:** Excel list of mailboxes.
 - **Grows into:** one mailbox -> all staff -> clean-up when people leave.
 - **Goals:** [Connect mailboxes for all employees at once](../goals/intake.md#connect-mailboxes-for-all-employees-at-once); [My assistant and my acting person need my mailbox](../goals/intake.md#my-assistant-and-my-acting-person-need-my-mailbox); [An employee left: stop their mailbox](../goals/intake.md#an-employee-left-stop-their-mailbox)
@@ -192,7 +192,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Write, send and reply to a letter from Schrift
 - **Manually:** "Створити -> Email" (needs a Schrift or own mailbox and the role "Зовнішні комунікації" to send): recipients "Кому / Копія / Прихована копія", position signature, template choice, drafts, reply, reply all, forward; a letter with only internal recipients stays inside Schrift; the sender address must belong to the position.
 - **Template:** letter templates (with versions and languages) preset the type, subject and text.
-- **API:** no route to create or send a letter; letter templates and types are kept through the API: `External/Templates/EMails` (create, change, copy, texts per language, delete) and `External/EMailTypes` (in the API documentation, not in endpoints.md).
+- **API:** creating or sending a letter: not listed here - search the OpenAPI file; letter templates and types are kept through the API: `External/Templates/EMails` (create, change, copy, texts per language, delete) and `External/EMailTypes` (in the API documentation, not in endpoints.md).
 - **Grows into:** one-off letter -> template -> mailing campaign.
 - **Goals:** not in the help
 

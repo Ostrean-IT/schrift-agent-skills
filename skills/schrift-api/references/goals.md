@@ -243,7 +243,7 @@ Find the person's question or a close one, offer its goals as lettered options; 
 - "Incoming from Вчасно should reach the right person" - incoming documents have a signer and an owner.
 
 **M.E.Doc through ПТАХ** ([open](goals/external.md#medoc-through-птах))
-- "Our counterparties work in M.E.Doc" - exchange acts, invoices, waybills, contracts without them using Schrift.
+- "Our counterparties work in M.E.Doc" - exchange acts, invoices, waybills, contracts without them using Schrift; tax invoices (ПН, РК) stay in the tax program and do not come into Schrift by themselves.
 - "Send a document to M.E.Doc and see where it is" - track an outgoing document.
 - "Accept a document that came from M.E.Doc" - incoming documents reach the right signer.
 - "Is the ПТАХ exchange working?" - keep the integration healthy.

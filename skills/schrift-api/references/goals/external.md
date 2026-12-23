@@ -282,6 +282,9 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Nothing lost while it is off** - queues on both sides, except "Результат невідомий" (result unknown).
 - **Who may send** - organization allowed external contact, role "Зовнішні комунікації", counterparty with ЄДРПОУ.
 - Source: 1565648315
+- **Tax documents stay in the tax program** - the exchange carries primary documents (acts, invoices, waybills, contracts). Schrift does not process tax documents: in "Налаштування роздільного прийому" of the company's M.E.Doc settings cabinet the СЕА rows (ПН, РК, ТТН; АН, РК) stay with the program where the company works with tax documents. So tax invoices do not come into Schrift from M.E.Doc by themselves, and Schrift does not register them with the tax authority - say both plainly when asked where to keep tax invoices. To keep copies in Schrift: a document type of their own (for example "Податкова накладна", added by an administrator in the document types), each invoice a document of that type with its PDF and counterparty, linked to its act; the list of documents finds them by type, period and counterparty.
+  - How to switch it on: nothing to switch on for the exchange; the separate-reception settings are made in M.E.Doc.
+  - Source: 1565648315
 - **One system per ЄДРПОУ** - never run M.E.Doc and API.ПТАХ at the same time for one ЄДРПОУ: with two installations in parallel documents are lost; keep only one. Schrift shows this warning when the organization is chosen in the ПТАХ settings.
   - How to switch it on: "Інтеграції" -> "ПТАХ" (company administrator).
   - Not described in the help (22.12.2026).
