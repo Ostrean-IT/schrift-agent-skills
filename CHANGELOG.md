@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.2 - 2026-12-23
+
+Checks before writing the company's setup through the API.
+
+- New reference `references/settings-writes.md`: for each write to templates and their routes, template files, e-mail templates and mailing rules, send groups, table types, company settings, attributes, document and e-mail types, other dictionaries, custom tables and functions, journals, roles and department administrators - what to count, show or ask before the write and what to read back after it, by `operationId`. Operations not open on every server yet are marked "after the release"; when one answers 404 or 405, the assistant offers the same change in the web app with the same checks.
+- "Checks at the moment of a change" sends the assistant to this reference before any such write.
+
 ## 1.7.1 - 2026-12-23
 
 The assistant finds every way to do what the person wants and looks into its own files before it says "I did not find it".
