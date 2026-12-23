@@ -12,8 +12,10 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Role "Зовнішні комунікації" on a position** - direct work with other companies (Intercompany), the "Контрагенти" (counterparties) directory, signing stages with external contacts, a mailbox on the position. The founder's position has it.
   - How to switch it on: "Довідники" -> "Ролі" -> "Зовнішні комунікації" -> tab "Посади"; the owner, an administrator or a department administrator.
   - Source: -16, intercompany, 1565648315
-- **Default role "Зовнішні комунікації"** - added to every new position; the owner or an administrator tunes it per position or employee. Some texts still call it "Комунікації з контрагентами" or "Комунікація із зовнішніми контрагентами" - it is the same role.
+- **Default role "Зовнішні комунікації"** - added to every new position while the company setting "Додавати роль «Зовнішні комунікації» при створенні нової посади" is on (it is on by default); the owner or an administrator tunes it per position or employee. Some texts still call it "Комунікації з контрагентами" or "Комунікація із зовнішніми контрагентами" - it is the same role.
   - Source: -15, -16, product owner, 17.12.2026
+  - Correction (22.12.2026): the help statement "added to every new position" (-15, -16) is outdated: the role is added only while this company setting is on.
+- **Every path (by hand, template, rule, API, import):** [Decide who in the company may deal with outside parties](../functions/external.md#decide-who-in-the-company-may-deal-with-outside-parties)
 
 ### "Can the counterparty see our internal structure?"
 **Goal behind it:** show the outside world only what we choose.
@@ -24,6 +26,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **"Юридична структура" (legal structure)** - positions get a "дзеркало" (mirror) in a legal-structure organization; external contacts see the legal company and position names, and so does the QR code of a registered document.
   - How to switch it on: create an organization with the flag "Юридична структура", link each position to its mirror; the position needs role "Зовнішні комунікації"; the owner, an administrator or a configured role.
   - Source: -17, intercompany, -38
+- **Every path (by hand, template, rule, API, import):** [Show a partner only what we choose about our company](../functions/external.md#show-a-partner-only-what-we-choose-about-our-company)
 
 ### "Foreign partners should see names in Latin"
 **Goal behind it:** a partner from another country reads familiar names and letters.
@@ -33,6 +36,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Localized letters** - letters to guest contacts follow the country in the contact data; English if there is no localization.
   - How to switch it on: set the country in the contact data.
   - Source: intercompany
+- **Every path (by hand, template, rule, API, import):** [Show a partner only what we choose about our company](../functions/external.md#show-a-partner-only-what-we-choose-about-our-company)
 
 ## The counterparty directory and checks
 
@@ -43,6 +47,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -22
 - **From the employee profile** - section "Зовнішні комунікації": edit counterparty and contact data, block or unblock communication.
   - Source: -12, -22
+- **Every path (by hand, template, rule, API, import):** [Keep one list of counterparties and find them fast](../functions/external.md#keep-one-list-of-counterparties-and-find-them-fast)
 
 ### "How do I add a new counterparty quickly?"
 **Goal behind it:** start with a new partner without filling forms first.
@@ -53,6 +58,10 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -22
 - **Details by tax code** - after ЄДРПОУ (company code) or РНОКПП (personal tax number) data comes from open state registries; for a person only if a sole proprietor or company participant.
   - Source: -22
+- **Duplicate code and registry fill** - the form refuses to save a counterparty whose code (ЄДРПОУ / РНОКПП) already belongs to an active counterparty or own organization of the same country; the registry fills data only for a Ukrainian code (8 digits - organization, 10 - person); if the registry gives nothing, fill the fields by hand. Excel upload only adds records, it never updates existing ones; a code already in use rejects the whole file.
+  - How to switch it on: automatic in the creation form.
+  - Not described in the help (22.12.2026).
+- **Every path (by hand, template, rule, API, import):** [Add a counterparty without filling forms](../functions/external.md#add-a-counterparty-without-filling-forms)
 
 ### "The counterparty has a director, an accountant and a lawyer"
 **Goal behind it:** talk to each person separately.
@@ -62,6 +71,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **"Новий контакт надасть свої дані" (new contact will give their data)** - send when you do not know the person yet; after the email check a real contact appears.
   - How to switch it on: choose this contact kind as the recipient.
   - Source: -29
+- **Every path (by hand, template, rule, API, import):** [Several contacts per counterparty and their contact details](../functions/external.md#several-contacts-per-counterparty-and-their-contact-details)
 
 ### "Fix or clean up counterparty data"
 **Goal behind it:** correct data without duplicates.
@@ -70,6 +80,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Merge duplicates** - linked data and access move to the remaining record; the removed one cannot be restored; "Поміняти місцями" (swap) picks which stays.
   - How to switch it on: counterparty card -> three dots -> "Об'єднати з дублікатом"; contacts: tab "Контакти" -> icon ⇄; who can is not described in the help.
   - Source: -22, -24
+- **Every path (by hand, template, rule, API, import):** [Fix, archive, merge or delete counterparty records](../functions/external.md#fix-archive-merge-or-delete-counterparty-records)
 
 ### "A contract with our own employee as an individual"
 **Goal behind it:** a civil-law contract with a person who is also on staff.
@@ -87,6 +98,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: 335545140
 - **White list** - compare parties with the allowed list by "Дорівнює" (works as intersection) and react on False, not "Не дорівнює".
   - Source: 717510934
+- **Every path (by hand, template, rule, API, import):** [Check counterparties and refuse unchecked ones](../functions/external.md#check-counterparties-and-refuse-unchecked-ones)
 
 ### "Stop a document with incomplete counterparty data"
 **Goal behind it:** nothing goes on without a tax code or a person to send to.
@@ -97,6 +109,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Only contacts with an email** - executor formula "Усі контакти за заданими умовами" with "Контакт.Має email" = "Так".
   - Source: 899539613
 - How to switch it on: "Довідники" -> "Правила автоматизації" (automation rules), step conditions; the owner, an administrator or a custom role.
+- **Every path (by hand, template, rule, API, import):** [Stop a document with incomplete counterparty data](../functions/external.md#stop-a-document-with-incomplete-counterparty-data)
 
 ### "The document's parties should fill in automatically"
 **Goal behind it:** parties without retyping.
@@ -107,6 +120,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: 899539613
 - **Counterparty signer from the card** - attribute "Підписант контрагента" plus a rule.
   - Source: 335545140
+- **Every path (by hand, template, rule, API, import):** [Fill the parties of a document automatically](../functions/external.md#fill-the-parties-of-a-document-automatically)
 
 ## Documents for people without Schrift
 
@@ -122,6 +136,10 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -13
 - **Markers** - globe icon "Зовнішній доступ" (external access) on objects counterparties see; square avatars are counterparties, round are employees.
   - Source: -38
+- **A guest can write but not add people** - a guest invited by link may send messages and change files in their own name, but only to people who already have access to the document or task; adding a new participant or a contact by e-mail is refused.
+  - How to switch it on: automatic for a guest link.
+  - Not described in the help (22.12.2026).
+- **Every path (by hand, template, rule, API, import):** [Give an outside person access to a document](../functions/external.md#give-an-outside-person-access-to-a-document); [Share a document by a guest link](../functions/signing.md#share-a-document-by-a-guest-link)
 
 ### "Contracts with many clients through one link"
 **Goal behind it:** publish a document, everyone signs or reads it.
@@ -132,6 +150,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -32, -29
 - **Stop new signers** - status "Процес завершено" stops new copies; verified guests still write in the parent document until the link is deactivated.
   - Source: -32
+- **Every path (by hand, template, rule, API, import):** [Give an outside person access to a document](../functions/external.md#give-an-outside-person-access-to-a-document)
 
 ### "I have no company in Schrift, but need signatures"
 **Goal behind it:** sign and collect signatures without an account.
@@ -142,12 +161,14 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Delete from the server** - "Видалити з сервера" (irreversible; signers keep copies); otherwise deleted after 365 days without activity (+90 if unsigned), warning 14 days before.
 - Difference from group signing: here everyone signs one document; in group signing each person signs an own copy.
 - Source: -443962181, -23, -29, -32
+- **Every path (by hand, template, rule, API, import):** [Collect signatures without a Schrift company](../functions/external.md#collect-signatures-without-a-schrift-company); [Public signing for people without a company](../functions/signing.md#public-signing-for-people-without-a-company)
 
 ### "The counterparty won't open our links"
 **Goal behind it:** the signature is collected anyway.
 - **Signature import** - send the file any way, they sign in their own system and send the signature file back, you import it.
   - How to switch it on: signing process of the document.
   - Source: -23, -32
+- **Every path (by hand, template, rule, API, import):** [Collect signatures without a Schrift company](../functions/external.md#collect-signatures-without-a-schrift-company)
 
 ### "Talk to an outside person by voice or video"
 **Goal behind it:** a meeting or call with someone without an account.
@@ -169,6 +190,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -24
 - **Encrypted companies** - the encryption agent decrypts for a company without encryption, or hands the key to the other agent.
   - Source: schrift-encryption
+- **Every path (by hand, template, rule, API, import):** [Work with a partner who also uses Schrift (Intercompany)](../functions/external.md#work-with-a-partner-who-also-uses-schrift-intercompany)
 
 ### "Who of us does the partner see?"
 **Goal behind it:** control which colleagues and data are exposed.
@@ -177,17 +199,20 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - How to switch it on: check in profile -> "Зовнішні комунікації" or the organization tab "Зовнішні комунікації".
 - **Limits** - partner employees see only what was given; your staff list is not disclosed; event details show when they read it.
 - Source: intercompany
+- **Every path (by hand, template, rule, API, import):** [Show a partner only what we choose about our company](../functions/external.md#show-a-partner-only-what-we-choose-about-our-company)
 
 ### "Signing order with another company"
 **Goal behind it:** one route across two companies.
 - **Common order** - each company has its copy; partner rows shown as copies; with "Може редагувати" (can edit) you reorder copies, recall and send own rows; partner's internal approvals stay hidden.
   - Source: -26, -32
+- **Every path (by hand, template, rule, API, import):** [Work with a partner who also uses Schrift (Intercompany)](../functions/external.md#work-with-a-partner-who-also-uses-schrift-intercompany)
 
 ### "Change a contract after the counterparty signed"
 **Goal behind it:** fix the document openly.
 - **Signers' permission** - after signatures of your company and Intercompany contacts each such signer presses "Дозволити зміну документа" (allow change); a guest signer does not block; signatures are collected again.
   - Source: -37, -26, -32
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Work with a partner who also uses Schrift (Intercompany)](../functions/external.md#work-with-a-partner-who-also-uses-schrift-intercompany)
 
 ### "Find all my correspondence with a person"
 **Goal behind it:** nothing from a counterparty is lost.
@@ -196,6 +221,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - Source: -38
 - **History survives** - if a partner company is deleted its contact returns to guest mode; documents open again after they move back.
   - Source: intercompany
+- **Every path (by hand, template, rule, API, import):** [Find all correspondence with a person or a company](../functions/external.md#find-all-correspondence-with-a-person-or-a-company)
 
 ### "Close a document from the counterparty"
 **Goal behind it:** take back access at any moment.
@@ -203,6 +229,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: intercompany, -13
 - **Deactivate the guest link** - stops viewing; "Створити та скопіювати" turns it on again; closing access stops the link, but deactivating the link does not formally close access.
   - Source: -29
+- **Every path (by hand, template, rule, API, import):** [Give an outside person access to a document](../functions/external.md#give-an-outside-person-access-to-a-document)
 
 ### "Stop all contact with this company or person"
 **Goal behind it:** end communication with an unwanted party.
@@ -212,6 +239,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Deactivate for the whole company** - for all positions and from their side; they can still get updates through other counterparties with access.
   - How to switch it on: "Контрагенти" or tab "Зовнішні комунікації" of "Організаційна структура"; who can is not described in the help.
   - Source: -33, -22, -38
+- **Every path (by hand, template, rule, API, import):** [Stop contact with a company or a person](../functions/external.md#stop-contact-with-a-company-or-a-person)
 
 ### "Counterparty letters go to spam"
 **Goal behind it:** partner mail is never lost.
@@ -219,6 +247,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -46
 - **Encrypted mail** - with "Schrift Encryption" mail goes through the encryption agent; a sender without own mailbox gets an error. Schrift Encryption is an add-on from the Pro tariff, priced per user (2 EUR, 72 UAH; product owner, 17.12.2026).
   - Source: -46
+- **Every path (by hand, template, rule, API, import):** [Keep spam out and block senders](../functions/external.md#keep-spam-out-and-block-senders)
 
 ## Вчасно
 
@@ -232,6 +261,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **PDF for Вчасно** - rule action "Погодження" can offer "Запропонувати замінити файл на PDF для Вчасно" (КЕП signatures are then requested again).
   - Source: 717510934, -23
 - Practice: [P24 Supplier invoices and acts of completed work](../best-practices.md#procurement-invoices-payment-tender)
+- **Every path (by hand, template, rule, API, import):** [Connect Вчасно and set who receives incoming documents](../functions/external.md#connect-вчасно-and-set-who-receives-incoming-documents); [Send, sign and recall a document through Вчасно](../functions/external.md#send-sign-and-recall-a-document-through-вчасно)
 
 ### "Incoming from Вчасно should reach the right person"
 **Goal behind it:** incoming documents have a signer and an owner.
@@ -240,6 +270,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: 1012483370
 - **Owner by our signer** - formula "Об'єкт.Інтеграції.Наш підписант Вчасно за email.Посада" with "Записати посаду в атрибут контрагента" and "Змінити власника".
   - Source: 899539613, 717510934
+- **Every path (by hand, template, rule, API, import):** [Connect Вчасно and set who receives incoming documents](../functions/external.md#connect-вчасно-and-set-who-receives-incoming-documents)
 
 ## M.E.Doc through ПТАХ
 
@@ -251,7 +282,11 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Nothing lost while it is off** - queues on both sides, except "Результат невідомий" (result unknown).
 - **Who may send** - organization allowed external contact, role "Зовнішні комунікації", counterparty with ЄДРПОУ.
 - Source: 1565648315
+- **One system per ЄДРПОУ** - never run M.E.Doc and API.ПТАХ at the same time for one ЄДРПОУ: with two installations in parallel documents are lost; keep only one. Schrift shows this warning when the organization is chosen in the ПТАХ settings.
+  - How to switch it on: "Інтеграції" -> "ПТАХ" (company administrator).
+  - Not described in the help (22.12.2026).
 - Practice: [P24 Supplier invoices and acts of completed work](../best-practices.md#procurement-invoices-payment-tender)
+- **Every path (by hand, template, rule, API, import):** [Exchange documents with counterparties who use M.E.Doc (ПТАХ)](../functions/external.md#exchange-documents-with-counterparties-who-use-medoc-птах)
 
 ### "Send a document to M.E.Doc and see where it is"
 **Goal behind it:** track an outgoing document.
@@ -260,6 +295,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Sent by mistake** - "Відкликати", "Відкликати з ПТАХ", "Відв'язати від ПТАХ"; for an unknown result check with them, then "Повторити відправлення в ПТАХ?".
 - **Why it is blocked** - the article lists system messages and what to do.
 - Source: 1565648315
+- **Every path (by hand, template, rule, API, import):** [Exchange documents with counterparties who use M.E.Doc (ПТАХ)](../functions/external.md#exchange-documents-with-counterparties-who-use-medoc-птах)
 
 ### "Accept a document that came from M.E.Doc"
 **Goal behind it:** incoming documents reach the right signer.
@@ -270,12 +306,14 @@ Goals about people and companies outside your Schrift company: who may talk to t
 - **Help the counterparty** - setup instructions for M.E.Doc to forward to them.
 - Source: 1565648315
 - Practice: [P5 Registering incoming documents in a journal](../best-practices.md#incoming-documents)
+- **Every path (by hand, template, rule, API, import):** [Exchange documents with counterparties who use M.E.Doc (ПТАХ)](../functions/external.md#exchange-documents-with-counterparties-who-use-medoc-птах)
 
 ### "Is the ПТАХ exchange working?"
 **Goal behind it:** keep the integration healthy.
 - **Status** - block "Агент" ("На зв'язку"/"Немає зв'язку") and "Організації" (licence, last document).
 - **Maintenance** - "Вимкнути"/"Видалити" an organization; "Створити ключ"/"Відкликати ключ"; move to another computer; image check for IT security.
 - Source: 1565648315
+- **Every path (by hand, template, rule, API, import):** [Exchange documents with counterparties who use M.E.Doc (ПТАХ)](../functions/external.md#exchange-documents-with-counterparties-who-use-medoc-птах)
 
 ## Government bodies and other systems
 
@@ -286,6 +324,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
   - Source: -45, -24
 - **Signature rules** - CAdES detached, exactly one "Підпис" (approvals and visas may be added).
   - Source: -23
+- **Every path (by hand, template, rule, API, import):** [Exchange documents with state bodies through СЕВ ОВВ](../functions/external.md#exchange-documents-with-state-bodies-through-сев-овв)
 
 ### "Work with an accounting or another system"
 **Goal behind it:** exchange documents and data with other systems.

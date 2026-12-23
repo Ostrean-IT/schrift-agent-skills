@@ -14,9 +14,11 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **"Вхідні" (inbox)** - objects with incoming correspondence ordered by the last incoming event; your own replies do not raise a row; objects with only your own messages are not shown.
   - How to switch it on: work style "Як пошта" opens it; item "Вхідні".
   - Source: --
-- **"Усі" (all)** - every object you correspond about, also those cleared from the inbox; filter "Напрямок" (Вихідні/Вхідні); view "За перепискою" (default) or "За доступом" (any accessible event raises the object); the choice is kept on all devices.
+- **"Усі" (all)** - every object you correspond about, also those cleared from the inbox; filter "Напрямок" (Вихідні/Вхідні); view "За перепискою" or "За доступом" (default; any accessible event raises the object); the choice is kept on all devices.
   - How to switch it on: item "Усі", switch icons above the feed.
   - Source: --, -7
+  - Correction (22.12.2026): the help statement view "За перепискою" (default) (--) is outdated; the default is the access view (the two views are «Переписка» and «Усі події»).
+- **Every path (by hand, template, rule, API, import):** [Sort out incoming actions ("Розібрати") and read correspondence](../functions/documents.md#sort-out-incoming-actions-розібрати-and-read-correspondence); [Unread, pin and triage in "Комунікації"; chats](../functions/people.md#unread-pin-and-triage-in-комунікації-chats)
 
 ### "Can it work like my messenger / like my e-mail?"
 **Goal behind it:** process incoming in a familiar way.
@@ -38,6 +40,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **"Непрочитані" and "Обрані" (favourites)** - show only objects with unread events, or starred ones (filter "Обрані" in Вхідні and Усі).
   - How to switch it on: icons above the feed, star on the row.
   - Source: --, -1271059221
+- **Every path (by hand, template, rule, API, import):** [Sort out incoming actions ("Розібрати") and read correspondence](../functions/documents.md#sort-out-incoming-actions-розібрати-and-read-correspondence)
 
 ### "Keep the most important things on top"
 **Goal behind it:** key documents and chats always at hand.
@@ -53,6 +56,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Filters and search** - object kind (documents, tasks, chats, folders, valuables, e-mails, calendar), search panel with "Комунікації", "Теги", "Доступ", "Типи подій", "Період", "Відкладені", "Спільні", "Напрямок"; plus full-text search.
   - How to switch it on: filters above the feed in Вхідні and Усі; object type "Чати" finds chats.
   - Source: --, -50, -1271059221, copy-of
+- **Every path (by hand, template, rule, API, import):** [Search everything you may see (global search)](../functions/documents.md#search-everything-you-may-see-global-search)
 
 ## Who gets notified, and how
 
@@ -76,6 +80,10 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Hide routine noise in the event feed** - "Фільтр за типами подій" (saved and applied to all documents and tasks, "Скинути" resets); "Показувати другорядні події" (secondary events, off by default).
   - How to switch it on: tab "Події" -> "Фільтр за типами подій"; personal.
   - Source: -7
+- **Language of letters and pushes** - e-mails and pushes go in the recipient's own interface language, not the sender's; a language without translations falls back to the same language of another country, Ukrainian for "uk", otherwise English.
+  - How to switch it on: automatic.
+  - Not described in the help (22.12.2026).
+- **Every path (by hand, template, rule, API, import):** [Favourites and watching](../functions/documents.md#favourites-and-watching); [Get notified: e-mail for new events and today's tasks](../functions/people.md#get-notified-e-mail-for-new-events-and-todays-tasks); [Mobile push and the badge](../functions/people.md#mobile-push-and-the-badge)
 
 ### "I rarely log in - how do I not miss things?"
 **Goal behind it:** stay informed outside the system.
@@ -87,6 +95,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Daily e-mail about today's tasks** - number of control tasks due by the end of today at the chosen time, overdue ones included (it repeats every day while a task is overdue); only to someone active in the company within the last day.
   - How to switch it on: employee profile, e-mail notifications, "Контрольні задачі на сьогодні".
   - Source: -4, -12
+- **Every path (by hand, template, rule, API, import):** [Get notified: e-mail for new events and today's tasks](../functions/people.md#get-notified-e-mail-for-new-events-and-todays-tasks)
 
 ### "Notice new events while I work elsewhere"
 **Goal behind it:** do not miss something urgent.
@@ -99,6 +108,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Reactions and system notifications panel** - smiley button left of the main-menu sections: emoji reactions to your events and system notifications (Score award, Вчасно exchange problems, access blocked/unblocked, accepted invitation, deactivated automation rule); kept 30 days; an animated bell marks new ones.
   - How to switch it on: the smiley button in the main menu.
   - Source: -5
+- **Every path (by hand, template, rule, API, import):** [Live signals in the app and who is online](../functions/people.md#live-signals-in-the-app-and-who-is-online)
 
 ### "Make sure a colleague notices, or share quietly"
 **Goal behind it:** attention only where it is needed.
@@ -111,6 +121,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Warning before mass notification** - when 5 or more participants will be notified, a warning appears; "Зрозуміло" hides it in this browser (not when the recipient field is hidden).
   - How to switch it on: always on.
   - Source: -31
+- **Every path (by hand, template, rule, API, import):** [Choose who is notified when you write or share](../functions/people.md#choose-who-is-notified-when-you-write-or-share)
 
 ### "Everyone on a document sees a message, including people added later"
 **Goal behind it:** shared context without disturbing newcomers.
@@ -120,6 +131,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Company default** - "Пропонувати доступ робочій групі до нової події" (offer the working group access to a new event; the help still uses the older name "Пропонувати доступ до подій всій робочій групі") adds the working group to "Одержувачі" by default; it can be removed per message.
   - How to switch it on: "Акаунт компанії" -> general settings; who can open company settings: the owner, an administrator or a custom role with that right.
   - Source: -2, -15, -31
+- **Every path (by hand, template, rule, API, import):** [Choose who is notified when you write or share](../functions/people.md#choose-who-is-notified-when-you-write-or-share)
 
 ### "Will an outside person or an admin be told?"
 **Goal behind it:** people outside the daily flow still learn about events.
@@ -143,6 +155,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **One list of recipients** - employees, external contacts, counterparties, recipient groups, departments, whole organizations; type-ahead search.
   - How to switch it on: field "Одержувачі" when writing, sending a document or opening access.
   - Source: -7, -24
+- **Every path (by hand, template, rule, API, import):** [Send a message or a note inside a document](../functions/signing.md#send-a-message-or-a-note-inside-a-document)
 
 ### "Write to only some people, or leave a note for myself"
 **Goal behind it:** control who sees each message.
@@ -158,6 +171,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **"Переслати" (forward)** - the event appears in another document, task or chat as a quote card with a jump to the original.
   - How to switch it on: action on an event.
   - Source: -31
+- **Every path (by hand, template, rule, API, import):** [Send a message or a note inside a document](../functions/signing.md#send-a-message-or-a-note-inside-a-document)
 
 ### "Send files, screenshots, a long formatted text"
 **Goal behind it:** everything needed in one message.
@@ -185,12 +199,14 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **"До відома" (for information) in a document's distribution** - the recipient gets access and a notification, no task; reading date and time are recorded in event details.
   - How to switch it on: line type "До відома" in "Розсилка та резолюції" (distribution and resolutions) of the document.
   - Source: -28, -40
+- **Every path (by hand, template, rule, API, import):** [See who got an action and whether they read it](../functions/signing.md#see-who-got-an-action-and-whether-they-read-it)
 
 ### "Fix or take back a message I sent"
 **Goal behind it:** correct a mistake.
 - **Edit, delete, close access** - in event details or "Змінити подію"; delete in the feed, "Події" or details. Deleting a creation event deletes the object (for example the task), a file event deletes the file, an access event closes access to those without other grounds; dependent events go from latest to earliest.
   - How to switch it on: icon "ⓘ" or the event menu; the author freely if the event is only theirs, otherwise within the company term for changing data (1 day by default; owner, administrator or a custom role with that right are not limited).
   - Source: -7, -15
+- **Every path (by hand, template, rule, API, import):** [Send a message or a note inside a document](../functions/signing.md#send-a-message-or-a-note-inside-a-document)
 
 ### "Reuse a standard list of recipients"
 **Goal behind it:** no retyping of the same people.
@@ -211,6 +227,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Group chat** - two or more participants, change the members; avatar (PNG/JPEG, removable) by any participant.
   - How to switch it on: chat header -> "Змінити аватарку чату"; members via the access form or recipients.
   - Source: -50
+- **Every path (by hand, template, rule, API, import):** [Chats and messages inside objects](../functions/documents.md#chats-and-messages-inside-objects); [Unread, pin and triage in "Комунікації"; chats](../functions/people.md#unread-pin-and-triage-in-комунікації-chats)
 
 ### "Keep private notes and files"
 **Goal behind it:** a personal notepad inside Schrift.
@@ -245,6 +262,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Browser notifications for calls** - so a call is not missed when the web tab is inactive; a call reaches only those with Schrift open in a browser or logged into the app.
   - How to switch it on: allow browser notifications (exact path not described in the help).
   - Source: -1752433352
+- **Every path (by hand, template, rule, API, import):** [Call a colleague, a counterparty or a document's guest](../functions/people.md#call-a-colleague-a-counterparty-or-a-documents-guest)
 
 ### "Discuss this document by voice"
 **Goal behind it:** quick talk with the people working on it.
@@ -254,6 +272,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Document guest** - a contact with guest access in the working group can be called; the guest sees "Вхідний дзвінок", "Прийняти"/"Відхилити"; if not on the page, a missed-call event.
   - How to switch it on: same window.
   - Source: -1752433352, -13
+- **Every path (by hand, template, rule, API, import):** [Call a colleague, a counterparty or a document's guest](../functions/people.md#call-a-colleague-a-counterparty-or-a-documents-guest)
 
 ### "Hold a meeting, also with people who have no Schrift account"
 **Goal behind it:** a big call people join themselves.
@@ -272,6 +291,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
   - How to switch it on: "Календар" -> new event with participants.
   - Source: 184613143
 - Practice: [P27 Meeting minutes with follow-up assignments](../best-practices.md#assignments-meetings-and-recurring-work)
+- **Every path (by hand, template, rule, API, import):** [Hold a meeting by Room ID, also with people outside Schrift](../functions/people.md#hold-a-meeting-by-room-id-also-with-people-outside-schrift)
 
 ## E-mail, mobile and support
 
@@ -284,6 +304,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Internal delivery** - if all recipients are known in company data, the letter is processed inside Schrift and does not pass through the mail server.
   - Source: -46
 - Practice: [P17 Receiving incoming e-mail](../best-practices.md#incoming-e-mail-and-appeals)
+- **Every path (by hand, template, rule, API, import):** [Business e-mail on a position: connect a mailbox, send through it](../functions/people.md#business-e-mail-on-a-position-connect-a-mailbox-send-through-it)
 
 ### "Stop spam for the whole company"
 **Goal behind it:** clean mail without losing partners' letters.
@@ -303,6 +324,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
   - How to switch it on: install from App Store / Google Play.
   - Source: -30, -24, schrift
 - Signing in the app and which keys work there: ["Sign from the phone in the mobile app"](signing.md#sign-from-the-phone-in-the-mobile-app).
+- **Every path (by hand, template, rule, API, import):** [Mobile push and the badge](../functions/people.md#mobile-push-and-the-badge)
 
 ### "Ask support or report a bug"
 **Goal behind it:** help without leaving Schrift.

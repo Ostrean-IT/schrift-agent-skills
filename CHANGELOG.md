@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.1 - 2026-12-23
+
+The assistant finds every way to do what the person wants and looks into its own files before it says "I did not find it".
+
+- New reference `references/functions.md` with `references/functions/*.md`: a second table of contents by function - what a client can get done (216 functions) - with every path that really exists for each: by hand, template, automation rule, API, import; what each path grows into; the goal block with switch-on details, or "not in the help" when the help center does not describe it. Goal blocks link to it ("Every path ..."), and step 2 of "Questions about how to do something" checks it before offering a function, so the reply names all paths that fit, not only the first one found.
+- "How to answer", step 7: before "I did not find it", "I am not sure" or "it comes back as it was", and before answering a side question later in the conversation (the emails? Excel? will it come back?), the assistant searches `references/goals/*.md` and `references/functions/*.md` by key words and reads the block it finds; "I did not find it" is never followed by a promise in the same reply.
+- "How to answer", step 8: when the goal and the way are clear, the reply ends with a ready setup - what exactly to set, where, what it changes for documents already in work - and "Set it up?"; nothing is written before the yes.
+- First reply: the goal options include "just understand how it works" and "do it once now, without setting anything up" where they fit.
+- A help line marked outdated by a dated correction is not followed for that one statement.
+- Goal blocks corrected or added: a due date alone notifies nobody (only reminders do); export of the document list to Excel (first 300 rows, current filter, its columns); a deleted document stays in "Видалено" until "Видалити остаточно", only files leave the trash after 14 days; restoring recalculates the state; who may close, cancel or delete a task; number reserved in advance; registration rights per journal, and a new position gets them in the active journals of its department; ready counterparty fields and a table part in templates; default "Усі" view; Teams calendar sync; cloud key limits; terms of company deletion; the default role "Зовнішні комунікації"; a guest can write but not add people; a duplicate counterparty code rejects the whole import file; the request limit in the integrator recipe.
+
 ## 1.7.0 - 2026-12-23
 
 The company's memory: what it decided and why, kept in its own Schrift; a business process analyst; a working topic that continues in the next session.

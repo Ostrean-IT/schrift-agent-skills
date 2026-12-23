@@ -14,6 +14,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **On the phone** - the signer can sign in the mobile app (iOS, Android), starting from the event; which keys work there: ["Sign from the phone in the mobile app"](#sign-from-the-phone-in-the-mobile-app).
   - Source: -30
 - Practice: [P1 Contract approval sheet](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Send a document for approval and signing with a route of people](../functions/signing.md#send-a-document-for-approval-and-signing-with-a-route-of-people)
 
 ### "Who signs first and who after - and who at the same time?"
 **Goal behind it:** a sequential and parallel route without manual juggling.
@@ -23,6 +24,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Sequential rows from rules** - a rule puts the second signer (for example the director after the lawyer) in a separate step with the condition "Підписант" (signer) in state "поставлено" (placed). Rows of one step appear at once.
   - How to switch it on: directory "Правила автоматизації" (automation rules), step conditions.
   - Source: -48, 717510934
+- **Every path (by hand, template, rule, API, import):** [Sequential and parallel signing (stages)](../functions/signing.md#sequential-and-parallel-signing-stages)
 
 ### "Which kind of mark do I need: signature, approval, visa?"
 **Goal behind it:** each person gives the kind of consent their role needs.
@@ -38,6 +40,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Which kinds the company uses** - "Додаткові типи підписів документів" (additional signature types): on by default "Підпис", "Погодження", "Групове та спільне підписання" (group and joint signing), "Резолюція" (resolution) - these can be switched off; "Віза", "Затвердження", "Рев'ю" are switched on when needed.
   - How to switch it on: "Акаунт компанії" (company account) -> tab "Загальні налаштування" (general settings); who can open company settings: the owner, an administrator or a custom role with that right.
   - Source: -15, -40
+- **Every path (by hand, template, rule, API, import):** [Choose the kind of mark: signature, approval, visa, confirmation, review](../functions/signing.md#choose-the-kind-of-mark-signature-approval-visa-confirmation-review)
 
 ### "I only want to inform someone, or give them a task, inside the same route"
 **Goal behind it:** one route for signatures, notices and work.
@@ -45,6 +48,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: add a row of that kind in "Процес підписання".
   - Source: -40, 1012483370, api-glossary
 - Practice: [P8 An order that employees acknowledge](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [Add inform / execute / review rows into the same route](../functions/signing.md#add-inform--execute--review-rows-into-the-same-route)
 
 ### "Any one of them can sign - whoever is free"
 **Goal behind it:** the document does not wait for one busy person.
@@ -53,6 +57,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -26
 - **Leave or rejoin** - "Вийти з групи" (leave the group; notifications stop), "Повернутися до участі" (rejoin).
   - Source: -26
+- **Every path (by hand, template, rule, API, import):** [Any one of a group may sign](../functions/signing.md#any-one-of-a-group-may-sign)
 
 ### "Ask one more person to sign an existing document"
 **Goal behind it:** add a signer without rebuilding the route.
@@ -61,6 +66,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -26, -32
 - **No duplicate signers** - one position or contact cannot be in two signature rows of one block; exceptions "Рев'ю", "Печатка"; "До виконання" / "До розгляду" unlimited.
   - Source: -40, -26
+- **Every path (by hand, template, rule, API, import):** [Ask one more person to sign an existing document](../functions/signing.md#ask-one-more-person-to-sign-an-existing-document)
 
 ### "The document should go to the next person by itself"
 **Goal behind it:** no manual forwarding, nothing stuck between stages.
@@ -70,6 +76,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **From a rule** - rule action "Запустити" -> "Автонаправлення"; works once per rule, so a person who refused does not get it again.
   - How to switch it on: directory "Правила автоматизації".
   - Source: 899539613
+- **Every path (by hand, template, rule, API, import):** [Send the document on by itself (auto-routing)](../functions/signing.md#send-the-document-on-by-itself-auto-routing)
 
 ### "The signer is late"
 **Goal behind it:** signatures come on time.
@@ -82,9 +89,11 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -26, -24
 - **Feed labels** "Чекає підпису" (waiting for signature) and "Термін минув" (deadline passed).
   - Source: --
-- **The deadline reminds by itself** - when a signing or other task with a deadline reaches it, the executor gets a notification in Schrift; a task without a deadline gets none. So the first step is a signing deadline on each row (or in the template).
+- **The deadline alone notifies nobody** - reaching a deadline sends no notification or push in Schrift (the help says the executor is notified - the product does not do it). A notification comes at the moment of a reminder ("нагадування") marked to notify, for the people added to it. The deadline still matters: the task appears in "На сьогодні" (for today), in the morning e-mail "Контрольні задачі на сьогодні" for those who turned it on, and is marked "Прострочена" (overdue) once it passes. So: a signing deadline on each row (or in the template) for control, plus a reminder with notification when the signer must be nudged at a set time.
+  - Correction (22.12.2026): the help statement "надсилає автоматичне сповіщення Виконавцю" (-41) is outdated.
 - **A nudge to the signer** - there is no separate built-in recurring mailing to signers. Send the signer a message in the document: it reaches them as a new event; a mobile push and an e-mail while it is unread come as the signer's own settings allow (push may be off, e-mail every 1 or 4 hours or off - [Too many or too few notifications](notifications.md#too-many-or-too-few-notifications)), so do not promise a channel or a time. The daily email about today's tasks counts every overdue task too - the only built-in repeat after the deadline; offer it, do not drop it. It goes only to someone active in the company within the last day (details: [Staying on top](control.md#staying-on-top-today-reminders-boards)).
   - How to switch it on: document, write a message to the signer.
+- **Every path (by hand, template, rule, API, import):** [Deadline, auto-recall and priority of a signature](../functions/signing.md#deadline-auto-recall-and-priority-of-a-signature)
 
 ### "Create the document and sign it right away"
 **Goal behind it:** an internal order only I sign, done in one step.
@@ -93,6 +102,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -40
 - **A document without files** - the document card (PDF) is signed; subject, description and specifications are signed content, so changing them later breaks signatures (warned before saving).
   - Source: -40
+- **Every path (by hand, template, rule, API, import):** [Create and sign in one step](../functions/documents.md#create-and-sign-in-one-step); [Create the document and sign it right away](../functions/signing.md#create-the-document-and-sign-it-right-away)
 
 ### "Call the route from our own system"
 **Goal behind it:** an external system plans, launches and completes approvals.
@@ -118,6 +128,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: directory "Правила автоматизації" (automation rules), rule with trigger, condition, action; rules are created by the owner, an administrator or a custom role with that right.
   - Source: -48, 899539613, -47, 335545140
 - Not described in the help: one single "approval before sending outside" switch; the above are the building blocks.
+- **Every path (by hand, template, rule, API, import):** [Require a mandatory approver and keep the stage order](../functions/signing.md#require-a-mandatory-approver-and-keep-the-stage-order)
 
 ### "Every contract of this type should get the same route"
 **Goal behind it:** nobody builds the route by hand.
@@ -141,6 +152,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Rule by signatures already given** - step condition "Підписант": є / немає / усі (exists / none / all) by kind, state (поставлено, відмова, недійсний, не поставлено) and signer properties.
   - Source: 717510934
 - Practice: [P11 Approval above an amount threshold](../best-practices.md#procurement), [P21 Vacation and business-trip requests](../best-practices.md#hr-documents-absences-and-personal-files)
+- **Every path (by hand, template, rule, API, import):** [Pick signers by department, region, project or amount](../functions/signing.md#pick-signers-by-department-region-project-or-amount)
 
 ### "Our signer and the counterparty's signer should be added automatically"
 **Goal behind it:** the document goes straight to the right person on each side.
@@ -148,6 +160,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: 899539613
 - **Our organisation's signer** - a rule adds one position of our organisation from "Сторони" ("Лише один результат", only one result).
   - Source: 899539613
+- **Every path (by hand, template, rule, API, import):** [Rule action: add a signer or approver (visa, agreement, approval, signing)](../functions/control.md#rule-action-add-a-signer-or-approver-visa-agreement-approval-signing); [Counterparty's main contact and our signer added automatically](../functions/signing.md#counterpartys-main-contact-and-our-signer-added-automatically)
 
 ### "Will rules overwrite what I changed by hand?"
 **Goal behind it:** manual corrections and given signatures survive rule updates.
@@ -157,6 +170,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: 827971532, 717510934
 - **Stage number modes in rules** - basic, current/next with shift, by signer code (ЄДРПОУ/РНОКПП), "Захищений" (protected).
   - Source: 827971532
+- **Every path (by hand, template, rule, API, import):** [A manual change survives rule recalculation](../functions/signing.md#a-manual-change-survives-rule-recalculation)
 
 ### "A new person took the position - must they sign again?"
 **Goal behind it:** documents signed by the previous holder get the new holder's signature.
@@ -164,6 +178,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: add the row by hand, or rule trigger "Нове штатне призначення на посаду" (new staff appointment) with checkbox "Додавати, якщо на посаді інший працівник".
   - Source: -26, 717510934, -40
 - Practice: [P9 Staff change](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [A new person took the position - sign again](../functions/signing.md#a-new-person-took-the-position---sign-again)
 
 ### "Only qualified signatures, and the same-looking facsimile for everybody"
 **Goal behind it:** a company-wide signature policy.
@@ -173,6 +188,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **"Факсиміле лише з літер одним шрифтом"** (facsimile only as letters in one font) - with "Шрифт підпису" (signature font); employees cannot draw or upload; applies at their next login; not for external guest signers.
   - Source: -15
 - **"Тільки КЕП" per row** - see "The counterparty must sign with a qualified signature".
+- **Every path (by hand, template, rule, API, import):** [Signature policy of the company](../functions/signing.md#signature-policy-of-the-company)
 
 ## Signing itself
 
@@ -185,6 +201,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -30, product owner, 17.12.2026
 - **Not the same as a cloud key on the phone** - with a cloud key (["Sign with a key file, a token or a cloud key"](#sign-with-a-key-file-a-token-or-a-cloud-key)) the document is signed in the signing window of the web app, and the phone only confirms it in the provider's app by the QR code. What the web app can do is not a promise for the mobile app: say that this is web-app signing, not the mobile app.
   - Source: -23
+- **Every path (by hand, template, rule, API, import):** [Sign from the phone](../functions/signing.md#sign-from-the-phone)
 
 ### "What kinds of signature are there and which has legal force?"
 **Goal behind it:** choose a signature that fits the document.
@@ -195,6 +212,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: "Тільки КЕП" (КЕП only) in the route row.
   - Source: -23, -40
 - Every kind is an electronic signature, the facsimile included; the higher levels - "удосконалена" (advanced) and "кваліфікована" (qualified) - belong to a signature based on a qualified certificate. So a facsimile fits internal approvals, and a document that needs a higher level is signed with a key. Source: product owner, 17.12.2026.
+- **Every path (by hand, template, rule, API, import):** [Sign with a facsimile, a key file, a token or a cloud key](../functions/signing.md#sign-with-a-facsimile-a-key-file-a-token-or-a-cloud-key); [Make my own facsimile](../functions/signing.md#make-my-own-facsimile)
 
 ### "Sign with a key file, a token or a cloud key"
 **Goal behind it:** sign with whatever key the person has, without installing programs.
@@ -207,10 +225,12 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -23, -24
 - **Cloud keys** - four Ukrainian providers: "Дія.Підпис", "SmartID (ПриватБанк)", "Вчасно.КЕП", "АЦСК Україна"; European providers are being connected. In the signing window of the web app: tab "Хмарний ключ", scan the QR code in the provider's app. A cloud key gives a qualified signature. There is no ban on several signed files in one document, on enveloped formats or on ASiC containers; an issuer may still not support a particular format. No XAdES. Дія.Підпис is free in the "Дія" app (needs an ID card or a foreign passport). The help's older line "SmartID and Вчасно.КЕП - for 2+ files only CAdES detached" is outdated.
   - Source: -23, -24, product owner, 17.12.2026
+  - Correction (22.12.2026): the help statement "no ban on several signed files in one document, on enveloped formats or on ASiC containers" (-23) is outdated for "АЦСК Україна": the web app signs with it one document at a time, only detached CAdES without an ASiC container, not in mass signing, not at a second stage and not for Вчасно documents - the form blocks "Підписати" until the mode or the provider is changed. A cloud key also cannot sign a seal ("Печатка") row.
 - **USB token / smart card** - tab "Апаратний носій" (hardware), UA mode: a one-time web library extension, PIN, "Зчитати ключ".
   - Source: -23, -24
 - **European token / ID card** - "Апаратний носій" -> menu "..." -> "EU", through the Fortify program installed on the computer.
   - Source: -23, -36
+- **Every path (by hand, template, rule, API, import):** [Sign with a facsimile, a key file, a token or a cloud key](../functions/signing.md#sign-with-a-facsimile-a-key-file-a-token-or-a-cloud-key)
 
 ### "Signature and company seal in one click"
 **Goal behind it:** fewer clicks for the director.
@@ -220,11 +240,14 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **"Печатка" (seal) row** - an electronic seal on a qualified certificate; can be the only mark without a person's signature; name the employee who applies it.
   - How to switch it on: row type "Печатка" in "Процес підписання".
   - Source: -40, -24
+- **Every path (by hand, template, rule, API, import):** [Seal and "Підпис + Печатка" in one click](../functions/signing.md#seal-and-підпис--печатка-in-one-click)
 
 ### "Sign many documents at once"
 **Goal behind it:** a stack of documents signed in one go.
 - **"Масове підписання" (mass signing)** - central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; works with a saved key pair.
   - Source: -26, -23
+- **Every path (by hand, template, rule, API, import):** [Sign several documents from the list](../functions/documents.md#sign-several-documents-from-the-list); [Sign many documents at once](../functions/signing.md#sign-many-documents-at-once)
+
 ### "We have several legal entities - which one signs?"
 **Goal behind it:** the signature is made for the right company.
 - **Field "Організація" (organisation)** in the signature or seal row - by default the organisation of the signer's position; required for Вчасно and ПТАХ; red "Оберіть організацію" if unresolved; changeable only by a super-administrator in rows linked to an integration, alternative rows, templates and rules.
@@ -235,6 +258,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Signing without being on the position** - option "Підписання документа співробітником, який не обіймає посаду, від якої очікується підписання документа" lets an authorised person sign with the company key (not with a personal key).
   - How to switch it on: "Загальні налаштування".
   - Source: -23, -15
+- **Every path (by hand, template, rule, API, import):** [Several legal entities - which one signs](../functions/signing.md#several-legal-entities---which-one-signs); [Sign without being on the position](../functions/signing.md#sign-without-being-on-the-position)
 
 ## Counterparties and many signers
 
@@ -256,6 +280,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: org setting plus role.
   - Source: intercompany
 - Also exchange channels with Вчасно, ПТАХ, СЕВ ОВВ (see accounting goal).
+- **Every path (by hand, template, rule, API, import):** [Get a document signed by a counterparty or by many people](../functions/signing.md#get-a-document-signed-by-a-counterparty-or-by-many-people)
 
 ### "The counterparty must sign with a qualified signature"
 **Goal behind it:** a legally strong signature from the other side.
@@ -265,12 +290,14 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **"Необхідний формат підпису" (required signature format)** - key type "КЕП чи УЕП" (default) or "Тільки КЕП"; algorithms RSA, ECDSA; container "З контейнером або без" (default), "Без контейнера", "Тільки контейнер ASIC-E"; flag "Тільки вибраний формат". A non-matching signature cannot be placed.
   - How to switch it on: route row of the document, template or automation rule; the document owner or an administrator.
   - Source: -23
+- **Every path (by hand, template, rule, API, import):** [Get a document signed by a counterparty or by many people](../functions/signing.md#get-a-document-signed-by-a-counterparty-or-by-many-people)
 
 ### "The counterparty signed in another system"
 **Goal behind it:** keep the signature made elsewhere with the document.
 - **Import of ready КЕП** (.p7s, .xml, .asice) - matched to a position or contact by РНОКПП/ЄДРПОУ and checked like native ones. Load the files first, then the signatures; the signature file name contains the signed file name ("Договір.pdf.p7s"); PAdES import is limited.
   - How to switch it on: the option in "Загальні налаштування", then drag the signature files into the document on creation or into "Деталі".
   - Source: -23, -32, -36, -40, -24, -15
+- **Every path (by hand, template, rule, API, import):** [Import a signature made elsewhere](../functions/signing.md#import-a-signature-made-elsewhere)
 
 ### "Sign with a European partner"
 **Goal behind it:** a signature valid across the border.
@@ -289,6 +316,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Acknowledgement signature** - either additional signatures (everyone sees everyone) or group signing (each sees only their own).
   - Source: -28
 - Practice: [P8 An order that employees acknowledge](../best-practices.md#hr-documents)
+- **Every path (by hand, template, rule, API, import):** [Get a document signed by a counterparty or by many people](../functions/signing.md#get-a-document-signed-by-a-counterparty-or-by-many-people)
 
 ### "Send for signing through Вчасно"
 **Goal behind it:** the counterparty signs in Вчасно, the document stays in Schrift.
@@ -307,6 +335,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 **Goal behind it:** the team sees the reason and the document goes back.
 - **"Відмовити" (refuse)** - a comment is required and visible in "План підписів" to all with access; auto-routing stops. Not final (unlike "Відхилення", rejection of the document); the owner can send it to the same person again, with history kept.
   - Source: -26
+- **Every path (by hand, template, rule, API, import):** [Refuse, recall and cancel a signature](../functions/signing.md#refuse-recall-and-cancel-a-signature)
 
 ### "I found a mistake - pull it back from signing"
 **Goal behind it:** stop signing before anyone signs a wrong version.
@@ -316,6 +345,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -40
 - **"Скасувати підпис" (cancel a signature)** - the row returns to "Не надіслано"; recorded in events. Needs the right "Особливі права в документах" and being the owner or able to assign tasks to the owner; a signer cannot cancel their own; not for counterparty rows, Вчасно rows, public signing.
   - Source: -26
+- **Every path (by hand, template, rule, API, import):** [Refuse, recall and cancel a signature](../functions/signing.md#refuse-recall-and-cancel-a-signature)
 
 ### "What happens to the signatures if the file changes?"
 **Goal behind it:** know before an edit breaks signatures.
@@ -329,17 +359,21 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **Date** - the document takes effect from the date in the signed file, not from the signature date.
   - Source: -26
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Change a signed document and what happens to the signatures](../functions/signing.md#change-a-signed-document-and-what-happens-to-the-signatures)
 
 ### "Agree the text first so that small edits do not break approvals"
 **Goal behind it:** final signing without disputes.
 - **"Рев'ю" (preliminary approval)** - the help's product overview calls it "Стадія передпогодження"; a separate first stage; new file versions do not invalidate review marks; the row shows a mark if the version changed after your review, with a compare button.
   - How to switch it on: an administrator enables "Рев'ю" in "Загальні налаштування"; then add a row "Рев'ю".
   - Source: -40, -1
+- **Every path (by hand, template, rule, API, import):** [Agree the text first (review)](../functions/signing.md#agree-the-text-first-review)
+
 ### "Change a document after both sides signed"
 **Goal behind it:** fix a signed contract properly.
 - **Return to change** - possible with consent of all counterparties who signed.
   - Source: -24, -37
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
+- **Every path (by hand, template, rule, API, import):** [Change a signed document and what happens to the signatures](../functions/signing.md#change-a-signed-document-and-what-happens-to-the-signatures)
 
 ## Proving and showing a signature
 
@@ -352,6 +386,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - Source: -23, -443962181
 - **Independent check** - download the signature file or the document archive and check on ID.GOV.UA; any user can download signatures.
   - Source: -23, -36
+- **Every path (by hand, template, rule, API, import):** [Prove that a signature is valid and choose its file format](../functions/signing.md#prove-that-a-signature-is-valid-and-choose-its-file-format)
 
 ### "Which signature file will the counterparty be able to open?"
 **Goal behind it:** a format any viewer opens.
@@ -360,6 +395,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **"Поєднувати підписи"** (combine signatures) - "Не поєднувати", "У межах організації" (by ЄДРПОУ), "По всьому документу"; same format only, not XAdES.
   - How to switch it on: route row of the document, template or rule.
   - Source: -23
+- **Every path (by hand, template, rule, API, import):** [Prove that a signature is valid and choose its file format](../functions/signing.md#prove-that-a-signature-is-valid-and-choose-its-file-format)
 
 ### "Where does the signature stamp appear on the PDF?"
 **Goal behind it:** a tidy printed or downloaded document.
@@ -368,3 +404,4 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **"Штампи" (stamps)** - per group "Підписи", "Печатки" (count, first/last/every page) and "QR-код"; applies to view, "PDF зі штампами", print, archives and guests.
   - How to switch it on: "Загальні налаштування" -> "Штампи"; users with the right to change company settings.
   - Source: -15
+- **Every path (by hand, template, rule, API, import):** [Place signature, seal and QR stamps on the PDF](../functions/documents.md#place-signature-seal-and-qr-stamps-on-the-pdf); [Signature policy of the company](../functions/signing.md#signature-policy-of-the-company)
