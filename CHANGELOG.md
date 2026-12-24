@@ -23,7 +23,7 @@ Facts checked against the server, a way to search the API documentation, and les
 - Rules: what happens to the signing rows of a rule that is turned off; the answer to turning a rule on (`ImmediateActionMatches`) is shown to the person; rules with empty conditions are refused, and `AllowEmptyConditions` is the person's decision; an empty value satisfies `NotEqual`, `NotContain`, `NotStartsWith` and `NotEndsWith`.
 - New section "Bringing a new setup into a working company": trying a rule on one tagged document, changing a working rule through a copy, giving a new template to a test position first, setting up an empty company directly.
 - Safety: no legal conclusions about signatures and seals; never "you need not read it before signing"; no report of success before the answer to the write.
-- Goals corrected and added: the next registration number, "Зберегти" and "Зберегти як...", what the company archive contains, mass signing and errors, blocking a lost phone's account, two-factor and API keys, who sees a draft, a guest's first visit, what deleting a message does not undo, support access, the upload from Excel, the Score section, 20 interface languages.
+- Goals corrected and added: the next registration number, turning a yearly reset on, correcting a wrong number after registration, track changes in the editor, "Зберегти" and "Зберегти як...", what the company archive contains, mass signing and errors, blocking a lost phone's account, two-factor and API keys, who sees a draft, a guest's first visit, what deleting a message does not undo, support access, the upload from Excel, the Score section, 20 interface languages.
 
 ## 1.7.2 - 2026-12-23
 

@@ -110,7 +110,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Change the login e-mail** - with password and a link to the new address; an empty account on that e-mail is deleted first; or the administrator puts a new employee with that e-mail on the same position.
   - How to switch it on: user account settings.
   - Source: -11
-- **Who changes what** - employees do not change their own name in the profile: the company administrator does it in "Співробітники". The login e-mail of a user who signs in through the company's SSO is changed by an owner or an administrator; an owner's login only by an owner.
+- **Who changes what** - employees do not change their own name in the profile: the company administrator does it in "Співробітники". The login e-mail of a user who signs in through the company's SSO is changed by an owner or an administrator; an owner's login only by an owner. A new surname appears in new records; actions already made keep the name of their time, and a signed file is not rewritten.
   - Checked against the product (24.12.2026).
 - **Forgotten password** - "Скинути пароль?" on the login page, "Не пам'ятаєте пароль?" in account settings; a Google/Apple-only user creates a password the same way.
   - How to switch it on: login page / account settings.
@@ -415,7 +415,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **"Налаштування оформлення"** (appearance) - hide unused menu sections (reachable via the extra menu), separate per company; scale 50-150%; work style with events.
   - How to switch it on: employee profile -> tab "Налаштування оформлення"; scale also from the avatar.
   - Source: -12, -5, -24
-- **Language, time zone, photo** - 20 interface languages: Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian; time zone from the device or manual (also for new recurring calendar events); avatar in all companies.
+- **Language, time zone, photo** - 20 interface languages: Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian; time zone from the device or manual (also for new recurring calendar events); the photo is one for all the companies of the user; a user with an account changes it there, not the company administrator.
   - How to switch it on: user account via the avatar.
   - Source: -11, -5
 - **Every path (by hand, template, rule, API, import):** [Own profile, appearance and availability status](../functions/people.md#own-profile-appearance-and-availability-status)

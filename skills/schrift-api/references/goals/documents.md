@@ -116,6 +116,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 ### "Did my edit replace the file?"
 **Goal behind it:** know whether the old text is still there.
 - **"Зберегти" or "Зберегти як..."** - in the file editor "Зберегти" overwrites the same file without a new version, so the previous text is not kept as a version; "Зберегти як..." adds a new file or a new version and keeps the old one.
+- **"Трекінг змін" (track changes)** - in the editor, for a Word file that is being signed, it is on from the start while the document is a draft, on review, signing or registration: insertions and deletions are shown with their author, also after "Зберегти" over the same file. The employee can turn it off; it is off for additional files and for a registered document. So look at the marked changes before saying that the old text is gone.
   - Checked against the product (24.12.2026).
 
 ### "Look at files without downloading them"
@@ -178,6 +179,8 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - Source: -21, -27
 - **Which number comes next** - the largest number in the journal's series plus one; in an empty series the first is 1. To continue a paper journal, register the first document with the next number by hand (if the journal allows manual numbers), and the series goes on from it. A taken number is refused; a gap is not filled by itself.
   - Checked against the product (24.12.2026).
+- **"From January the numbers start at 1" (periodic reset)** - the period becomes part of the series, so turning the yearly reset on starts a new series at once: the next document gets 1 the same day, not in January. To keep this year's numbers going, turn it on after the last registration of the old year and before the first one of the new year; never put it into one request to the administrator together with "continue from our last number". Without the reset the numbers do not start over by themselves.
+  - Checked against the product (24.12.2026).
 - **Digits and prefix** - "Правила нумерації об'єктів": number of digits (5 -> 00001) and prefix.
   - How to switch it on: "Акаунт компанії" -> general settings.
   - Source: -15, -27
@@ -198,6 +201,8 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 
 ### "Undo a wrong registration"
 **Goal behind it:** register again with the right number or date.
+- **A wrong number after registration** - the number is not edited in place. First way, no company setting needed: the person who registered deletes their own registration action in the document's history, the document becomes a project again and is registered with the right number. When that action cannot be deleted (for example, tasks of a mailing it started are already done), "Скасувати реєстрацію" below. The history keeps the trace; do not promise an invisible correction, and do not advise deleting the document to hide a number.
+  - Checked against the product (24.12.2026).
 - **"Скасувати реєстрацію" (cancel registration)** - document returns to "Реєстрація"; already started mailing stays; only when the "any date and number" option is on.
   - How to switch it on: action in the document; the owner and everyone who may assign tasks to the owner.
   - Source: -27, -15
