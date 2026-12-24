@@ -364,7 +364,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Key flags "Тільки для читання" and "Для ШІ"** - read-only rejects any change; a key on an owner or admin position gives the AI administrator rights; flags cannot be changed later, only reissued.
   - How to switch it on: employee profile, tab "Мої посади" -> "Створення API ключа".
   - Source: -1904621295, api-concepts
-- **"Дозволити ШІ незворотні дії"** (allow irreversible actions) - off by default: no deleting documents, directory records, automation rules, their steps and actions, batch directory import; the AI is still limited by position rights.
+- **"Дозволити ШІ незворотні дії"** (allow irreversible actions) - off by default and set for each AI key separately by the company owner: without it the key is refused deleting documents, plan rows, tasks, webhooks, directory records, automation rules with their steps and actions, templates and other settings; the directory import; running the rules over documents again (`PlanProcessing`, `PlanProcessAutoRules`); switching an attribute on or off; changing a template file. Creating and changing rules and settings, and deleting a document's files or links, are not blocked. The AI is still limited by position rights.
   - How to switch it on: "Акаунт компанії" -> "Інтеграції" -> block "API ключі для ШІ"; only the company owner.
   - Source: -1904621295, api-concepts
 - **Switch the AI off** - "Видалити ключ" stops it at once; ending the assignment revokes its keys.

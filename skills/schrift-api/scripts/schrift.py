@@ -96,6 +96,11 @@ ERRORS = {
         "position and where the configured one comes from. Fix SCHRIFT_POSITION_ID or run "
         "'schrift.py set-position <id>' with the key's position.",
     ),
+    "API_DOCS_UNAVAILABLE": (
+        14,
+        "Say that you could not check the API documentation now, never that the API cannot do it. "
+        "Retry later or open https://api-docs.ostrean.com in a browser.",
+    ),
 }
 
 UPLOAD_BLOCKED_HINT = (
@@ -793,6 +798,11 @@ def send(settings, method, url, body=None, content_type=None, extra_headers=None
         classified = _classify(error.code, error.headers, payload, upload)
         classified.status = error.code
         classified.label = _error_label(payload)
+        if ((error.headers.get("Idempotent-Replayed") if error.headers else "") or "").strip().lower() == "true":
+            classified.message += (
+                " (Idempotent-Replayed: the saved answer of the first request with this key; its write may already be saved -"
+                " read it back, do not resend with a new key)"
+            )
         raise classified
     except (urllib.error.URLError, OSError, http.client.HTTPException) as error:
         reason = getattr(error, "reason", None) or error
@@ -982,6 +992,12 @@ def cmd_request(args):
     settings = resolve_settings()
     url = build_url(settings.origin, args.path, _parse_query(args.query))
     payload = _read_body(args) if method != "GET" else None
+    headers = None
+    key = getattr(args, "idempotency_key", None)
+    if key is not None:
+        if not re.fullmatch(r"[\x21-\x7e]{1,255}", key):
+            raise SchriftError("USAGE", "--idempotency-key must be 1-255 visible ASCII characters without spaces.")
+        headers = {"Idempotency-Key": key}
     body = None
     note = None
     if payload is not None:
@@ -993,6 +1009,8 @@ def cmd_request(args):
         out("X-Api-Key: (hidden, from " + settings.key_source + ")")
         if note:
             out("Note: " + note)
+        if headers:
+            out("Idempotency-Key: " + headers["Idempotency-Key"])
         if payload is not None:
             out(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
@@ -1002,8 +1020,11 @@ def cmd_request(args):
         url,
         body,
         "application/json; charset=utf-8" if body is not None else None,
+        extra_headers=headers,
         timeout=args.timeout,
     )
+    if headers and (response.headers.get("Idempotent-Replayed") or "").strip().lower() == "true":
+        err("Note: Idempotent-Replayed - this is the saved answer of the first request with this key; nothing was created again.")
     _print_body(response, args)
     return 0
 
@@ -1352,6 +1373,136 @@ def cmd_download(args):
     return 0
 
 
+# ---------------------------------------------------------------- API documentation search
+
+API_DOCS_URL = "https://api-docs.ostrean.com"
+API_DOCS_SPECS = ("docum", "filestorage", "webhooks")
+API_DOCS_MAX_AGE = 24 * 3600
+API_DOCS_METHODS = ("get", "post", "put", "patch", "delete")
+
+
+def _api_docs_base():
+    return (os.environ.get("SCHRIFT_API_DOCS_URL") or API_DOCS_URL).strip().rstrip("/")
+
+
+def _api_docs_cache(spec):
+    return os.path.join(os.path.dirname(config_path()), "cache", "openapi-" + spec + ".json")
+
+
+def _download_api_docs(spec, target, timeout):
+    url = _api_docs_base() + "/" + spec + "/openapi.external.json"
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    try:
+        with _opener().open(request, timeout=timeout) as response:
+            payload = response.read()
+    except urllib.error.HTTPError as error:
+        raise SchriftError("API_DOCS_UNAVAILABLE", "HTTP " + str(error.code) + " for " + url + ".")
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as error:
+        reason = getattr(error, "reason", None) or error
+        raise SchriftError("API_DOCS_UNAVAILABLE", "Cannot download " + url + ": " + str(reason) + ".")
+    try:
+        document = json.loads(payload.decode("utf-8"))
+    except ValueError:
+        raise SchriftError("API_DOCS_UNAVAILABLE", url + " did not return JSON.")
+    if not isinstance(document, dict) or not isinstance(document.get("paths"), dict):
+        raise SchriftError("API_DOCS_UNAVAILABLE", url + " is not an OpenAPI document.")
+    folder = os.path.dirname(target)
+    os.makedirs(folder, exist_ok=True)
+    descriptor, temp = tempfile.mkstemp(prefix=".openapi-", dir=folder)
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(payload)
+        os.replace(temp, target)
+    except BaseException:
+        try:
+            os.remove(temp)
+        except OSError:
+            pass
+        raise
+    return document
+
+
+def load_api_docs(spec, refresh=False, timeout=DEFAULT_TIMEOUT):
+    """Return (document, note): the cached OpenAPI file, downloaded again when older than a day."""
+    target = _api_docs_cache(spec)
+    try:
+        age = time.time() - os.path.getmtime(target)
+    except OSError:
+        age = None
+    if age is not None and age < API_DOCS_MAX_AGE and not refresh:
+        try:
+            with open(target, encoding="utf-8") as handle:
+                return json.load(handle), None
+        except (OSError, ValueError):
+            pass
+    try:
+        return _download_api_docs(spec, target, timeout), None
+    except SchriftError as error:
+        if age is None:
+            raise
+        try:
+            with open(target, encoding="utf-8") as handle:
+                document = json.load(handle)
+        except (OSError, ValueError):
+            raise error
+        days = int(age // 86400)
+        return document, "Note: could not refresh the documentation (" + error.message + "); searched a copy " + str(days) + " day(s) old."
+
+
+def search_api_docs(document, words):
+    """Operations that contain every word, case ignored: (by path, operationId, summary or tags; only with the description)."""
+    needles = [word.lower() for word in words]
+    found, by_description = [], []
+    for path, item in sorted((document.get("paths") or {}).items()):
+        if not isinstance(item, dict):
+            continue
+        for method in API_DOCS_METHODS:
+            operation = item.get(method)
+            if not isinstance(operation, dict):
+                continue
+            operation_id = operation.get("operationId") or ""
+            summary = " ".join((operation.get("summary") or "").split())
+            tags = " ".join(str(tag) for tag in operation.get("tags") or [])
+            haystack = " ".join((path, operation_id, summary, tags)).lower()
+            if all(needle in haystack for needle in needles):
+                found.append((method.upper(), path, operation_id, summary))
+                continue
+            haystack += " " + str(operation.get("description") or "").lower()
+            if all(needle in haystack for needle in needles):
+                by_description.append((method.upper(), path, operation_id, summary))
+    return found, by_description
+
+
+def cmd_api_search(args):
+    words = " ".join(args.words).split()  # "template file" in quotes is two words as well
+    if not words:
+        raise SchriftError("USAGE", "Give at least one word to search for, e.g. 'schrift.py api-search template'.")
+    if args.limit < 1:
+        raise SchriftError("USAGE", "--limit must be 1 or more.")
+    document, note = load_api_docs(args.spec, refresh=args.refresh, timeout=args.timeout)
+    if note:
+        err(note)
+    found, by_description = search_api_docs(document, words)
+    room = args.limit
+    for title, operations in ((None, found), ("Only the description matches:", by_description)):
+        shown = operations[:room]
+        room -= len(shown)
+        if title and shown:
+            out(title)
+        for method, path, operation_id, summary in shown:
+            out(method + " " + path + "  " + (operation_id or "-") + "  - " + (summary or "(no summary)"))
+    total = len(found) + len(by_description)
+    if total > args.limit:
+        out("... " + str(total - args.limit) + " more; add a word or raise --limit.")
+    if total:
+        out(str(total) + " operation(s) in " + args.spec + ". Read the description of each before you conclude.")
+    else:
+        out("Nothing in " + args.spec + " matches all of: " + ", ".join(words) + ". Try another word for the object "
+            "or the action (the API names things in its own words), or another --spec. "
+            "Say \"I did not find it in the API\", not \"it cannot be done\".")
+    return 0
+
+
 # ---------------------------------------------------------------- entry point
 
 
@@ -1391,6 +1542,8 @@ def build_parser():
         sub = commands.add_parser(name, parents=[common], help=name.upper() + " an External API path")
         sub.add_argument("path", help="e.g. External/Documents/Tasks")
         sub.add_argument("-q", "--query", action="append", metavar="NAME=VALUE", help="query parameter; repeat for lists")
+        if name == "post":
+            sub.add_argument("--idempotency-key", metavar="KEY", help="send Idempotency-Key: a repeat with the same key and request within 24 h creates nothing again")
         if name != "get":
             sub.add_argument("--body", help="JSON body as a string")
             sub.add_argument("--body-file", help="JSON body file; '-' reads stdin")
@@ -1409,6 +1562,14 @@ def build_parser():
     download.add_argument("guid", help="FileGuid from .../Files")
     download.add_argument("-o", "--output", required=True, help="target file")
     download.add_argument("--dry-run", action="store_true")
+
+    search = commands.add_parser(
+        "api-search", parents=[common], help="search the API documentation by path, operationId, summary and tags, then by description (no key needed)"
+    )
+    search.add_argument("words", nargs="+", help="every word must match, case ignored, e.g. template file")
+    search.add_argument("--spec", choices=API_DOCS_SPECS, default="docum", help="which API: docum (default), filestorage or webhooks")
+    search.add_argument("--refresh", action="store_true", help="download the documentation again (it is cached for a day)")
+    search.add_argument("--limit", type=int, default=60, help="lines to show (default 60)")
     return parser
 
 
@@ -1425,6 +1586,7 @@ HANDLERS = {
     "delete": cmd_request,
     "upload": cmd_upload,
     "download": cmd_download,
+    "api-search": cmd_api_search,
 }
 
 

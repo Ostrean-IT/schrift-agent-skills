@@ -25,7 +25,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Prevent a duplicate counterparty code
 - **Manually:** the create/edit form warns before saving when an active counterparty or own organization with the same code (ЄДРПОУ / РНОКПП) exists in the same country; archived records and individuals are not compared.
 - **API:** the same check refuses the duplicate with 422 `Exceptions.AgentStateCodeNotUnique` on CreateAgent and UpdateAgent.
-- **Import:** imports and the integrations do not refuse a duplicate the same way (integrations reuse the active counterparty found by code).
+- **Import:** a duplicate code refuses the whole import: nothing of the file is saved, the answer is HTTP 422 `Exceptions.AgentStateCodeNotUnique` with the refusals of every row; check `ListAgents` by the code before importing. The integrations do not refuse: they reuse the active counterparty found by code.
 - **Grows into:** warning in the form -> clean-up by merging (next function).
 - **Goals:** not in the help
 
@@ -122,6 +122,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** the partner presses "Продовжити у Шрифт" in the guest view and moves the document to a position with the role "Зовнішні комунікації"; each company then keeps its own synchronised copy (documents, tasks, files, routes, signatures); a common signing order is shown with copies of partner rows; "Дозволити зміну документа" [allow change] after signatures; the Communications list per position shows who talks to whom.
 - **API:** the shared document is read as any document; access and guest calls as above; the Intercompany move itself: not listed here - search the OpenAPI file.
 - **Import:** counterparty cards of partner companies arrive by themselves and update when the partner changes its card.
+- **Limits:** changes for the partner company are queued, not lost, while an encryption agent on either side is offline; when both sides edit, the document owner's unsent edit wins and the partner gets a "partner edit not accepted" event; the receiving company can withdraw only a signing row copy that belongs to its own position, and only on its side.
 - **Grows into:** guest link -> partner moves to Schrift -> both sides on one route -> shared card updates.
 - **Goals:** [Our partner also uses Schrift](../goals/external.md#our-partner-also-uses-schrift); [Signing order with another company](../goals/external.md#signing-order-with-another-company); [Change a contract after the counterparty signed](../goals/external.md#change-a-contract-after-the-counterparty-signed)
 
@@ -174,7 +175,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ## Mail intake
 
 ### Receive letters into Schrift
-- **Manually:** the employee profile tab "Email інтеграції": a Schrift mailbox per position (no mail server needed), or any number of own external mailboxes over IMAP (receive, send or both; sender name; option to delete letters from the mailbox after import); Gmail needs an app password because Google sign-in is not offered; the poll is frequent for active users and rarer for idle ones; "Перевірити нову пошту зараз" checks now; administrators can check the mailboxes of chosen positions.
+- **Manually:** the employee profile tab "Email інтеграції": a Schrift mailbox per position (no mail server needed), or own external mailboxes over IMAP (at most 5 per position) (receive, send or both; sender name; option to delete letters from the mailbox after import); Gmail connects by Google sign-in or by an app password (only the app password in a company with encryption); the poll is frequent for active users and rarer for idle ones; "Перевірити нову пошту зараз" checks now; administrators can check the mailboxes of chosen positions.
 - **Template:** a document template can be applied when a document is made from a letter.
 - **Automation rule:** rules handle a letter as any incoming document once it exists; known senders never go to spam.
 - **API:** connecting or polling a mailbox: not listed here - search the OpenAPI file; received letters are read as objects with `EntityType` 50 (`GET External/Documents`).
@@ -205,7 +206,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Keep spam out and block senders
 - **Manually:** card button "В спам" [to spam] for a letter from an unknown sender (with the option to block the sender) and "Це не спам" from the actions menu; senders already known as an employee, contact or counterparty are never marked as spam automatically; "Заблоковані відправники" lists blocked addresses and domains with rule type (exact, contains, domain), on/off and history; the threshold of the mail server spam index is set in company integrations; spam disappears from lists, counters, notifications and reports and is cleaned after a retention period.
-- **API:** `GET External/SpamRules` (blocked senders), `PUT External/Customers/Settings/MaxSpamRatio` (threshold); after the release: `POST External/SpamRules` (a rule with the same name and type is switched on and its id returned instead of a second one), `PUT`/`DELETE External/SpamRules/{SpamRuleId}` and `.../Active` (in the API documentation, not in endpoints.md).
+- **API:** `GET External/SpamRules` (blocked senders), `PUT External/Customers/Settings/MaxSpamRatio` (threshold); `POST External/SpamRules` (a rule with the same name and type is switched on and its id returned instead of a second one), `PUT`/`DELETE External/SpamRules/{SpamRuleId}` and `.../Active` (in the API documentation, not in endpoints.md).
 - **Grows into:** manual marking -> blocked-sender rules -> tuned threshold.
 - **Goals:** [Counterparty letters go to spam](../goals/external.md#counterparty-letters-go-to-spam)
 
@@ -234,7 +235,8 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** [Work with an accounting or another system](../goals/intake.md#work-with-an-accounting-or-another-system); [The integration made a document - hand it to a real employee](../goals/intake.md#the-integration-made-a-document---hand-it-to-a-real-employee); [Match Schrift documents with our own records](../goals/intake.md#match-schrift-documents-with-our-own-records)
 
 ### Read statuses, signatures and changes in your own system
-- **API:** `GET External/Documents/{DocumentId}`, `.../Plans` (signing, visa, approval rows and their states), `.../Events`, `.../Files`, change feed `GET External/Documents/Changes` (`NewMaxChangeId`; many changes at once are flagged), `GET External/Documents/ByEvents`; ZIP of the files of documents by `GET External/Documents/Archive`; `Idempotency-Key` header makes a repeated create (document, task, chat, plan row, note, message, files) return the first answer for 24 hours instead of a duplicate - confirm it is available in the customer's version before promising.
+- **API:** `GET External/Documents/{DocumentId}`, `.../Plans` (signing, visa, approval rows and their states), `.../Events`, `.../Files`, change feed `GET External/Documents/Changes` (`NewMaxChangeId`; many changes at once are flagged), `GET External/Documents/ByEvents`; ZIP of the files of documents by `GET External/Documents/Archive`; `Idempotency-Key` header makes a repeated create (document, task, chat, plan row, note, message, files) return the first answer for 24 hours instead of a duplicate (a parameter of these operations in the API documentation).
+- **Audit journal:** `GET External/AuditJournal` (ListAuditJournal) lists who opened or downloaded documents and who changed webhooks or API keys. It needs a tariff with the External API and Extended administration and the right to see the history of changes of the company, keeps at most 24 months, and shows openings of documents and tasks only when the company setting for it is on.
 - **Import:** poll the change feed every few minutes instead of re-reading everything.
 - **Grows into:** polling -> webhooks (next function) -> two-way sync.
 - **Goals:** [Show the Schrift status and signatures in our system](../goals/intake.md#show-the-schrift-status-and-signatures-in-our-system)

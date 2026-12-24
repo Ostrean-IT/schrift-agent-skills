@@ -19,6 +19,8 @@ ABSENCE_CLAIMS = [
     r"\bonly in the web app\b",
     r"\b(web app|web) only\b(?! for)",
     r"\bhas no [a-z-]+ filters?\b",
+    r"\bno (api )?(operations?|endpoints?|methods?) (removes?|reads?|writes?|changes?|deletes?|sets?|exists?)\b",
+    r"\bdocumentation does not (describe|list|cover)\b",
 ]
 PATTERN = re.compile("|".join("(?:" + item + ")" for item in ABSENCE_CLAIMS), re.IGNORECASE)
 QUOTED = re.compile(r'`[^`]*`|"[^"\n]*"')
@@ -54,6 +56,8 @@ class AbsenceClaimTests(unittest.TestCase):
         self.assertTrue(PATTERN.search("roles are read only in the API"))
         self.assertTrue(PATTERN.search("it is done only in the web app."))
         self.assertTrue(PATTERN.search("The flag cannot be set through the API."))
+        self.assertTrue(PATTERN.search("No operation removes a language."))
+        self.assertTrue(PATTERN.search("the published API documentation does not describe the header yet"))
         self.assertFalse(PATTERN.search(QUOTED.sub(" ", 'never say "it cannot be done through the API"')))
         self.assertFalse(PATTERN.search("- **API:** not listed here - search the OpenAPI file."))
         self.assertFalse(PATTERN.search("A key can be issued read-only: every write through it is refused."))

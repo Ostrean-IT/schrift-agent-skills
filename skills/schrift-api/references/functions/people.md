@@ -12,7 +12,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Change the company name, logo, country, language or web address
 - **Manually:** "Адміністрування" -> "Акаунт компанії" -> tab "Інформація про компанію" (company info); domain name 3-63 characters, changeable at most once an hour, only on a paid tariff; the last 3 domain names keep working as links; language change recreates the welcome task and support chat in the new language.
-- **API:** `GET External/Customers/Profile` reads the company profile; `PUT External/Customers/Profile/Locale` changes the company language (UpdateCustomerLocale, after the release; `CustomerLocale` is required) (in the API documentation, not in endpoints.md); the name, logo, country or web address: not listed here - search the OpenAPI file.
+- **API:** `GET External/Customers/Profile` reads the company profile; `PUT External/Customers/Profile/Locale` changes the company language (UpdateCustomerLocale; `CustomerLocale` is required) (in the API documentation, not in endpoints.md); the name, logo, country or web address: not listed here - search the API documentation.
 - **Grows into:** company profile -> custom domain for company links -> company-wide settings.
 - **Goals:** [Change the company name, logo or web address](../goals/people.md#change-the-company-name-logo-or-web-address)
 
@@ -39,6 +39,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Reorganize: move, deactivate or delete departments and positions
 - **Manually:** element card; move a department (with its subdepartments and positions) or a position to another place; deactivate a position only when it has no active assignment, a department only without active children; delete only when nothing references it, the hint on the disabled "Видалити" lists the blocking references; history of changes tab on each element.
 - **API:** `PATCH External/Dictionaries/Departments` (`OrganizationId` with `ParentDepartmentId` moves a department, `IsActive` deactivates it), `PATCH External/Dictionaries/Positions` (`DepartmentId` moves a position, `PositionOrder`, `IsActive`), `DELETE` of both (in the API documentation, not in endpoints.md).
+- **Limits:** deactivating a position is refused only while it has active assignments, head roles or links to legal or working positions (`PositionCanNotDeactivate`), or material valuables (`PositionHasMaterialValuables`). Its open tasks are not blocked or reassigned and stay on the inactive position: hand them over before deactivating (in the web app this works only while the position is active).
 - **Grows into:** one-off restructuring -> structure history as an audit trail.
 - **Goals:** [Reorganize: move, hide or remove departments and positions](../goals/people.md#reorganize-move-hide-or-remove-departments-and-positions)
 
@@ -78,13 +79,13 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Who may write to whom and assign tasks to whom
 - **Manually:** two company switches (open information exchange, open task assignment, both on by default); when off, rules are set per position in tab "Комунікації" of the position; the last manual setup returns when the switch is turned on again; a position can block an external counterparty or person.
-- **API:** `GET External/Positions/{PositionId}/SendRules` reads a position's rules; `PUT` of the same address replaces them (UpdatePositionSendRules, after the release); the two company switches are company settings (`PUT External/Customers/Settings`) (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Positions/{PositionId}/SendRules` reads a position's rules; `PUT` of the same address replaces them (UpdatePositionSendRules); the two company switches are company settings (`PUT External/Customers/Settings`) (in the API documentation, not in endpoints.md).
 - **Grows into:** open company -> department-level rules -> per-position rules for large or regulated companies.
 - **Goals:** [Who may write to or assign tasks to whom](../goals/people.md#who-may-write-to-or-assign-tasks-to-whom)
 
 ### Registration journals: who registers and who sees every document of a journal
 - **Manually:** directory of journals -> access rights: "Реєстрація" and "Читання" per position; reading opens the journal's documents without invitation.
-- **API:** `GET External/Dictionaries/Journals`; `PATCH External/Dictionaries/Journals` (who may register and view; changes access to many documents at once); journals themselves: `GET External/Journals/{JournalId}`, and after the release `POST External/Journals`, `PATCH`/`DELETE External/Journals/{JournalId}`, `.../Active`, `.../Move`, `.../Numeration`, `PUT External/Positions/{PositionId}/Journals` (in the API documentation, not in endpoints.md). A new functional position gets the registration right in every active journal of its department by itself.
+- **API:** `GET External/Dictionaries/Journals`; `PATCH External/Dictionaries/Journals` (who may register and view; changes access to many documents at once); journals themselves: `GET External/Journals/{JournalId}`, and `POST External/Journals`, `PATCH`/`DELETE External/Journals/{JournalId}`, `.../Active`, `.../Move`, `.../Numeration`, `PUT External/Positions/{PositionId}/Journals` (in the API documentation, not in endpoints.md). A new functional position gets the registration right in every active journal of its department by itself.
 - **Grows into:** one journal by hand -> journals per department -> rights updated by integration.
 - **Goals:** [A clerk or auditor sees every document of a journal](../goals/people.md#a-clerk-or-auditor-sees-every-document-of-a-journal)
 
@@ -92,14 +93,14 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Give each person exactly the rights they need: roles and access levels
 - **Manually:** directory "Ролі" ("+Роль", checkboxes of permissions, system roles cannot be edited, unused roles are archived or deleted); roles of a position in the structure; roles of one assignment in the employee row, tab "Ролі"; access level "Базовий"/"Конфіденційний"/"Секретний" on the assignment (an acting person or a referent may get a lower level than the staff employee); a change of a role recalculates permissions at once.
-- **API:** `GET External/Dictionaries/Roles`, `External/Roles/{RoleId}` with `.../Permissions`, `.../Positions`, `.../Employees`, `External/Positions/{PositionId}/Roles`, `External/Positions/BaseRoles`; roles of a position: `PositionRoles` in `PATCH External/Dictionaries/Positions`; of an assignment: `Roles`/`AddRoles`/`DeleteRoles` in `PATCH External/Dictionaries/Assignments`; access level: `AccessLevelId` of the assignment. Create, change, switch off and delete a role, its permissions and positions: `POST External/Roles`, `PATCH`/`DELETE External/Roles/{RoleId}`, `.../Active`, `.../Permissions`, `.../Positions` (after the release) (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Dictionaries/Roles`, `External/Roles/{RoleId}` with `.../Permissions`, `.../Positions`, `.../Employees`, `External/Positions/{PositionId}/Roles`, `External/Positions/BaseRoles`; roles of a position: `PositionRoles` in `PATCH External/Dictionaries/Positions`; of an assignment: `Roles`/`AddRoles`/`DeleteRoles` in `PATCH External/Dictionaries/Assignments`; access level: `AccessLevelId` of the assignment. Create, change, switch off and delete a role, its permissions and positions: `POST External/Roles`, `PATCH`/`DELETE External/Roles/{RoleId}`, `.../Active`, `.../Permissions`, `.../Positions` (in the API documentation, not in endpoints.md).
 - **Import:** roles of assignments can be passed in dictionary import and assignment create/update.
 - **Grows into:** system roles -> custom roles per function -> roles per assignment for exceptions.
 - **Goals:** [Give each person exactly the rights they need](../goals/people.md#give-each-person-exactly-the-rights-they-need)
 
 ### A department head administers only their department
 - **Manually:** department row -> tab "Адміністратори" -> add a position (Pro and higher; on Free a banner offers the upgrade); the administrator manages positions, subordination, employees, invitations, blocks and assignments in the department and its subdepartments; the rights granted are only those of the typical new-position set.
-- **API:** `GET External/Departments/{DepartmentId}/Admins`; `POST` of the same address and `DELETE External/Departments/Admins/{DepartmentAdminId}` (after the release) (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Departments/{DepartmentId}/Admins`; `POST` of the same address and `DELETE External/Departments/Admins/{DepartmentAdminId}` (in the API documentation, not in endpoints.md).
 - **Grows into:** one company administrator -> department administrators -> per-department structure ownership.
 - **Goals:** [A department head manages only their department](../goals/people.md#a-department-head-manages-only-their-department)
 
@@ -198,7 +199,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** [Make sure a colleague notices, or share quietly](../goals/notifications.md#make-sure-a-colleague-notices-or-share-quietly), [Everyone on a document sees a message, including people added later](../goals/notifications.md#everyone-on-a-document-sees-a-message-including-people-added-later)
 
 ### Business e-mail on a position: connect a mailbox, send through it
-- **Manually:** employee profile -> tab "Email інтеграції": add a mailbox to the position (login and password with SMTP/IMAP, or Gmail OAuth), switch it on or off, delete it; at most 5 mailboxes per position; the SMTP connection is checked on saving; Gmail is not available in an encrypted company; an administrator can connect a mailbox to any position; a letter goes through the mailbox that matches the sender address, otherwise through the system server of Schrift.
+- **Manually:** employee profile -> tab "Email інтеграції": add a mailbox to the position (login and password with SMTP/IMAP, Gmail OAuth, or a Gmail app password), switch it on or off, delete it; at most 5 mailboxes per position; the SMTP connection is checked on saving; Gmail OAuth is not available in an encrypted company (an app password is); an administrator can connect a mailbox to any position; a letter goes through the mailbox that matches the sender address, otherwise through the system server of Schrift.
 - **Import:** bulk upload of mailboxes by an integration key (not the External API).
 - **API:** not listed here - search the OpenAPI file.
 - **Grows into:** a personal mailbox -> mailboxes of positions -> automatic mapping of incoming letters to documents -> mailing by rules.
@@ -260,7 +261,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Invoices, receipts, payer details and invoice recipients
 - **Manually:** tab "Начисления и оплаты" lists invoices and payments with PDF of the invoice and the receipt (the file appears a little after the invoice itself); payer details and currency of payments are edited in the payment window; the positions that receive invoice letters are chosen in the same tab (the list cannot be empty).
-- **API:** `GET External/Customers/Profile/InvoiceRecipients`; after the release: `PUT` of the same address (UpdateCustomerInvoiceRecipients) and `GET/PUT External/Customers/Profile/BillingSealedDocuments` (invoices and acts with the company seal; the write replaces the whole setting) with `.../AvailablePositions` (in the API documentation, not in endpoints.md); payments, invoices and payer details: not listed here - search the OpenAPI file.
+- **API:** `GET External/Customers/Profile/InvoiceRecipients`; `PUT` of the same address (UpdateCustomerInvoiceRecipients) and `GET/PUT External/Customers/Profile/BillingSealedDocuments` (invoices and acts with the company seal; the write replaces the whole setting) with `.../AvailablePositions` (in the API documentation, not in endpoints.md); payments, invoices and payer details: not listed here - search the API documentation.
 - **Grows into:** looking at invoices by hand -> invoices addressed to the accountant's position -> payment notice for bank transfers.
 - **Goals:** not in the help
 

@@ -91,7 +91,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Pick signers by department, region, project or amount
 - **Automation rule:** signer formula in a rule row: a fixed value, the document owner, a lookup by a shared attribute, or a table; department hierarchy elements; step condition "Сума документа"; step condition "Підписант" (exists / none / all, by kind and state)
-- **API:** rules are read and written through the External rule routes (`External/AutoRules`, `External/AutoRule/...`); custom tables are read (`External/CustomTables`) and written after the release; a signer by formula in one call: not listed here - search the OpenAPI file
+- **API:** rules are read and written through the External rule routes (`External/AutoRules`, `External/AutoRule/...`); custom tables are read and written (`External/CustomTables`); a rule step's signer row takes a formula: `Targets[].Formula` or `SelectFormula` in `CreateAutoRuleStepPlanItem` / `UpdateAutoRuleStepPlanItem`
 - **Grows into:** manual choice -> rule with a formula -> one table instead of dozens of rules
 - **Goals:** [Signers should be picked by department, region, project or amount](../goals/signing.md#signers-should-be-picked-by-department-region-project-or-amount)
 

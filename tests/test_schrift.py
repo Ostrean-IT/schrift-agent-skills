@@ -607,7 +607,7 @@ class ErrorTableTests(CliTestCase):
             "API_ERROR": 1, "USAGE": 2, "NOT_CONFIGURED": 3, "KEY_REJECTED": 4, "NETWORK_ERROR": 5,
             "FORBIDDEN": 6, "BLOCKED": 7, "RATE_LIMITED": 8, "POSITION_MISMATCH": 9,
             "POSITION_NOT_CONFIGURED": 10, "CONFIG_CONFLICT": 11, "SECURE_STORE_FAILED": 12,
-            "ASSIGNMENT_INACTIVE": 13,
+            "ASSIGNMENT_INACTIVE": 13, "API_DOCS_UNAVAILABLE": 14,
         }
         self.assertEqual({name: code for name, (code, _) in schrift.ERRORS.items()}, expected)
         self.assertEqual(len(set(expected.values())), len(expected))
@@ -1447,6 +1447,180 @@ class WorkspaceTests(CliTestCase):
     def test_notes_without_a_company_or_folder(self):
         out = self.run_cli("workspace")[1].splitlines()
         self.assertIn("Notes: " + os.path.join("schrift-ai", "no-company") + os.sep + " in the working folder", out)
+
+
+class IdempotencyKeyTests(CliTestCase):
+    PATH = "/api/v1/External/Documents"
+
+    def setUp(self):
+        super().setUp()
+        self.use_env_pair(position=77)
+
+    def test_key_is_sent_as_header(self):
+        code, _, err = self.run_cli("post", "External/Documents", "--idempotency-key", "order-2026-17", "--body", '{"CurrentPositionId": 0}')
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.api.requests[-1]["headers"]["idempotency-key"], "order-2026-17")
+        self.assertNotIn("Idempotent-Replayed", err)
+
+    def test_without_option_no_header(self):
+        self.run_cli("post", "External/Documents", "--body", '{"CurrentPositionId": 0}')
+        self.assertNotIn("idempotency-key", self.api.requests[-1]["headers"])
+
+    def test_replayed_answer_is_named(self):
+        self.api.routes[("POST", self.PATH)] = (200, dict(JSON, **{"Idempotent-Replayed": "true"}), b'{"Data":{"Id":5}}')
+        code, out, err = self.run_cli("post", "External/Documents", "--idempotency-key", "k1", "--body", '{"CurrentPositionId": 0}')
+        self.assertEqual(code, 0, err)
+        self.assertIn('"Id":5', out.replace(" ", ""))
+        self.assertIn("nothing was created again", err)
+
+    def test_replayed_error_is_named(self):
+        self.api.routes[("POST", self.PATH)] = (422, dict(JSON, **{"Idempotent-Replayed": "true"}), b'{"errorLabel":"Exceptions.NotActivePosition"}')
+        code, _, err = self.run_cli("post", "External/Documents", "--idempotency-key", "k1", "--body", '{"CurrentPositionId": 0}')
+        self.assertEqual(code, 1, err)
+        self.assertIn("Idempotent-Replayed", err)
+        self.assertIn("do not resend with a new key", err)
+
+    def test_dry_run_shows_key_and_sends_nothing(self):
+        code, out, _ = self.run_cli("post", "External/Documents", "--idempotency-key", "k1", "--dry-run", "--body", '{"CurrentPositionId": 0}')
+        self.assertEqual(code, 0)
+        self.assertIn("Idempotency-Key: k1", out)
+        self.assertEqual([r for r in self.api.requests if r["path"] == self.PATH], [])
+
+    def test_bad_key_is_usage_and_only_post_has_the_option(self):
+        for bad in ("", "with space", "ключ", "x" * 256):
+            self.assertError(self.run_cli("post", "External/Documents", "--idempotency-key", bad, "--body", "{}"), "USAGE", 2)
+        self.assertError(self.run_cli("put", "External/Documents/1", "--idempotency-key", "k", "--body", "{}"), "USAGE", 2)
+        self.assertEqual([r for r in self.api.requests if r["path"] == self.PATH], [])
+
+
+API_DOCS = {
+    "openapi": "3.0.1",
+    "paths": {
+        "/api/v1/External/Template/{TemplateId}/Files": {
+            "get": {"operationId": "ListTemplateFiles", "summary": "List the files of one document template", "tags": ["Templates"]},
+            "post": {"operationId": "CreateTemplateFiles", "summary": "Add files to a document template", "tags": ["Templates"]},
+        },
+        "/api/v1/External/Documents/{DocumentId}/Restore": {
+            "post": {"operationId": "RestoreDocument", "summary": "Restore a deleted document", "tags": ["Documents"]},
+        },
+        "/api/v1/External/AutoRules": {
+            "get": {"operationId": "ListAutoRules", "summary": "List automation rules", "tags": ["AutoRules"],
+                    "description": "Rules that fill the document template are listed too."},
+        },
+    },
+}
+DOCUM_DOCS = "/docum/openapi.external.json"
+
+
+class ApiSearchTests(CliTestCase):
+    def setUp(self):
+        super().setUp()
+        self.env["SCHRIFT_API_DOCS_URL"] = self.api.origin
+        self.api.routes[DOCUM_DOCS] = (200, JSON, json.dumps(API_DOCS).encode("utf-8"))
+        self.cache = os.path.join(self.temp, "cfg", "cache", "openapi-docum.json")
+
+    def docs_calls(self, path=DOCUM_DOCS):
+        return [r for r in self.api.requests if r["path"] == path]
+
+    def test_every_word_must_match_path_operation_or_summary_without_a_key(self):
+        code, out, err = self.run_cli("api-search", "TEMPLATE", "add")
+        self.assertEqual(code, 0, err)
+        self.assertIn("POST /api/v1/External/Template/{TemplateId}/Files  CreateTemplateFiles  - Add files to a document template", out)
+        self.assertNotIn("ListTemplateFiles", out)
+        self.assertIn("1 operation(s) in docum", out)
+        self.assertNotIn("x-api-key", self.docs_calls()[0]["headers"])
+
+    def test_matches_operation_id_and_tags(self):
+        code, out, _ = self.run_cli("api-search", "restoredocument")
+        self.assertEqual(code, 0)
+        self.assertIn("RestoreDocument", out)
+        code, out, _ = self.run_cli("api-search", "autorules")
+        self.assertIn("ListAutoRules", out)
+
+    def test_words_in_one_quoted_argument_are_separate_words(self):
+        code, out, err = self.run_cli("api-search", "files template")
+        self.assertEqual(code, 0, err)
+        self.assertIn("ListTemplateFiles", out)
+        self.assertIn("CreateTemplateFiles", out)
+        self.assertNotIn("Only the description", out)
+        self.assertError(self.run_cli("api-search", "  "), "USAGE", 2)
+
+    def test_description_matches_come_last_under_their_own_title(self):
+        code, out, _ = self.run_cli("api-search", "template")
+        self.assertEqual(code, 0)
+        self.assertLess(out.index("ListTemplateFiles"), out.index("Only the description matches:"))
+        self.assertLess(out.index("Only the description matches:"), out.index("ListAutoRules"))
+        self.assertIn("3 operation(s) in docum", out)
+        code, out, _ = self.run_cli("api-search", "rules", "fill")
+        self.assertIn("Only the description matches:", out)
+        self.assertIn("ListAutoRules", out)
+
+    def test_limit_covers_description_matches_too(self):
+        _, out, _ = self.run_cli("api-search", "template", "--limit", "2")
+        self.assertNotIn("ListAutoRules", out)
+        self.assertNotIn("Only the description", out)
+        self.assertIn("... 1 more", out)
+
+    def test_cached_for_a_day_and_refresh_downloads_again(self):
+        self.run_cli("api-search", "template")
+        self.run_cli("api-search", "restore")
+        self.assertEqual(len(self.docs_calls()), 1)
+        self.assertTrue(os.path.isfile(self.cache))
+        code, _, err = self.run_cli("api-search", "template", "--refresh")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(len(self.docs_calls()), 2)
+
+    def test_old_copy_is_downloaded_again(self):
+        self.run_cli("api-search", "template")
+        old = os.path.getmtime(self.cache) - 2 * 86400
+        os.utime(self.cache, (old, old))
+        self.run_cli("api-search", "template")
+        self.assertEqual(len(self.docs_calls()), 2)
+
+    def test_stale_copy_is_used_with_a_note_when_download_fails(self):
+        self.run_cli("api-search", "template")
+        old = os.path.getmtime(self.cache) - 3 * 86400
+        os.utime(self.cache, (old, old))
+        self.api.routes[DOCUM_DOCS] = (500, JSON, b"{}")
+        code, out, err = self.run_cli("api-search", "restore")
+        self.assertEqual(code, 0, err)
+        self.assertIn("RestoreDocument", out)
+        self.assertIn("could not refresh the documentation", err)
+        self.assertIn("3 day(s) old", err)
+
+    def test_no_copy_and_no_download_is_an_error_not_an_empty_answer(self):
+        self.api.routes[DOCUM_DOCS] = (404, JSON, b"{}")
+        result = self.run_cli("api-search", "template")
+        self.assertError(result, "API_DOCS_UNAVAILABLE", 14)
+        self.assertIn("never that the API cannot do it", result[2])
+        self.assertFalse(os.path.exists(self.cache))
+
+    def test_not_json_is_refused_and_not_cached(self):
+        self.api.routes[DOCUM_DOCS] = (200, {"Content-Type": "text/html"}, b"<html>login</html>")
+        self.assertError(self.run_cli("api-search", "template"), "API_DOCS_UNAVAILABLE", 14)
+        self.assertFalse(os.path.exists(self.cache))
+
+    def test_nothing_found_says_not_found_in_the_api(self):
+        code, out, _ = self.run_cli("api-search", "spaceship")
+        self.assertEqual(code, 0)
+        self.assertIn('Say "I did not find it in the API", not "it cannot be done"', out)
+
+    def test_limit_cuts_the_list_and_says_how_many_more(self):
+        code, out, _ = self.run_cli("api-search", "api", "--limit", "2")
+        self.assertEqual(code, 0)
+        self.assertEqual(len([line for line in out.splitlines() if line.startswith(("GET ", "POST "))]), 2)
+        self.assertIn("... 2 more", out)
+        self.assertError(self.run_cli("api-search", "api", "--limit", "0"), "USAGE", 2)
+
+    def test_other_spec_has_its_own_address_and_cache(self):
+        self.api.routes["/webhooks/openapi.external.json"] = (200, JSON, json.dumps(
+            {"paths": {"/endpoints/{id}/resume": {"post": {"operationId": "ResumeEndpoint", "summary": "Resume"}}}}
+        ).encode("utf-8"))
+        code, out, err = self.run_cli("api-search", "resume", "--spec", "webhooks")
+        self.assertEqual(code, 0, err)
+        self.assertIn("ResumeEndpoint", out)
+        self.assertTrue(os.path.isfile(os.path.join(self.temp, "cfg", "cache", "openapi-webhooks.json")))
+        self.assertEqual(self.docs_calls(), [])
 
 
 class ReleaseVersionTests(unittest.TestCase):

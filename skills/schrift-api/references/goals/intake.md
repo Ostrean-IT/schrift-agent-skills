@@ -62,7 +62,7 @@ Goals about bringing existing data, mail and files into Schrift, connecting anot
 - **Schrift mailbox (Schrift+)** - one system mailbox per employee assignment to a position, no own mail server needed. In a company with Schrift Encryption these internal addresses are restricted; a letter from a sender without an own mailbox is not sent and returns to drafts.
   - How to switch it on: employee profile -> tab "Email інтеграції" (email integrations); an administrator manages it in the position card in "Організаційна структура" (organization structure).
   - Source: -46, -24
-- **Own external mailboxes** - any number per assignment; receive only, send only or both; option "Видаляти листи з поштової скриньки після імпорту в Шрифт" (delete letters from the mailbox after import); editable sender name; IMAP only, no POP3; Gmail needs an app password ("Паролі додатків", requires 2-step verification).
+- **Own external mailboxes** - at most 5 mailboxes per position, all kinds counted; receive only, send only or both; option "Видаляти листи з поштової скриньки після імпорту в Шрифт" (delete letters from the mailbox after import); editable sender name; IMAP only, no POP3; Gmail connects by Google sign-in (OAuth) or by an app password ("Паролі додатків", requires 2-step verification); in a company with encryption only the app password works.
   - How to switch it on: same tab; only users with the role "Зовнішні комунікації" (external communications) and a staff or acting assignment may integrate mail.
   - Source: -46, -24
 - Practice: [P17 Receiving incoming e-mail into the DMS](../best-practices.md#incoming-e-mail-and-appeals)

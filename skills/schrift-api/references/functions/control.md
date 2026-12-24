@@ -119,6 +119,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Limit who may use a template, archive or copy it
 - **Manually:** dictionary "Шаблони документів": availability for creation, access by position, department or organization; copy, archive, delete; files of the template.
 - **API:** CreateTemplate, UpdateTemplate (active, available), CopyTemplate, DeleteTemplate.
+- **Limits:** for a template already in use (by documents, e-mail records or attribute references) `UpdateTemplate` refuses to change the direction or the main document type and to remove an additional type that has documents, and `DeleteTemplate` is refused (`AccessIsDenied`); copy the template instead. Other fields change freely and affect only new documents.
 - **Goals:** [How do we make everyone create documents the same way?](../goals/documents.md#how-do-we-make-everyone-create-documents-the-same-way)
 
 ### Change the template of a document that already exists
@@ -256,12 +257,13 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Separate calendars (per position, project, payments) and sharing
 - **Manually:** list "Календарі" on the left: "+" adds a calendar (type, e.g. payments), tick to show or hide, "Доступні мені" lists others' calendars; the access button shares an own calendar. A first default calendar is created at the first opening if none exists.
-- **API:** ListCalendarTypes, ListCalendarEventTypes, ListCalendarEventLocations (`External/CalendarTypes`, `External/CalendarEventTypes`, `External/CalendarEventLocations`); create, change, switch off and delete them after the release (in the API documentation, not in endpoints.md).
+- **API:** ListCalendarTypes, ListCalendarEventTypes, ListCalendarEventLocations (`External/CalendarTypes`, `External/CalendarEventTypes`, `External/CalendarEventLocations`); create, change, switch off and delete them (in the API documentation, not in endpoints.md).
 - **Goals:** [Separate calendars: per position, project, payments](../goals/control.md#separate-calendars-per-position-project-payments)
 
 ### Not enter meetings twice: sync with Microsoft (Teams) calendar
 - **Manually:** "Календар" -> "Зовнішні календарі" -> connect an account -> choose the external calendar and the Docum calendar and the direction (both ways by default, or one way). The account to connect is a Microsoft one. Not available in a company with encryption.
 - **Automation rule:** none; Teams: every new event created in Schrift in a Teams-capable Microsoft calendar becomes a Teams meeting by itself, the link arrives into the event's description a little later.
 - **Import:** changes from the external calendar come into Schrift; changes made in Schrift go out; an unreachable provider is retried, not lost.
+- **Limits:** only calendar events from 30 days back to 365 days ahead are copied; the privacy level of an event is not carried over; a company with encryption sends nothing out; only the organizer's copy is written back to the external calendar.
 - **Grows into:** one employee's calendar -> shared meeting with several participants' copies.
 - **Goals:** [Not enter meetings twice - Microsoft Teams](../goals/control.md#not-enter-meetings-twice---microsoft-teams)

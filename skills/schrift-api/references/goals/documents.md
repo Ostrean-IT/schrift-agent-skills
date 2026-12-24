@@ -41,7 +41,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
   - Source: 899539613, -48
 - **Default value of a list** - see "Pick values from a list instead of typing".
 - **Create and sign in one step** - with only your own signature and automatic registration, "Створити і підписати" (create and sign) opens signing, then the document is registered and sent out. How to switch it on: not described beyond the creation form. Source: -40
-- **Table part in a template** - a document template can carry specification (table) types; the row sum and the sum with tax are computed from quantity, price, discount and tax rate when those columns are on, and a hand-typed value that differs from the computed one is refused.
+- **Table part in a template** - a document template can carry specification (table) types; the row sum and the sum with tax are computed from quantity, price and tax rate when those columns are on (there is no discount column), and a hand-typed value that differs from the computed one is refused.
   - How to switch it on: template card, block «Типы спецификаций» (specification types).
   - Not described in the help (22.12.2026).
 - **Every path (by hand, template, rule, API, import):** [Rule action: change the document (type, template, status, fields, parties, tags, links)](../functions/control.md#rule-action-change-the-document-type-template-status-fields-parties-tags-links); [Create a new document (by hand, from a template, from another system)](../functions/documents.md#create-a-new-document-by-hand-from-a-template-from-another-system)
@@ -146,6 +146,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Registration** - number and date from a "журнал реєстрації" (registration journal); possible when all planned signatures are in and at least one "Підпис" or "Печатка" row exists (incoming documents do not need signatures); before it the document is a draft; registration starts the mailing at once.
   - How to switch it on: button "Зареєструвати" (register); an employee whose position has the registration right in the journal.
   - Source: -27, -21, -40
+- **What registration needs** - a signed document with a type, finished automation rules, filled mandatory attributes and a journal the position may register in. Automatic registration is switched off after the first attempt, successful or not: after a failure the document stays signed and is registered by hand.
 - **QR stamp** - after registration every signed file shows a stamp with a QR code (link, organization, date, number, file count); scanning opens the document for those with access; the stamp can be dragged in preview.
   - How to switch it on: automatic after registration.
   - Source: -27, -24
@@ -256,10 +257,10 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 
 ### "A document vanished: find it, restore it, see who did what"
 **Goal behind it:** recover and trace.
-- **Trash and restore** - deleted documents get status "Видалено"; actions "Відновити" and "Видалити остаточно"; only the owner (author) deletes, and not after others have acted in it or the company time limit has passed; rules cannot finally delete from the trash; files leave the trash for good after 14 days.
+- **Trash and restore** - deleted documents get status "Видалено"; actions "Відновити" and "Видалити остаточно"; only the owner (author) deletes, and not after others have acted in it or the company time limit has passed; rules cannot finally delete from the trash; a deleted document is deleted for good automatically 30 days after it was deleted; the contents of files in the trash are purged after 14 days by default (a company setting), only for files marked deletable.
   - How to switch it on: open the document or the filter "Видалено" in "Комунікації"; time limit in company general settings.
   - Source: -8, --, -3, -1, 717510934
-- **How long a deleted document stays** - a deleted document stays in "Видалено" until someone chooses "Видалити остаточно" (delete for good); no automatic emptying of deleted documents after some days is described - do not name a term. Only files leave the trash for good after 14 days.
+- **How long a deleted document stays** - a deleted document stays in "Видалено" for 30 days, then Schrift deletes it for good by itself; before that it can be restored ("Відновити") or deleted for good by hand ("Видалити остаточно"). The contents of files in the trash are purged after 14 days by default (a company setting), only for files marked deletable. When the document had a registration number that another document has taken meanwhile, restoring through the API is refused with `Exceptions.RestoredNumberTaken` (HTTP 422; the answer names the current and the proposed number) and the document stays in the trash; `POST External/Documents/{DocumentId}/Restore?WithNumberSuffix=true` restores it with a suffix ("238/1", "238/2"). Ask before using the suffix.
   - How to switch it on: nothing to switch on.
   - Not described in the help (22.12.2026).
 - **Search** - filters and universal search; full-text search from 3 characters, file text only on Premium.
@@ -318,7 +319,7 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **"Користувацькі довідники" (custom lists)** - values added with "+Значення", deactivated when outdated; a default value; list values translate automatically when the company language changes while they keep default names.
   - How to switch it on: "Довідники" -> "Користувацькі довідники"; owner, administrator or a custom role with that list.
   - Source: -49, -15
-- **Facts on each value** - "Атрибути значень" (region -> oblast, responsible position, code); visible to all; not passed through the external API or import.
+- **Facts on each value** - "Атрибути значень" (region -> oblast, responsible position, code); visible to all; read and written through the External API (`PropertyValues` in the answer, `ModifiedPropertyValues` when a value is created or changed).
   - How to switch it on: open the list -> "Атрибути значень:" -> "+"; fill via the "Атрибути" icon on the row.
   - Source: -49
 - **Cascading choice** - after the oblast, the "Регіон" list shows only its regions; one match fills itself; changing the parent clears the child.

@@ -19,11 +19,17 @@ Every path is relative to `<company address>/api/v1/`. Pass it to the script wit
 | GET | `External/Documents/{DocumentId}/Accesses` | Work group of a document: positions, counterparties and contact persons with access |
 | GET | `External/Documents/Tasks/{TaskId}/Accesses` | Work group of a task |
 
-Shared query parameters of the lists: `FulltextSearchString`; `PageSize` (25 by default), `LastId`, `IsIncludeLastId`, `IsScrollUp` / `IsScrollDown` (keyset paging by id, newest first; there is no page number). The answer is `{ "Data": [...], "Counters": { "IsLastPage": true|false } }`.
+Shared query parameters of the lists: `FulltextSearchString` (see "Search" below); `PageSize` (25 by default), `LastId`, `IsIncludeLastId`, `IsScrollUp` / `IsScrollDown` (keyset paging by id, newest first; there is no page number). The answer is `{ "Data": [...], "Counters": { "IsLastPage": true|false } }`.
 
 Document filters: `DocumentId`, `TaskId`, `EntityType`, `DateFrom`, `DateTo`, `PositionId`, `PersonId`, `AgentId`, their `NotContains...` variants (`PersonId` and `AgentId` select documents the contact or counterparty has **access** to), `PartyAgentId` (documents where the counterparty or own organization is a **party**, regardless of access; document rows only), `TagId`, `NotContainsTagId`, `IsFavorite`. Id filters are lists: repeat `-q`.
 
 Task filters: `TaskId`, `IsActiveTask`, `IsDraftTask`, `IsConfirmTask`, `IsInWorkTask`, `IsClosedTask`, `IsMyTask`, `IsExecutorTask`, `IsControllerTask`, `IsObserverTask`, `IsExecutionTask`, `IsSigningTask`, `IsRegistrationTask`, `IsResolutionTask`, `IsMaterialValuableTask`, `IsFavorite`, `IsHighPriority`, `DateFrom` / `DateTo`, `TaskDueDateFrom` / `TaskDueDateTo`, `StateType`, `TaskCustomStateTypeId`, `KeyRolePositionId` / `KeyRolePersonId` / `KeyRoleAgentId`, `PositionId` / `PersonId` / `AgentId` and their `NotContains...` variants, `TagId`, `NotContainsTagId`.
+
+### Search
+
+- `FulltextSearchString` matches every word from its start, and all words must be found: "invoice 45" finds "invoice 45/2" but not "000045". A star at the start searches inside words: `*45` finds "000045".
+- `SearchOrder=Relevance` switches to the relevance mode, with the options `AllowTypos`, `ExpandAbbreviations`, `MatchWordEndings`, `MatchAllWords` and `IncludeFileContent` (refused without it); it returns up to 50 rows, without `LastId` paging, and each row says what matched in `SearchMatch`. It finds "000045" by "45".
+- An empty answer is not "there is no such document": the position may have no access, the text may not be indexed yet, the company's tariff or encryption may keep file texts out of the search. Say "I did not find it with these words", try the other mode or a star, and ask for another detail (date, counterparty, number).
 
 ## Read - dictionaries
 
@@ -60,6 +66,8 @@ An assignment links an employee to a position: `EmployeeId`, `EmployeeName`, `Po
 | POST | `External/Documents/Chats` | Create a chat |
 
 Create document: required `CurrentPositionId`, `Subject`, `AccessLevel`; useful optional fields `Description`, `JournalId`, `DocumentTypeId`, `DocumentDirection`, `Tags[]`, `Targets[]`, `PartyAgents[]`, `Files[]`, `PlanItems[]`, `StartDate` / `EndDate`, `Amount`, `SenderAgentId` / `SenderNumber` / `SenderDate` (incoming documents), `ModifiedPropertyValues[]`.
+
+**Repeating a create safely:** the eleven creating POST requests of documents and tasks (`External/Documents`, chats, notes, messages, files, plan rows and tasks, and the same under a task or an event) accept an `Idempotency-Key` header (1-255 ASCII characters). The same request with the same key within 24 hours is not done twice: it returns the saved answer with `Idempotent-Replayed: true`. The key belongs to the API key that sent it. Other requests ignore the header. The API documentation describes the header as a parameter of these operations; `api-search` searches paths, ids, summaries, tags and descriptions, not parameters, so search by the operation and read its parameters.
 
 ## Write - tasks
 
@@ -175,6 +183,12 @@ Error answers carry `errorLabel` in the form `Exceptions.<Name>`. Frequent ones:
 |-------------------|---------|
 | `Couldn't Set Current Position` | The position in the body is not the key's position (script exit 9) |
 | `Exceptions.ApiKeyReadOnly` (HTTP 422) | The key is read-only: no write passes through it; a key without that mark, or a person in the web app, makes the change |
+| `Exceptions.ApiKeyForAiEncryptedCustomer` (HTTP 422) | An AI key in a company with client-side encryption: nothing passes, reads included; an ordinary key or a person in the web app is needed |
+| `Exceptions.ApiKeyIrreversibleOperationNotAllowed` (HTTP 422) | An AI key and an irreversible operation (most deletes, the directory import, running the rules over documents again, switching an attribute on or off, changing a template file); a company owner turns on "Дозволити ШІ незворотні дії" for that key, or a person does it in the web app |
+| `Exceptions.TariffPermissionUnauthorizedException` | The company's tariff does not include the route, or the company is blocked for non-payment |
+| `Exceptions.CustomerTariffLimitExceededException` | A tariff limit is reached, for example 500 new document events a month on Free; tell the user, do not retry |
+| `Exceptions.RestoredNumberTaken` (HTTP 422) | `RestoreDocument`: the document's number is taken meanwhile; it stays in the trash. Ask, then repeat with `?WithNumberSuffix=true` (number "238/1") |
+| `Exceptions.IdempotencyKeyReused` (HTTP 422) / `Exceptions.IdempotencyKeyInProgress` (HTTP 409) | The `Idempotency-Key` was used with another request / the first request with it is still running: wait `Retry-After` and repeat the same request |
 | `Exceptions.NotActivePosition` | A target position is deactivated; leave it out |
 | `Exceptions.OnlyDocumentExecutorManageMainFile` | A main file (`Type` 0) on a task; use `Type` 1 |
 | `Exceptions.CannotAccessToFile` | `MainFileId` is not the current main version |

@@ -80,16 +80,16 @@ When you work through a topic with the agent over several sessions, it asks once
 
 Each agent asks before running a terminal command. Reading is safe to allow permanently; keep writes on manual approval. The skill shows you every write first, but asks for an explicit yes only when the write touches more than one object, cannot be undone, notifies people, may trigger your company's automation rules or goes beyond what you asked for.
 
-- **Claude Code:** when it first asks to run `schrift.py get ...`, choose *Yes, and don't ask again* for that command. Or add a rule to `~/.claude/settings.json`:
+- **Claude Code:** when it first asks to run `schrift.py get ...` or `schrift.py api-search ...` (it only reads the public API documentation), choose *Yes, and don't ask again* for that command. Or add a rule to `~/.claude/settings.json`:
   ```json
-  { "permissions": { "allow": ["Bash(python3 ~/.claude/skills/schrift-api/scripts/schrift.py get *)"] } }
+  { "permissions": { "allow": ["Bash(python3 ~/.claude/skills/schrift-api/scripts/schrift.py get *)", "Bash(python3 ~/.claude/skills/schrift-api/scripts/schrift.py api-search *)"] } }
   ```
 - **Codex:** the default sandbox has no network. Approve the command when Codex asks, or allow network for the workspace sandbox in `~/.codex/config.toml`:
   ```toml
   [sandbox_workspace_write]
   network_access = true
   ```
-- **Cursor:** approve the command when asked, or add `schrift.py get` to the command allowlist in Cursor's agent settings.
+- **Cursor:** approve the command when asked, or add `schrift.py get` and `schrift.py api-search` to the command allowlist in Cursor's agent settings.
 - **GitHub Copilot in VS Code:** approve the command when asked, or allow it in the `chat.tools.terminal.autoApprove` setting.
 
 ## Troubleshooting

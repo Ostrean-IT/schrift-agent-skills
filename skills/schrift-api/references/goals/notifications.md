@@ -31,7 +31,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 
 ### "How do I get through a pile of unread quickly?"
 **Goal behind it:** clear the inbox fast without losing what matters.
-- **Read and clear** - "Прочитати" on a row, "Показати"/"Згорнути" for several unread, "Прочитати все" (Вхідні and Усі, after confirmation), "Прибрати прочитані" (Вхідні only; pinned stay), "Прибрати з вхідних" (the object is marked read and comes back on a new unread incoming event).
+- **Read and clear** - "Прочитати" on a row, "Показати"/"Згорнути" for several unread, "Прочитати все" (Вхідні and Усі, after confirmation), "Прибрати прочитані" (Вхідні only; it removes every read row of the current filter, pinned ones too), "Прибрати з вхідних" (the object is marked read and comes back on a new unread incoming event).
   - How to switch it on: buttons on the row and above the feed.
   - Source: --
 - **"Відкладені" (postponed)** - "Відкласти" (flag) on an event in the feed or in the "Події" tab; "Готово" removes it from the list; in every work style.

@@ -73,6 +73,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** "Видалити" moves it to the trash (status "Видалено"); "Відновити" and "Видалити остаточно" work from the trash; only the author deletes, within the company time limit.
 - **Automation rule:** action "Видалити документ" (moves to the trash; cannot delete for good).
 - **API:** `DELETE External/Documents/{DocumentId}`, `POST .../Restore`, `DELETE .../Final` (delete for good, irreversible).
+- **Limits:** a document of a partner company (Intercompany), a public signing document and a registered or signed document whose content is locked cannot be deleted; a bulk delete reports the failures per document. File contents in the trash are purged after 14 days by default (a company setting), only for files marked deletable.
 - **Grows into:** manual cleanup -> rule that clears duplicates -> integration that cleans its own documents.
 - **Goals:** [A document vanished: find it, restore it, see who did what](../goals/documents.md#a-document-vanished-find-it-restore-it-see-who-did-what)
 
@@ -191,7 +192,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** "Довідники" -> "Атрибути": types text, number, fraction, date, checkbox, custom list, system directory (including a link to another document); who may edit, editing conditions, value filter by formula; type changes only while no value exists.
 - **Template:** attributes are added to a template with their own editing rules.
 - **Automation rule:** "Змінити документ" sets attribute values; conditions read them.
-- **API:** `GET External/Dictionaries/Properties`; attribute values are in the document; `POST External/Properties`, `PUT`/`DELETE External/Properties/{PropertyId}`, `.../Active`; attribute groups `External/PropertyGroups` after the release (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Dictionaries/Properties`; attribute values are in the document; `POST External/Properties`, `PUT`/`DELETE External/Properties/{PropertyId}`, `.../Active`; attribute groups `External/PropertyGroups` (in the API documentation, not in endpoints.md).
 - **Import:** dictionary import also carries attributes.
 - **Grows into:** a field in the card -> template -> rule on the value -> custom table and function.
 - **Goals:** [Add our own fields to documents](../goals/documents.md#add-our-own-fields-to-documents) | [Only certain people may change a field](../goals/documents.md#only-certain-people-may-change-a-field)
@@ -199,7 +200,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Pick values from a list (custom lists)
 - **Manually:** "Довідники" -> "Користувацькі довідники": values added and deactivated, a default value, "Атрибути значень" (facts on each value), cascading choice by parent value.
 - **Template:** a list attribute with a default value.
-- **API:** `GET External/Dictionaries/CustomDictionaries` and `.../{CustomDictionaryId}/Values`; `POST/PATCH/DELETE External/Dictionaries/CustomDictionaries` and `.../CustomDictionaryValues`; after the release `PUT External/CustomDictionaries/{CustomDictionaryId}/Active`, `.../Values/{CustomDictionaryValueId}/Active` and `.../Default` (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Dictionaries/CustomDictionaries` and `.../{CustomDictionaryId}/Values`; `POST/PATCH/DELETE External/Dictionaries/CustomDictionaries` and `.../CustomDictionaryValues`; `PUT External/CustomDictionaries/{CustomDictionaryId}/Active`, `External/CustomDictionaries/Values/{CustomDictionaryValueId}/Active` and `.../Default` (in the API documentation, not in endpoints.md).
 - **Import:** `POST External/Dictionaries/Import` loads lists and values.
 - **Grows into:** short list -> cascading lists -> table with several columns.
 - **Goals:** [Pick values from a list instead of typing](../goals/documents.md#pick-values-from-a-list-instead-of-typing)
@@ -207,7 +208,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Custom tables and functions for conditions
 - **Manually:** "Довідники" -> custom tables (columns, rows, which rows take part in calculation) and custom functions (yes/no or the value of a column from matching rows).
 - **Automation rule:** a function is used as a field or formula in rule conditions and in the "who signs" choice.
-- **API:** `GET External/CustomTables`, `GET External/CustomTables/{CustomTableId}/Rows`, `GET External/CustomFunctions`; creating, changing, copying, switching off and deleting tables, rows and functions after the release (in the API documentation, not in endpoints.md).
+- **API:** `GET External/CustomTables`, `GET External/CustomTables/{CustomTableId}/Rows`, `GET External/CustomFunctions`; creating, changing, copying, switching off and deleting tables, rows and functions (in the API documentation, not in endpoints.md).
 - **Import:** rows can be loaded through dictionary import.
 - **Grows into:** one rule -> "one table instead of dozens of rules".
 - **Goals:** [One table instead of dozens of rules](../goals/control.md#one-table-instead-of-dozens-of-rules)
@@ -223,13 +224,13 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Manually:** "Довідники": types of documents, valuables and e-mails, contact types, storage places, and "Кастомні статуси" (own stage names such as "На оплаті" shown as a badge and usable in filters).
 - **Template:** the template fixes the document type (and a list of extra types).
 - **Automation rule:** "Змінити документ" sets a custom status.
-- **API:** `External/DocumentTypes` and `External/EMailTypes` - list, create, change, switch off and delete; `GET External/MaterialValuableTypes`, `GET External/Locations`, `GET External/Dictionaries/CustomStateTypes`, `.../ContactTypes`; writes of valuable types, storage places, contact types and custom statuses after the release (in the API documentation, not in endpoints.md).
+- **API:** `External/DocumentTypes` and `External/EMailTypes` - list, create, change, switch off and delete; `GET External/MaterialValuableTypes`, `GET External/Locations`, `GET External/Dictionaries/CustomStateTypes`, `.../ContactTypes`; writes of valuable types, storage places, contact types and custom statuses (in the API documentation, not in endpoints.md).
 - **Grows into:** statuses by hand -> status set by rule -> status in reports.
 - **Goals:** [Show the real stage of a document](../goals/documents.md#show-the-real-stage-of-a-document) | [Track contract amounts and validity dates](../goals/documents.md#track-contract-amounts-and-validity-dates)
 
 ### Tidy tags: rename, merge, archive, export
 - **Manually:** "Довідники" -> "Теги": rename, deactivate to "Архів", delete, mark AI categories with a hint for the AI, export to XLSX; "Замінити" moves one tag to other tags in all documents, tasks and files and deletes the source.
-- **API:** `GET External/Dictionaries/Tags`, `GET External/Tags`; `POST/PATCH/DELETE External/Dictionaries/Tags`; `PUT External/Tags/{TagId}/Active` after the release (in the API documentation, not in endpoints.md); merging tags: not listed here - search the OpenAPI file.
+- **API:** `GET External/Dictionaries/Tags`, `GET External/Tags`; `POST/PATCH/DELETE External/Dictionaries/Tags`; `PUT External/Tags/{TagId}/Active` (in the API documentation, not in endpoints.md); merging tags: not listed here - search the API documentation.
 - **Import:** tags can come with dictionary import.
 - **Grows into:** free tags -> tidy directory -> AI categories.
 - **Goals:** [Group documents by project without folders](../goals/documents.md#group-documents-by-project-without-folders)
@@ -281,7 +282,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** not in the help
 
 ### Trash for files and protection of files
-- **Manually:** a deleted file goes to the trash ("Показати видалені"), "Відновити" brings it back; "Видалити файл з кошика" deletes it for good; the trash clears itself after 14 days; uploads are checked by antivirus, an infected file is blocked.
+- **Manually:** a deleted file goes to the trash ("Показати видалені"), "Відновити" brings it back; "Видалити файл з кошика" deletes it for good; file contents in the trash are purged after 14 days by default (a company setting), only for files marked deletable; uploads are checked by antivirus, an infected file is blocked.
 - **API:** `DELETE External/Documents/Files/{FileId}`; `PUT External/Documents/Files/{FileId}/Restore` (in the API documentation, not in endpoints.md).
 - **Grows into:** manual cleanup -> company term of trash protection.
 - **Goals:** [Is it safe? Will my text be lost?](../goals/documents.md#is-it-safe-will-my-text-be-lost) | [A document vanished: find it, restore it, see who did what](../goals/documents.md#a-document-vanished-find-it-restore-it-see-who-did-what)
@@ -314,7 +315,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Reports: reading speed, task execution, created objects, Score
 - **Manually:** section "Звіти": "Прочтение действия", "Исполнение задач", "Созданные объекты" by department and period; "Score" rates positions monthly with awards, "Мій SCORE" for the employee; export of the results.
-- **API:** the reports: not listed here - search the OpenAPI file; the Score weights: `GET External/QualityScore/weights`, `PUT` of the same address after the release (all five weights are replaced) (in the API documentation, not in endpoints.md).
+- **API:** the reports: not listed here - search the API documentation; the Score weights: `GET External/QualityScore/weights`, `PUT` of the same address (all five weights are replaced) (in the API documentation, not in endpoints.md).
 - **Grows into:** report by hand -> rule that watches deadlines.
 - **Goals:** [How on time does each person work](../goals/control.md#how-on-time-does-each-person-work)
 
