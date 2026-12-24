@@ -123,7 +123,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** [Protect my account](../goals/people.md#protect-my-account)
 
 ### Two-factor authentication: own and required for the company
-- **Manually:** user account -> "Авторизація" -> authenticator app (code every 30 seconds); a company administrator can require it for all employees or only for owners and administrators ("Акаунт компанії" -> "Безпека"); the setting is saved only when the administrator's own 2FA is on.
+- **Manually:** user account -> "Авторизація" -> authenticator app (code every 30 seconds); a company administrator can require it for all employees or only for owners and administrators ("Акаунт компанії" -> "Безпека"); the setting is saved only when the administrator's own 2FA is on; an API key of an employee without 2FA is refused from then on, so integrations on such keys stop.
 - **API:** not listed here - search the OpenAPI file.
 - **Grows into:** personal 2FA -> required for administrators -> required for all -> plus certificate identification.
 - **Goals:** [Protect my account](../goals/people.md#protect-my-account), [Require 2FA or a КЕП from all employees](../goals/people.md#require-2fa-or-a-кеп-from-all-employees)

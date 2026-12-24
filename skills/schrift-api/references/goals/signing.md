@@ -211,6 +211,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 - **КЕП / УЕП** (qualified / advanced signature) - based on a qualified certificate; a "позначка часу" (time stamp) is added automatically, so the signature stays provable after the certificate expires or is revoked.
   - How to switch it on: "Тільки КЕП" (КЕП only) in the route row.
   - Source: -23, -40
+- Asked "is it valid in court?" or "do we need a seal?": say what Schrift puts on the document and leave the conclusion to the company's lawyer ("Safety rules" in `SKILL.md`).
 - Every kind is an electronic signature, the facsimile included; the higher levels - "удосконалена" (advanced) and "кваліфікована" (qualified) - belong to a signature based on a qualified certificate. So a facsimile fits internal approvals, and a document that needs a higher level is signed with a key. Source: product owner, 17.12.2026.
 - **Every path (by hand, template, rule, API, import):** [Sign with a facsimile, a key file, a token or a cloud key](../functions/signing.md#sign-with-a-facsimile-a-key-file-a-token-or-a-cloud-key); [Make my own facsimile](../functions/signing.md#make-my-own-facsimile)
 
@@ -244,7 +245,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 
 ### "Sign many documents at once"
 **Goal behind it:** a stack of documents signed in one go.
-- **"Масове підписання" (mass signing)** - central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; works with a saved key pair.
+- **"Масове підписання" (mass signing)** - central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; works with a saved key pair. The documents are signed independently: an error on one does not stop the others, so afterwards look at which ones were not signed and repeat only those (24.12.2026, checked against the product). Remind the person to read the documents first.
   - Source: -26, -23
 - **Every path (by hand, template, rule, API, import):** [Sign several documents from the list](../functions/documents.md#sign-several-documents-from-the-list); [Sign many documents at once](../functions/signing.md#sign-many-documents-at-once)
 

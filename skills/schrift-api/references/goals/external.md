@@ -132,6 +132,8 @@ Goals about people and companies outside your Schrift company: who may talk to t
 **Goal behind it:** the guest sees only what is meant for them.
 - **Guest view** - subject, description, files to sign, signatures of type "Підпис", owner, number; approvals, tags, other events and files only if given.
   - Source: -8, -13, -38
+- **No account and, the first time, no code** - a personal guest link opens at once on the first visit: no registration and no code from an e-mail, because the link itself was sent to that contact. From another device later, Schrift asks to confirm the e-mail. Whoever has the link gets in first, so send it only to that person.
+  - Checked against the product (24.12.2026).
 - **Counterparties hidden from each other** - two contacts see each other only in one shared event (one row of "До відома"); separate rows make separate events.
   - Source: -13
 - **Markers** - globe icon "Зовнішній доступ" (external access) on objects counterparties see; square avatars are counterparties, round are employees.

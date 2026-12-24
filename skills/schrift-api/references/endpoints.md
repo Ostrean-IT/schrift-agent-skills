@@ -67,13 +67,14 @@ An assignment links an employee to a position: `EmployeeId`, `EmployeeName`, `Po
 
 Create document: required `CurrentPositionId`, `Subject`, `AccessLevel`; useful optional fields `Description`, `JournalId`, `DocumentTypeId`, `DocumentDirection`, `Tags[]`, `Targets[]`, `PartyAgents[]`, `Files[]`, `PlanItems[]`, `StartDate` / `EndDate`, `Amount`, `SenderAgentId` / `SenderNumber` / `SenderDate` (incoming documents), `ModifiedPropertyValues[]`.
 
-**Repeating a create safely:** the eleven creating POST requests of documents and tasks (`External/Documents`, chats, notes, messages, files, plan rows and tasks, and the same under a task or an event) accept an `Idempotency-Key` header (1-255 ASCII characters). The same request with the same key within 24 hours is not done twice: it returns the saved answer with `Idempotent-Replayed: true`. The key belongs to the API key that sent it. Other requests ignore the header. The API documentation describes the header as a parameter of these operations; `api-search` searches paths, ids, summaries, tags and descriptions, not parameters, so search by the operation and read its parameters.
+**Repeating a create safely:** the twelve creating POST requests of documents and tasks (`External/Documents`, chats, notes, messages, files, plan rows and tasks, and the same under a task or an event) accept an `Idempotency-Key` header (1-255 ASCII characters). The same request with the same key within 24 hours is not done twice: it returns the saved answer with `Idempotent-Replayed: true`. The key belongs to the API key that sent it. Other requests ignore the header. The API documentation describes the header as a parameter of these operations; `api-search` searches paths, ids, summaries, tags and descriptions, not parameters, so search by the operation and read its parameters.
 
 ## Write - tasks
 
 | Method | Path | Note |
 |--------|------|------|
 | POST | `External/Documents/Tasks` | Create; answers `TaskId`, `DocumentId`, `TaskFullNumber` |
+| PATCH | `External/Documents/Tasks/{TaskId}` | `UpdateTask`: name (`TaskName`), description, dates, executor, controller, priority, files, attributes |
 | DELETE | `External/Documents/Tasks/{TaskId}` | Delete |
 | POST | `External/Documents/Tasks/{TaskId}/AddNote` | Note |
 | POST | `External/Documents/Tasks/{TaskId}/SendMessage` | Message to `Targets` with `AccessType` 25; 50 gives a named position silent access. Other `AccessType` values are dropped |
@@ -88,7 +89,7 @@ Create document: required `CurrentPositionId`, `Subject`, `AccessLevel`; useful 
 | PATCH | `External/Documents/Tasks/Controls/{EventId}/Change` | Move the control date |
 | POST | `External/Documents/Tasks/Controls/{EventId}/Off` | Remove control |
 
-There is no "edit task" route: a task changes only through these actions.
+`UpdateTask` changes only the fields you send. Dates need `"DueDateChanged": true` (without it `DueDate` and `StartDate` are ignored; with it a missing `DueDate` removes the deadline); a due date before today is refused with `Exceptions.PlanDueDayLessToday`. State, dates, executor, controller and priority need a position that manages the task.
 
 Create task: required `CurrentPositionId`, `DocumentId` (0 = standalone), `Name`, `AccessLevel`, `StateType`. Optional: `Description`, `DueDate`, `StartDate`, `EventDate`, `Priority`, `Targets[]`, `Files[]`, `Tags[]`, `Controls[]`, `Links` (one object: `DocumentId` 0, `ParentDocumentId`, `LinkType`), `CustomStateTypeId`, `NeedResponseDocument`, `IsReadingShared`, `IsEditingShared`, `DenyNewAccess`, `ModifiedPropertyValues[]`.
 
@@ -184,7 +185,7 @@ Error answers carry `errorLabel` in the form `Exceptions.<Name>`. Frequent ones:
 | `Couldn't Set Current Position` | The position in the body is not the key's position (script exit 9) |
 | `Exceptions.ApiKeyReadOnly` (HTTP 422) | The key is read-only: no write passes through it; a key without that mark, or a person in the web app, makes the change |
 | `Exceptions.ApiKeyForAiEncryptedCustomer` (HTTP 422) | An AI key in a company with client-side encryption: nothing passes, reads included; an ordinary key or a person in the web app is needed |
-| `Exceptions.ApiKeyIrreversibleOperationNotAllowed` (HTTP 422) | An AI key and an irreversible operation (most deletes, the directory import, running the rules over documents again, switching an attribute on or off, changing a template file); a company owner turns on "Дозволити ШІ незворотні дії" for that key, or a person does it in the web app |
+| `Exceptions.ApiKeyIrreversibleOperationNotAllowed` (HTTP 422) | An AI key and an irreversible operation (most deletes, the directory import, running the rules over documents again, switching an attribute on or off, changing a template file, an e-mail template or a mailing rule; the list grows, sending an e-mail is joining it); a company owner turns on "Дозволити ШІ незворотні дії" for that key, or a person does it in the web app |
 | `Exceptions.TariffPermissionUnauthorizedException` | The company's tariff does not include the route, or the company is blocked for non-payment |
 | `Exceptions.CustomerTariffLimitExceededException` | A tariff limit is reached, for example 500 new document events a month on Free; tell the user, do not retry |
 | `Exceptions.RestoredNumberTaken` (HTTP 422) | `RestoreDocument`: the document's number is taken meanwhile; it stays in the trash. Ask, then repeat with `?WithNumberSuffix=true` (number "238/1") |

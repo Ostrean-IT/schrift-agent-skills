@@ -113,6 +113,11 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - Practice: [P3 Changing a contract after it is signed](../best-practices.md#contract-work)
 - **Every path (by hand, template, rule, API, import):** [Versions of a file and accepting changes](../functions/documents.md#versions-of-a-file-and-accepting-changes)
 
+### "Did my edit replace the file?"
+**Goal behind it:** know whether the old text is still there.
+- **"Зберегти" or "Зберегти як..."** - in the file editor "Зберегти" overwrites the same file without a new version, so the previous text is not kept as a version; "Зберегти як..." adds a new file or a new version and keeps the old one.
+  - Checked against the product (24.12.2026).
+
 ### "Look at files without downloading them"
 **Goal behind it:** quick reading.
 - **Preview** - most formats; arrows switch files; list or tile view; large Excel shown as a PDF preview with text search; sort by file date or date added; button "Переглянути" (view).
@@ -171,6 +176,8 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **Numbering per journal** - sequence, journal index, department code, separators, order by drag and drop, manual number if allowed, periodic reset (for example yearly).
   - How to switch it on: directory "Журнали реєстрації" -> journal settings.
   - Source: -21, -27
+- **Which number comes next** - the largest number in the journal's series plus one; in an empty series the first is 1. To continue a paper journal, register the first document with the next number by hand (if the journal allows manual numbers), and the series goes on from it. A taken number is refused; a gap is not filled by itself.
+  - Checked against the product (24.12.2026).
 - **Digits and prefix** - "Правила нумерації об'єктів": number of digits (5 -> 00001) and prefix.
   - How to switch it on: "Акаунт компанії" -> general settings.
   - Source: -15, -27
@@ -459,6 +466,8 @@ Goals around making, filling, registering, changing, finding, sharing and keepin
 - **"Повний архів документа" (full archive)** - zip of original files, previews with stamps, КЕП files (p7s/asice), the card; "Тільки картка" for the card only; in encrypted companies only the card.
   - How to switch it on: tab "Деталі" or "Файли" -> "..." of the card -> "Завантажити:"; a single signature file from the signature row.
   - Source: -8, -1
+- **The company account's archive is not a full copy** - "Акаунт компанії" -> "Завантажити архів документів" takes a period and puts in only documents signed with a КЕП/УЕП; the rest are left out. For everything, use "Завантажити архів документів" of the document list (next line).
+  - Checked against the product (24.12.2026).
 - **Many documents at once** - "Завантажити архів документів" for the current filter and period; "Вибрати для архіву" gives PDFs with signature stamps and QR code for chosen documents.
   - How to switch it on: "Документи" -> "..." top right.
   - Source: -8

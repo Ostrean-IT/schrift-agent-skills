@@ -237,7 +237,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 ### "Where documents and tasks get stuck"
 **Goal behind it:** see delays, the slowest steps, what is overdue now.
 - **Dashboards** - "Сьогодні" (today) shows open tasks by risk; a click on a bar opens the documents behind it; periods from a month to all time.
-  - How to switch it on: main menu -> "Аналітика"; Premium, Free/Pro 90-day trial; without the Score report right only "Здоров'я процесів" opens.
+  - How to switch it on: main menu -> "Аналітика"; Premium, Free/Pro 90-day trial; the whole section, "Здоров'я процесів" included, opens only to a position with the right to read the Score report (checked against the product, 24.12.2026).
   - Source: -1509480748
 - **Why this document took so long** - time with executors, approval, signing, idle; steps and event log.
   - How to switch it on: click a row in a dashboard table.

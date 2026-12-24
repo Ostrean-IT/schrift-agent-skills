@@ -21,9 +21,30 @@ ABSENCE_CLAIMS = [
     r"\bhas no [a-z-]+ filters?\b",
     r"\bno (api )?(operations?|endpoints?|methods?) (removes?|reads?|writes?|changes?|deletes?|sets?|exists?)\b",
     r"\bdocumentation does not (describe|list|cover)\b",
+    r"\bthere (is|are|was|were) no\s+([a-z'-]+\s+){0,4}(endpoints?|routes?|operations?|methods?)\b",
+    r"\b(has|have|with|offers?) no\s+([a-z'-]+\s+){0,3}(endpoints?|routes?|operations?|methods?)\b",
 ]
 PATTERN = re.compile("|".join("(?:" + item + ")" for item in ABSENCE_CLAIMS), re.IGNORECASE)
 QUOTED = re.compile(r'`[^`]*`|"[^"\n]*"')
+
+# A name such as `UpdateTask` is a promise that the operation exists: it must be in the published documentation.
+OPERATIONS_FILE = os.path.join(ROOT, "tests", "api_operations.txt")
+OPERATION_NAME = re.compile(
+    r"`((?:Get|List|Create|Update|Delete|Copy|Count|Send|Add|Close|Open|Change|Restore|Affix|Reject|Import|Plan|Process"
+    r"|Launch|Stop|Search|Mark|Download|Upload|Register|Withdraw|Cancel|Archive|Return|Move|Merge|Set|Reserve)"
+    r"[A-Z][A-Za-z]*)`"
+)
+# Request fields, enum values and rights that look like operation names.
+NOT_OPERATIONS = set(
+    """
+    AddAgents AddContacts AddFiles AddLinkPropertyIds AddNote AddRoles AffixAgreement AffixApproval AffixSigning
+    AffixVisaing CloseByAffixAgreement CloseByAffixApproval CloseByAffixSigning CloseByAffixVisaing
+    CloseByCancel CloseByChanging CloseByReceiving CloseByRejecting CloseByWithdrawing CloseEventDate
+    CopyFromTemplateId DeleteAssignments DeleteFileId DeleteLinkPropertyIds DeleteRoles PlanItemId PlanItems
+    PlanProcessAutoRules PlanProcessing RegisterPositionId RejectAgreement RejectApproval RejectEventDate
+    RejectSigning RejectVisaing SearchMatch SendMessage WithdrawSigning
+    """.split()
+)
 
 
 def released_text_files():
@@ -46,6 +67,35 @@ def absence_claims():
     return found
 
 
+def published_operations():
+    with open(OPERATIONS_FILE, encoding="utf-8") as handle:
+        return {line.strip() for line in handle if line.strip() and not line.startswith("#")}
+
+
+def unknown_operations(text, known):
+    return [name for name in OPERATION_NAME.findall(text) if name not in known and name not in NOT_OPERATIONS]
+
+
+class OperationNameTests(unittest.TestCase):
+    def test_every_operation_the_skill_names_is_published(self):
+        known = published_operations()
+        found = []
+        for path in released_text_files():
+            with open(path, encoding="utf-8") as handle:
+                for number, line in enumerate(handle, 1):
+                    for name in unknown_operations(line, known):
+                        found.append("%s:%d: %s" % (os.path.relpath(path, ROOT), number, name))
+        self.assertEqual(
+            found, [], "Not in tests/api_operations.txt (a field name goes to NOT_OPERATIONS):\n" + "\n".join(found)
+        )
+
+    def test_the_check_finds_an_invented_operation(self):
+        known = published_operations()
+        self.assertIn("UpdateTask", known)
+        self.assertEqual(unknown_operations("use `RenameTask` or `UpdateTaskName`", known), ["UpdateTaskName"])
+        self.assertEqual(NOT_OPERATIONS & known, set())
+
+
 class AbsenceClaimTests(unittest.TestCase):
     def test_the_skill_states_no_missing_or_read_only_api_operation(self):
         found = absence_claims()
@@ -57,6 +107,9 @@ class AbsenceClaimTests(unittest.TestCase):
         self.assertTrue(PATTERN.search("it is done only in the web app."))
         self.assertTrue(PATTERN.search("The flag cannot be set through the API."))
         self.assertTrue(PATTERN.search("No operation removes a language."))
+        self.assertTrue(PATTERN.search(QUOTED.sub(" ", 'There is no "edit task" route')))
+        self.assertTrue(PATTERN.search("There is no endpoint to rename a task"))
+        self.assertTrue(PATTERN.search("There are no report or summary operations"))
         self.assertTrue(PATTERN.search("the published API documentation does not describe the header yet"))
         self.assertFalse(PATTERN.search(QUOTED.sub(" ", 'never say "it cannot be done through the API"')))
         self.assertFalse(PATTERN.search("- **API:** not listed here - search the OpenAPI file."))

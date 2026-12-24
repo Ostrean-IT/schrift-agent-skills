@@ -206,6 +206,8 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Edit, delete, close access** - in event details or "Змінити подію"; delete in the feed, "Події" or details. Deleting a creation event deletes the object (for example the task), a file event deletes the file, an access event closes access to those without other grounds; dependent events go from latest to earliest.
   - How to switch it on: icon "ⓘ" or the event menu; the author freely if the event is only theirs, otherwise within the company term for changing data (1 day by default; owner, administrator or a custom role with that right are not limited).
   - Source: -7, -15
+- **What deleting does not undo** - the author can delete a "До відома" sending or a message, and the access it gave closes; but what a person has already read stays read, and a notification or e-mail already delivered is not taken back.
+  - Checked against the product (24.12.2026).
 - **Every path (by hand, template, rule, API, import):** [Send a message or a note inside a document](../functions/signing.md#send-a-message-or-a-note-inside-a-document)
 
 ### "Reuse a standard list of recipients"
@@ -328,6 +330,8 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 
 ### "Ask support or report a bug"
 **Goal behind it:** help without leaving Schrift.
+- **Can support see our company?** - a Schrift support employee can enter a company without encryption, after stating a reason; Schrift keeps its own record of every such entry, and the company's connection history lists only the sessions of its own employees. Support cannot enter a company with encryption.
+  - Checked against the product (24.12.2026).
 - **Support chat** - created automatically in every new company; find it by the contact "Команда тех.підтримки" or quick search; UX/UI suggestions from the avatar menu.
   - How to switch it on: always there.
   - Source: -5, schrift

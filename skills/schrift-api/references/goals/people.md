@@ -110,6 +110,8 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Change the login e-mail** - with password and a link to the new address; an empty account on that e-mail is deleted first; or the administrator puts a new employee with that e-mail on the same position.
   - How to switch it on: user account settings.
   - Source: -11
+- **Who changes what** - employees do not change their own name in the profile: the company administrator does it in "Співробітники". The login e-mail of a user who signs in through the company's SSO is changed by an owner or an administrator; an owner's login only by an owner.
+  - Checked against the product (24.12.2026).
 - **Forgotten password** - "Скинути пароль?" on the login page, "Не пам'ятаєте пароль?" in account settings; a Google/Apple-only user creates a password the same way.
   - How to switch it on: login page / account settings.
   - Source: -11
@@ -120,9 +122,11 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **End date of an assignment** - "Змінити призначення" / "Припинити призначення" with date and time; with no other active assignment the person loses access to the company; history is kept.
   - How to switch it on: assignment actions; an employee with the role to manage assignments. An acting person or a referent cannot end their own assignment early: a staff employee or an administrator ends it (product owner, 17.12.2026).
   - Source: -18, -12
-- **Block an employee** - e.g. on suspected compromise; the person loses this company only, other companies and the own account are untouched.
-  - How to switch it on: employee card; company administrator; exact control: not described in the help.
-  - Source: -18, -10, -6, -11
+- **Block an employee** - e.g. on suspected compromise or a lost phone; the person loses this company only, other companies and the own account are untouched.
+  - How to switch it on: employee card -> "Заблокувати"; anyone with the right to change the employees directory, not only the owner or an administrator (a department administrator - for their departments); not oneself.
+  - Source: -18, -10, -6, -11; who may do it - checked against the product (24.12.2026).
+- **Many people at once, every month** - the upload from Excel only adds new people; it does not change or end those already there. Ending or changing many assignments at once: `ImportDictionaries` through the API, or an exchange with the HR system.
+  - Checked against the product (24.12.2026).
 - **Their documents and tasks** - see "An employee leaves: hand their work to a successor".
 - Practice: [P9 Staff change](../best-practices.md#hr-documents)
 - **Every path (by hand, template, rule, API, import):** [Put an employee on a position: staff, acting, referent, for a period](../functions/people.md#put-an-employee-on-a-position-staff-acting-referent-for-a-period); [End access: finish an assignment, deactivate or block an employee](../functions/people.md#end-access-finish-an-assignment-deactivate-or-block-an-employee)
@@ -202,6 +206,8 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **"Налаштування доступу"** (access settings) - who has access and with what right; change read/edit or close access (not for a position with active tasks, with journal read right, or the owner of an unregistered project; an owner's access only by an owner).
   - How to switch it on: button in the object; also recipient window or icon "Доступ до події" in "Деталі"; a position with access and the right "Управління доступом до об'єктів".
   - Source: -3, -2, -24
+- **Who sees a draft** - not only its participants: when the draft is in a registration journal, every position with the right to view that journal gets access too, before registration. Say this when the person thinks a draft is private.
+  - Checked against the product (24.12.2026).
 - **Default edit right** - company-wide for employees and external contacts; the document owner overrides it at creation or later.
   - How to switch it on: company account general settings; creation form; "Налаштування доступу".
   - Source: -3
@@ -321,6 +327,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 ### "Require 2FA or a КЕП from all employees"
 **Goal behind it:** only the real employee enters the company.
 - **Mandatory 2FA** - for all employees or only Власник/Адміністратор; at activation those without 2FA lose access.
+  - **API keys stop too:** a key belongs to an employee, so while that employee has no 2FA, every request with the key is refused and the integration behind it stands still. Before switching it on, list the active keys and their owners and have those people set up 2FA first. Checked against the product (24.12.2026).
   - How to switch it on: "Акаунт компанії" -> "Безпека" (security) -> "Двофакторна аутентифікація"; Власник, Адміністратор or a custom role with the right to change company settings.
   - Source: -15, 2fa, -11
 - **Identification by КЕП/УЕП** - the code in the certificate must match the employee's code in "Співробітники" (filled at first identification if empty); per device/browser, validity 1 day to unlimited; at activation users lose access until identified.
@@ -408,7 +415,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **"Налаштування оформлення"** (appearance) - hide unused menu sections (reachable via the extra menu), separate per company; scale 50-150%; work style with events.
   - How to switch it on: employee profile -> tab "Налаштування оформлення"; scale also from the avatar.
   - Source: -12, -5, -24
-- **Language, time zone, photo** - about 20 languages; time zone from the device or manual (also for new recurring calendar events); avatar in all companies.
+- **Language, time zone, photo** - 20 interface languages: Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian; time zone from the device or manual (also for new recurring calendar events); avatar in all companies.
   - How to switch it on: user account via the avatar.
   - Source: -11, -5
 - **Every path (by hand, template, rule, API, import):** [Own profile, appearance and availability status](../functions/people.md#own-profile-appearance-and-availability-status)
