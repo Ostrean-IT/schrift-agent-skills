@@ -145,7 +145,7 @@ Goals about people and companies outside your Schrift company: who may talk to t
 
 ### "Contracts with many clients through one link"
 **Goal behind it:** publish a document, everyone signs or reads it.
-- **"Загальний доступ" (public link)** - one link for publishing or for a group of contacts: anyone who has it can read the document until the link is deactivated. Paid tariffs only.
+- **"Загальний доступ" (public link)** - one link for publishing or for a group of contacts: anyone who has it can read the document until the link is deactivated, strangers included once it is forwarded. Paid tariffs only.
   - How to switch it on: recipients -> "Загальний доступ" -> "Усі, хто має посилання", create the event, copy the link.
   - Source: -29
 - **Group signing** - signer "Загальний доступ" in the route: each identified person gets an own copy carrying the company's signature and lands in "Контрагенти" as a new counterparty.

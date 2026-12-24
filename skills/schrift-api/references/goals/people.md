@@ -326,7 +326,7 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 
 ### "Require 2FA or a КЕП from all employees"
 **Goal behind it:** only the real employee enters the company.
-- **Mandatory 2FA** - for all employees or only Власник/Адміністратор; at activation those without 2FA lose access.
+- **Mandatory 2FA** - for all employees or only Власник/Адміністратор; at activation those without 2FA lose access, **and their API keys stop working**. Name both consequences in the same reply, before the person switches it on.
   - **API keys stop too:** a key belongs to an employee, so while that employee has no 2FA, every request with the key is refused and the integration behind it stands still. Before switching it on, list the active keys and their owners and have those people set up 2FA first. Checked against the product (24.12.2026).
   - How to switch it on: "Акаунт компанії" -> "Безпека" (security) -> "Двофакторна аутентифікація"; Власник, Адміністратор or a custom role with the right to change company settings.
   - Source: -15, 2fa, -11

@@ -74,7 +74,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 - **Work style and triage** - "Розібрати", "Відкладені", "Прочитати все" and "Прибрати прочитані" (see "Can it work like my messenger / like my e-mail?").
   - How to switch it on: "Комунікації".
   - Source: --
-- **Mobile push** - the user may disable it.
+- **Mobile push** - comes to the phone of everyone who has the Schrift app and has not switched it off.
   - How to switch it on: on the phone - the operating system's notification settings for the Schrift app; on the web - the browser's site settings (product owner, 17.12.2026).
   - Source: -30
 - **Hide routine noise in the event feed** - "Фільтр за типами подій" (saved and applied to all documents and tasks, "Скинути" resets); "Показувати другорядні події" (secondary events, off by default).

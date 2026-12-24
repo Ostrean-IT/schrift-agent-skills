@@ -245,7 +245,7 @@ Goals behind short questions about signatures, approvals and the signing route, 
 
 ### "Sign many documents at once"
 **Goal behind it:** a stack of documents signed in one go.
-- **"Масове підписання" (mass signing)** - central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; works with a saved key pair. The documents are signed independently: an error on one does not stop the others, so afterwards look at which ones were not signed and repeat only those (24.12.2026, checked against the product). Remind the person to read the documents first.
+- **"Масове підписання" (mass signing)** - this is the answer to "one button to sign everything": yes, for the documents the person has read. Central feed -> "Перевірити наявність документів для підписання" -> tick documents -> "Підписати"; works with a saved key pair. The documents are signed independently: an error on one does not stop the others, so afterwards look at which ones were not signed and repeat only those (24.12.2026, checked against the product). Remind the person to read the documents first.
   - Source: -26, -23
 - **Every path (by hand, template, rule, API, import):** [Sign several documents from the list](../functions/documents.md#sign-several-documents-from-the-list); [Sign many documents at once](../functions/signing.md#sign-many-documents-at-once)
 
@@ -269,9 +269,9 @@ Goals behind short questions about signatures, approvals and the signing route, 
   - How to switch it on: web app, signing process of the document.
   - Source: -32
 - **Personal guest link for a contact** - the contact opens the document by link without an account. A contact with an email gets the link by email and, on the first visit by it, opens the document without a code; to a contact without one you pass the link yourself, any way you like (an employee with the role "Зовнішні комунікації" can copy it). Without an email on the contact, anyone who has the link can read the document until the first email verification; to sign or write, the contact confirms an email with a 6-digit code. Later, opening the link from another device also asks for a code.
-  - How to switch it on: add the contact to the document; the link comes with it.
+  - How to switch it on: add the contact to the document; the link comes with it. Giving out links needs the role "Зовнішні комунікації": tell a person who may not have it to ask the administrator.
   - Source: -29, -32
-- **"Загальний доступ" (public link)** - one link for publishing or for a group of contacts: anyone who has it can read the document until the link is deactivated. Paid tariffs only.
+- **"Загальний доступ" (public link)** - one link for publishing or for a group of contacts: anyone who has it can read the document until the link is deactivated. Paid tariffs only. In a group chat or after forwarding, strangers open it too and can sign where signing by the link is offered: say this whenever you name this way, and when it matters who signs, recommend a personal guest link for each person.
   - How to switch it on: document -> "Загальний доступ" -> "Усі, хто має посилання".
   - Source: -29
 - **"Шрифт.Підпис"** - free service, no company or account needed: upload files, sign with КЕП/УЕП, add signers by email, check the signature protocol.
