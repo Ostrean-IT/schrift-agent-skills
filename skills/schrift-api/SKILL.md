@@ -176,7 +176,7 @@ How people who set Schrift up do it without disturbing the work under way. Offer
 - **An empty company** (new, no documents in work): set it up directly; the steps below only cost time.
 - **A new rule:** create a tag "Тест настроек" (or ask which name they want) and put "the document has this tag" into the rule's conditions together with the real ones. Turn the rule on, put the tag on one test document, read back what the rule did, show it. After the person's yes, remove the tag condition - from then on the rule acts on every document that meets the rest: count them first.
 - **A rule that already works:** do not edit it in place. `CopyAutoRule` makes a copy that is turned off; change the copy and try it on a tagged document as above (the original still acts on that document too: tell their results apart by the rule log). Then swap: turn the original off and the copy on, one right after the other, with the checks for turning a rule off and on.
-- **A new or changed template:** make a new one or a copy (`CopyTemplate`; the copy is not offered to anyone yet), give access only to a test position first (`Accesses`; an empty list opens it to everyone), then make it available (`TemplateEnable`). Create one document from it, check it with the person, then widen the access and archive the old template.
+- **A new or changed template:** make a new one or a copy (`CopyTemplate`; the copy is not offered to anyone yet), give access only to a test position first (field `Accesses` of `UpdateTemplate`; an empty list opens it to everyone), then make it available (`UpdateTemplate` with `"TemplateEnable": true`). Create one document from it, check it with the person, then widen the access and archive the old template.
 
 ### Irreversible operations
 
@@ -327,7 +327,7 @@ Write `task.json`, show it, confirm, then `post External/Documents/Tasks --body-
 - `Targets`: `AccessType` 20 executor, 15 controller, 30 receiver copy (notified), 29 observer (blind copy); `TargetType` 20 position with `RecordId` = a `PositionId` (find people via `External/Dictionaries/Positions`, or `Employees` and their `Assignments` where the key may read them). The acting position's id is shown by `status`.
 - `AccessLevel` 30 normal, 20 confidential, 10 secret. `StateType` 100 active, 0 backlog.
 - The answer carries `TaskId`, `DocumentId`, `TaskFullNumber`.
-- To change a created task, use `UpdateTask` (`PATCH External/Documents/Tasks/<TaskId>`): `TaskName`, `Description`, the due date, executor, controller, priority and more; a field you leave out keeps its value. A new due date needs `"DueDateChanged": true` next to `DueDate` - without it the date is ignored, and `true` without `DueDate` removes the deadline. The change is recorded in the task's history. Closing a task is `CloseTaskExecution`, not `UpdateTask`.
+- To change a created task, use `UpdateTask` (`PATCH External/Documents/Tasks/<TaskId>`): `TaskName`, `Description`, the due date, executor, controller, priority and more; a field you leave out keeps its value, except the dates. A new due date needs `"DueDateChanged": true` next to `DueDate` - without it the date is ignored, and `true` writes both dates: a missing `DueDate` removes the deadline, a missing `StartDate` removes the start date. Read the task first and send the current value of the date that does not change. The change is recorded in the task's history. Closing a task is `CloseTaskExecution`, not `UpdateTask`.
 
 ### Add a note or send a message
 

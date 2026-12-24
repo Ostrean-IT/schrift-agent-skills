@@ -89,7 +89,7 @@ Create document: required `CurrentPositionId`, `Subject`, `AccessLevel`; useful 
 | PATCH | `External/Documents/Tasks/Controls/{EventId}/Change` | Move the control date |
 | POST | `External/Documents/Tasks/Controls/{EventId}/Off` | Remove control |
 
-`UpdateTask` changes only the fields you send. Dates need `"DueDateChanged": true` (without it `DueDate` and `StartDate` are ignored; with it a missing `DueDate` removes the deadline); a due date before today is refused with `Exceptions.PlanDueDayLessToday`. State, dates, executor, controller and priority need a position that manages the task.
+`UpdateTask` changes only the fields you send, except the dates: they need `"DueDateChanged": true` (without it `DueDate` and `StartDate` are ignored; with it both are written: a missing `DueDate` removes the deadline, a missing `StartDate` removes the start date, so send the current value of the one that does not change); a due date before today is refused with `Exceptions.PlanDueDayLessToday`. State, dates, executor, controller and priority need a position that manages the task.
 
 Create task: required `CurrentPositionId`, `DocumentId` (0 = standalone), `Name`, `AccessLevel`, `StateType`. Optional: `Description`, `DueDate`, `StartDate`, `EventDate`, `Priority`, `Targets[]`, `Files[]`, `Tags[]`, `Controls[]`, `Links` (one object: `DocumentId` 0, `ParentDocumentId`, `LinkType`), `CustomStateTypeId`, `NeedResponseDocument`, `IsReadingShared`, `IsEditingShared`, `DenyNewAccess`, `ModifiedPropertyValues[]`.
 
