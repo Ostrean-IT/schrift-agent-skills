@@ -93,7 +93,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Hand a person's documents to another position (staff change)
 - **Manually:** an authorized administrator picks the objects or the whole set and the target position; the transfer runs as a background job.
-- **API:** not listed here - search the OpenAPI file.
+- **API:** opening the documents and tasks to the other position, without changing owners: `POST External/Positions/{PositionId}/OpenAccessToObjects` (OpenAccessToPositionObjects) (in the API documentation, not in endpoints.md), with the checks of [people-writes.md](../people-writes.md); changing the owner of all of them at once: not listed here - search the OpenAPI file.
 - **Grows into:** one-off transfer -> successor access rules by position.
 - **Goals:** [An employee leaves: hand their work to a successor](../goals/people.md#an-employee-leaves-hand-their-work-to-a-successor)
 

@@ -4,7 +4,7 @@ description: "Knowledge and API tools for Schrift, the document management syste
 license: MIT
 compatibility: Needs Python 3.9+ and network access to the company's Schrift address. Works in any agent that can run shell commands.
 metadata:
-  version: "1.7.3"
+  version: "1.7.4"
 ---
 
 # Schrift External API
@@ -186,6 +186,7 @@ Before an operation that cannot be undone, name its consequences - what disappea
 
 Do each check right before the action it guards. When the user makes the change in the web app, give them the same check as a step.
 - **A write to the company's setup** (templates and their routes, e-mail templates, send groups, attributes, types and other dictionaries, custom tables and functions, company settings and profile, quality score weights, spam rules, journals, roles, department administrators, send rules of positions - any operation listed there): before it, open [references/settings-writes.md](references/settings-writes.md), find the operation by its `operationId` and do its checks.
+- **A change of people or structure** (an assignment, a position, an employee, a department, an own organization, blocking a person, opening one position's objects to another; also "replace the person", "she is leaving, give her work to ..."): before it, open [references/people-writes.md](references/people-writes.md), choose the operations by what happens to the position and do the checks of each.
 - **Many objects at once:** count exactly what the change touches - documents, values, positions (for documents and tasks `GetDocumentsTotal` and `GetTasksTotal` with the same filters as the list). If the count includes anything the user did not name, show it and ask.
 - **Turning an automation rule off, or deleting it, its step or its action** (also when the person only asks what will happen): never say that the signing rows it added stay: an open row goes away, and the document may then be registered without that signature. Before the change, tell the user that the rule's open results on documents will be removed - signing rows without a valid signature, sending and SEV OVV rows, events the rule added - and that after the rule is turned on again, the next automation pass over each document creates them anew. Neither happens at the moment of the switch: a document loses them at its next automation pass (a change of the document or a recalculation) while the company has another active rule triggered by document changes, and gets them back at its next pass after the rule is on again. Signed rows, rows with a master or an external key, and results of rules triggered by a new assignment stay; nothing is removed while a required attribute of the document card is empty. Then count the open rows the rule created on documents still in work, show the number and ask.
 - **A negative condition - `NotEqual`, `NotContain`, `NotStartsWith`, `NotEndsWith`:** count the documents where the value is empty. An empty value satisfies each of these four comparisons, so those documents fall under the rule. Ask what has to happen to them. An empty value does not satisfy the other comparisons with a value (equal, contains, greater, less).

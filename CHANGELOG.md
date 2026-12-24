@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.4 - 2026-12-25
+
+Checks before changing people, positions and departments through the API.
+
+- New file `references/people-writes.md`: which change a person needs (a new holder of the same position, a temporary cover, a closed position, access closed at once), then checks for each write to assignments, positions, employees, departments and organizations. Among them: `UpdateAssignment` without `AssignmentEndDate` makes a fixed-term assignment open-ended; `UpdateEmployeeLock` without `IsLockedOut` restores the access; a deactivated position keeps its open tasks; a department moves only when its organization is sent too.
+- The same file describes opening a position's documents and tasks to another position (`OpenAccessToPositionObjects`): it is not a transfer, personal chats need their own yes, one process runs in a company at a time, and the result is read from the process.
+- `SKILL.md`, "Checks at the moment of a change", sends every change of people or structure to this file.
+- Corrections: blocking an employee and opening a position's objects now name their API routes; "Змінити доступ до об'єктів" is open by default to "Власник" and "Адміністратор", not to "Адміністратор підрозділу"; a new person on the same position needs no handover.
+- `tests/api_operations.txt` is refreshed from the published documentation.
+
 ## 1.7.3 - 2026-12-24
 
 Facts checked against the server, a way to search the API documentation, and lessons from practice.

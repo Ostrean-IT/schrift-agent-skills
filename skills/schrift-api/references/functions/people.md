@@ -38,7 +38,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 
 ### Reorganize: move, deactivate or delete departments and positions
 - **Manually:** element card; move a department (with its subdepartments and positions) or a position to another place; deactivate a position only when it has no active assignment, a department only without active children; delete only when nothing references it, the hint on the disabled "Видалити" lists the blocking references; history of changes tab on each element.
-- **API:** `PATCH External/Dictionaries/Departments` (`OrganizationId` with `ParentDepartmentId` moves a department, `IsActive` deactivates it), `PATCH External/Dictionaries/Positions` (`DepartmentId` moves a position, `PositionOrder`, `IsActive`), `DELETE` of both (in the API documentation, not in endpoints.md).
+- **API:** `PATCH External/Dictionaries/Departments` (`OrganizationId` with `ParentDepartmentId` moves a department, `IsActive` deactivates it), `PATCH External/Dictionaries/Positions` (`DepartmentId` moves a position, `PositionOrder`, `IsActive`), `DELETE` of both (in the API documentation, not in endpoints.md). Checks before the write: [people-writes.md](../people-writes.md).
 - **Limits:** deactivating a position is refused only while it has active assignments, head roles or links to legal or working positions (`PositionCanNotDeactivate`), or material valuables (`PositionHasMaterialValuables`). Its open tasks are not blocked or reassigned and stay on the inactive position: hand them over before deactivating (in the web app this works only while the position is active).
 - **Grows into:** one-off restructuring -> structure history as an audit trail.
 - **Goals:** [Reorganize: move, hide or remove departments and positions](../goals/people.md#reorganize-move-hide-or-remove-departments-and-positions)
@@ -46,28 +46,28 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Add an employee and invite them
 - **Manually:** "Організаційна структура" -> "Створити" -> "Співробітника"/"Посаду"/"Призначення", or the directory "Співробітники"; an employee may be created with only an e-mail and invited later; the invitation letter is valid 7 days from the last send, it can be resent or cancelled ("Скасувати запрошення"); on Free the count of users includes invited employees.
 - **Import:** employees with e-mail via the Excel/dictionary import; invitation is sent afterwards.
-- **API:** `GET External/Dictionaries/Employees`, `Employees/{EmployeeId}`; `POST/PATCH External/Dictionaries/Employees`, `PUT .../Employees/{EmployeeId}/Invitation` and `.../RevokeInvitation` (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Dictionaries/Employees`, `Employees/{EmployeeId}`; `POST/PATCH External/Dictionaries/Employees`, `PUT .../Employees/{EmployeeId}/Invitation` and `.../RevokeInvitation` (in the API documentation, not in endpoints.md). Checks before the write: [people-writes.md](../people-writes.md).
 - **Grows into:** manual hiring -> import from a table -> automatic hiring from an HR system via the API -> a rule that sends the new person the documents to acknowledge.
 - **Goals:** [Hire: add an employee and give access](../goals/people.md#hire-add-an-employee-and-give-access)
 
 ### Put an employee on a position: staff, acting, referent, for a period
 - **Manually:** assignment window (from the position card or the employee card): type "Штатне", "Виконання обов'язків" or "Реферування", start and end date, access level, roles; one staff and one acting person per position at a time, any number of referents; the start date can be changed only to a future date.
 - **Automation rule:** the trigger "Нове штатне призначення на посаду" runs a rule over matching documents (up to 100); acting and referent assignments do not trigger it.
-- **API:** `GET External/Dictionaries/Assignments`, `Positions/{PositionId}/Assignments`, `Assignments/Current`; `POST External/Dictionaries/Assignments` (create); `PATCH` and `DELETE` too (in the API documentation, not in endpoints.md).
+- **API:** `GET External/Dictionaries/Assignments`, `Positions/{PositionId}/Assignments`, `Assignments/Current`; `POST External/Dictionaries/Assignments` (create); `PATCH` and `DELETE` too (in the API documentation, not in endpoints.md). Checks before the write: [people-writes.md](../people-writes.md).
 - **Import:** dictionary import creates assignments together with positions and employees.
 - **Grows into:** hand assignment -> fixed-term assignments prepared in advance -> assignments created by an HR integration.
 - **Goals:** [An employee leaves or works for a fixed term](../goals/people.md#an-employee-leaves-or-works-for-a-fixed-term), [A new person on a position gets the needed documents automatically](../goals/people.md#a-new-person-on-a-position-gets-the-needed-documents-automatically)
 
 ### End access: finish an assignment, deactivate or block an employee
 - **Manually:** assignment action "Припинити призначення" (a date set to now) keeps the history; with no other active assignment the person loses the company; an assignment already used in events cannot be deleted, only finished; "Заблокувати" on the employee card (not oneself, not someone without a user); a block is lifted by itself when no active assignment remains; an employee with active assignments cannot be deactivated; the system letters about a new or ending assignment go to the person.
-- **API:** `PATCH External/Dictionaries/Assignments` (`AssignmentEndDate`; omitted makes the assignment open-ended), `DELETE` of assignments and employees, `PATCH External/Dictionaries/Employees` `IsActive=false` deactivates (in the API documentation, not in endpoints.md); blocking: not listed here - search the OpenAPI file.
+- **API:** `PATCH External/Dictionaries/Assignments` (`AssignmentEndDate`; omitted makes the assignment open-ended), `DELETE` of assignments and employees, `PATCH External/Dictionaries/Employees` `IsActive=false` deactivates; `PUT External/Dictionaries/Employees/{EmployeeId}/Lock` blocks or restores the access (UpdateEmployeeLock; always send `IsLockedOut`) (in the API documentation, not in endpoints.md). Checks before the write: [people-writes.md](../people-writes.md).
 - **Grows into:** manual off-boarding -> off-boarding by HR integration -> handover of the position's documents (see below).
 - **Goals:** [An employee leaves or works for a fixed term](../goals/people.md#an-employee-leaves-or-works-for-a-fixed-term)
 
 ### Hand over a position's documents and tasks to a successor
 - **Manually:** "Довідники" -> "Організаційна структура" -> position -> "Змінити доступ до об'єктів": transfer all or part of the documents and tasks to another position, close or open access; personal chats only with "Включно з особистими чатами"; the company switch hides the predecessor's one-to-one chats from the new holder.
 - **Automation rule:** the trigger "Нове штатне призначення на посаду" feeds the newcomer the documents they must acknowledge.
-- **API:** not listed here - search the OpenAPI file.
+- **API:** `POST External/Positions/{PositionId}/OpenAccessToObjects` (OpenAccessToPositionObjects) opens listed documents and tasks to another position in the background - the source keeps its access, owners and executors do not change; what the position has: `GET External/Positions/{PositionId}/HandoverObjects/ObjectCounters`, `.../Selection`, `.../PrivateObjects`, `.../PropertyReferences`; progress: `GET External/Positions/HandoverObjects/Processes/{ProcessGuid}` (in the API documentation, not in endpoints.md); moving ownership and open tasks, or closing access: not listed here - search the OpenAPI file. Checks before the write: [people-writes.md](../people-writes.md).
 - **Grows into:** manual transfer on each leave -> template/rule that routes by position so the work follows the position, not the person.
 - **Goals:** [An employee leaves: hand their work to a successor](../goals/people.md#an-employee-leaves-hand-their-work-to-a-successor)
 

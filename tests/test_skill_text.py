@@ -40,7 +40,7 @@ NOT_OPERATIONS = set(
     AddAgents AddContacts AddFiles AddLinkPropertyIds AddNote AddRoles AffixAgreement AffixApproval AffixSigning
     AffixVisaing CloseByAffixAgreement CloseByAffixApproval CloseByAffixSigning CloseByAffixVisaing
     CloseByCancel CloseByChanging CloseByReceiving CloseByRejecting CloseByWithdrawing CloseEventDate
-    CopyFromTemplateId DeleteAssignments DeleteFileId DeleteLinkPropertyIds DeleteRoles PlanItemId PlanItems
+    CopyFromTemplateId CreateJournals DeleteAssignments DeleteFileId DeleteLinkPropertyIds DeleteRoles PlanItemId PlanItems
     PlanProcessAutoRules PlanProcessing RegisterPositionId RejectAgreement RejectApproval RejectEventDate
     RejectSigning RejectVisaing SearchMatch SendMessage WithdrawSigning
     """.split()

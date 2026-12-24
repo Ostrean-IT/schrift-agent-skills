@@ -290,7 +290,10 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 ### "An employee leaves: hand their work to a successor"
 **Goal behind it:** nothing is lost when a position changes hands.
 - **"Змінити доступ до об'єктів"** (change access to objects) - transfer all documents and tasks of a position to another, close or open access; responsibility for unregistered documents and open tasks moves; personal chats only with "Включно з особистими чатами"; values are not moved this way.
-  - How to switch it on: "Довідники" -> "Організаційна структура" -> position -> "Змінити доступ до об'єктів"; Власник, Адміністратор, department administrator.
+  - How to switch it on: "Довідники" -> "Організаційна структура" -> position -> "Змінити доступ до об'єктів"; the position must be active; anyone whose role has the right "Управління доступом до об'єктів" - by default "Власник" and "Адміністратор"; the role "Адміністратор підрозділу" does not have it by default, although the help names it.
+  - Source: -17; who may do it - checked against the product (25.12.2026).
+- **Same position, new person** - nothing has to be handed over: documents and tasks belong to the position, and the new holder sees them as soon as the assignment starts. A transfer is needed when the position is closed or its work goes to another position.
+  - How to switch it on: end the old assignment, create the new one.
   - Source: -17
 - **Liquidate or archive a position** - with transfer of all or part of its documents; can be reactivated with old settings.
   - How to switch it on: position card.
