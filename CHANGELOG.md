@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.6 - 2026-12-25
+
+- Goal "Can support see our company?" reworded: when support can enter a company, when it cannot, and where to ask for details.
+
 ## 1.7.5 - 2026-12-25
 
 Two everyday requests described to the end.

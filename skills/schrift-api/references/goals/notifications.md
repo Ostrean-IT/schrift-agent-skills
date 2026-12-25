@@ -330,7 +330,7 @@ For deadline reminders, overdue tasks and "A nudge to the signer" see the contro
 
 ### "Ask support or report a bug"
 **Goal behind it:** help without leaving Schrift.
-- **Can support see our company?** - a Schrift support employee can enter a company without encryption, after stating a reason; Schrift keeps its own record of every such entry, and the company's connection history lists only the sessions of its own employees. Support cannot enter a company with encryption.
+- **Can support see our company?** - in a company without encryption, authorized Schrift support employees can enter the company and see its data. This access is strictly regulated by Schrift's internal procedures. In a company with encryption it is technically impossible: support cannot enter it. For details, refer the client to the support chat.
   - Checked against the product (24.12.2026).
 - **Support chat** - created automatically in every new company; find it by the contact "Команда тех.підтримки" or quick search; UX/UI suggestions from the avatar menu.
   - How to switch it on: always there.
