@@ -20,12 +20,12 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** [Give a task to a colleague](../goals/control.md#give-a-task-to-a-colleague)
 
 ### Give one task to a group - any one of them does it
-- **Manually:** task window, executor is a department, an organization or a recipient group; "Альтернативное виконання" (alternative execution); a member can "Взяти собі" (take it) or leave and return to the group.
+- **Manually:** task window, executor is a department, an organization or a recipient group; tick "Альтернативне виконання" (alternative execution): one task, and it closes for everybody when one member does it. Until somebody presses "Взяти собі" (take it), every member answers for it and two can start at once. After that only this member can do it; the others still see the task, and a second one is refused with the name of the one who took it. "Повернути в групу" (return to the group) makes everybody answer again - pressed by the one who took it or by the task manager; a missed deadline does not return the task by itself. "Вийти з групи" (leave the group) and "Повернутися до участі" (rejoin) are for one member. The task card lists the members and marks who took it ("Взяв собі"). Do not put the one who took it into "Виконавець" (executor) by hand: that replaces the whole group.
 - **Template:** a plan row of kind "До виконання" with a group executor and alternative execution.
 - **Automation rule:** action "Створити задачу" or an execution action with a group addressee.
-- **API:** CreateTask with a group executor makes a task for each staffed active position; LeaveTaskGroup, ReturnToTaskGroup, ReturnTaskToGroup.
+- **API:** CreateTask with a group executor makes a task for each staffed active position; TakeTask (take it), ReturnTaskToGroup (back to the group), LeaveTaskGroup, ReturnToTaskGroup (rejoin) act on an existing group task.
 - **Grows into:** recipient group (one list kept in one place) -> plan rows and rules refer to the group.
-- **Goals:** not in the help
+- **Goals:** [Whoever takes it first does it](../goals/control.md#whoever-takes-it-first-does-it)
 
 ### A to-do list for myself, starred tasks
 - **Manually:** create a task with yourself as executor and owner; closed directly with "Закрити задачу"; star ("Обрані") shows it above the list.

@@ -96,7 +96,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 - **Goals:** [Signers should be picked by department, region, project or amount](../goals/signing.md#signers-should-be-picked-by-department-region-project-or-amount)
 
 ### Counterparty's main contact and our signer added automatically
-- **Automation rule:** rule row takes the "Основний" (main) contact of each counterparty of the document's "Сторони" (parties) and one position of our organisation
+- **Automation rule:** rule row takes the "Основний" (main) contact of each counterparty of the document's "Сторони" (parties) and one position of our organisation; or one contact by conditions with "Лише один результат" (only one result): one for the whole document, the main contact first, then the first by name; no suitable contact - no signature row
 - **Template:** parties of the template feed the rule
 - **API:** `PartyAgents[]` in `POST External/Documents`
 - **Grows into:** parties by hand -> parties from a template -> rule that plans both signatures

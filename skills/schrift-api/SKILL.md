@@ -4,7 +4,7 @@ description: "Knowledge and API tools for Schrift, the document management syste
 license: MIT
 compatibility: Needs Python 3.9+ and network access to the company's Schrift address. Works in any agent that can run shell commands.
 metadata:
-  version: "1.7.4"
+  version: "1.7.5"
 ---
 
 # Schrift External API

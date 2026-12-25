@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.5 - 2026-12-25
+
+Two everyday requests described to the end.
+
+- New goal "Whoever takes it first does it": one group task, "Взяти собі" to take it, "Повернути в групу" to give it back; the deadline does not return it by itself, and changing the executor by hand replaces the whole group.
+- One signer chosen among the counterparty's contacts: "Лише один результат" picks one for the whole document, the main contact first, then the first by name; a counterparty without a suitable contact gets no signature row, with an error in the rule journal by default and without one when the action is set to be skipped.
+
 ## 1.7.4 - 2026-12-25
 
 Checks before changing people, positions and departments through the API.

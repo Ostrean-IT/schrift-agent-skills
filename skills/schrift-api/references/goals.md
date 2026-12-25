@@ -308,6 +308,7 @@ Find the person's question or a close one, offer its goals as lettered options; 
 **Giving and closing tasks** ([open](goals/control.md#giving-and-closing-tasks))
 - "Give a task to a colleague" - a job with a clear executor, owner and deadline.
 - "A to-do list for myself" - my own work in the same place.
+- "Whoever takes it first does it" - one job for a department, done by one person.
 - "Turn a document into assignments" - what a document requires gets an executor and a deadline.
 - "The director puts resolutions on incoming mail" - a manager decides who does what with an incoming document.
 - "Who accepts the result, and when is a task closed" - trust style or a mandatory check.

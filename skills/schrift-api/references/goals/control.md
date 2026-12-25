@@ -27,6 +27,14 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
   - Source: 905401367
 - **Every path (by hand, template, rule, API, import):** [A to-do list for myself, starred tasks](../functions/control.md#a-to-do-list-for-myself-starred-tasks)
 
+### "Whoever takes it first does it"
+**Goal behind it:** a job for a whole department without three people doing it at once.
+- **One group task** - executor is the department or several positions, with "Альтернативне виконання" (alternative execution). An ordinary task for each person gives parallel work.
+  - How to switch it on: the mark in the task creation window, or in a template or rule row.
+- **The habit to agree on** - first press "Взяти собі" (take it), then work: until somebody presses it, everybody answers for the task. The manager sees in the task card who took it.
+- **Not in time** - the one who took it or the manager presses "Повернути в групу" (return to the group), and everybody answers again. The deadline does not return the task by itself, so set a reminder.
+- **Every path (by hand, template, rule, API, import):** [Give one task to a group - any one of them does it](../functions/control.md#give-one-task-to-a-group---any-one-of-them-does-it)
+
 ### "Turn a document into assignments"
 **Goal behind it:** what a document requires gets an executor and a deadline.
 - **Distribution "До виконання" (for execution)** - creates a task with subject, deadline, assigner and executor; listed in the document block "Розсилка документа".
@@ -301,7 +309,7 @@ Goals about tasks and deadlines, meetings, analytics and Score, automation rules
 - **Attribute of a directory value** - for example "Регіон.Відповідальний" (region's responsible) as the addressee.
   - How to switch it on: rule condition or addressee formula.
   - Source: -49
-- **"Лише один результат"** (one result only) - one person when several match.
+- **"Лише один результат"** (one result only) - one person when several match; for contacts the "Основний" (main) one first, then the first by name.
   - Source: 899539613
 - **Every path (by hand, template, rule, API, import):** [Conditions: when a step applies](../functions/control.md#conditions-when-a-step-applies); [Custom tables and functions for conditions](../functions/documents.md#custom-tables-and-functions-for-conditions)
 

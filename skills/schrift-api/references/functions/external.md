@@ -32,7 +32,7 @@ Every path to each function (22.12.2026). How to use: [../functions.md](../funct
 ### Several contacts per counterparty and their contact details
 - **Manually:** "+Контакт" next to the recipients, or counterparty window -> contacts -> add; one contact can be marked as the main one (used by automation rules); phone, email, messenger and address are separate contact details; archive or edit a contact.
 - **Template:** a send group (recipient group) bundles recipients for repeated use; the recipient kind "Новий контакт надасть свої дані" [new contact will give own data] covers a person you do not know yet.
-- **Automation rule:** executor formula "Усі контакти за заданими умовами" [all contacts by conditions], e.g. only contacts with an email; the main contact is used by rules.
+- **Automation rule:** executor formula "Усі контакти за заданими умовами" [all contacts by conditions], e.g. only contacts with an email - every contact found gets its own row; "Лише один результат" (only one result) leaves one for the whole document: the main contact, or the first by name when none is marked.
 - **API:** `POST/PATCH/DELETE External/Dictionaries/Persons` and `.../Contacts`, `GET .../ContactTypes`.
 - **Import:** Excel template carries contacts and their contact details; `Import` batch.
 - **Grows into:** contacts by hand -> main contact + rules choosing contacts -> contacts synchronised from the CRM.
