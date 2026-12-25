@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.7 - 2026-12-25
+
+Facts about people and positions moved to where a "how do I" question looks for them.
+
+- Goals, "Same position, new person": the new staff assignment starts later than the old one ends; the same date and time in both is refused. The order of the steps, an example, and a link to `people-writes.md`.
+- Goals, "Set up departments and positions": a new position at once has the basic roles, registration in every active journal of its department and two-way messages with the department's positions; a position of a legal structure gets none of this.
+- Goals, "Many people at once" and the exchange with an HR system: neither the upload nor the import sends invitations; each person is invited separately and needs an e-mail and an assignment in effect.
+- Blocking an employee stops the employee's API keys at once; they are not deleted and work again after the block is lifted.
+
 ## 1.7.6 - 2026-12-25
 
 - Goal "Can support see our company?" reworded: when support can enter a company, when it cannot, and where to ask for details.
