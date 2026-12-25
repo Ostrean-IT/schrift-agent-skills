@@ -231,6 +231,7 @@ Goals about bringing existing data, mail and files into Schrift, connecting anot
 **Goal behind it:** one source of truth for lists, no double typing.
 - **Batch import and single operations** - counterparties, contacts, employees, positions, organizations, departments, assignments, tags, custom directories, nomenclature; batch for the first load and nightly sync, single operations for one-off changes; results with statuses.
   - How to switch it on: API ImportDictionaries or per-record operations.
+  - New employees are not invited by the import: the integration sends `SendEmployeeInvitation` for each person separately; the person needs an e-mail and an assignment already in effect.
   - Source: api-concepts, api-operations, api, -22
 - **Organization structure from an HR or accounting system** - organization, department, position, employee, assignment in that order; journal access of positions; find who sits on a position by your own code.
   - How to switch it on: API, see "Сценарії інтеграції".

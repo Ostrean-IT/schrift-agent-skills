@@ -55,6 +55,9 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **Positions, not people** - every action goes on behalf of a position; assignments "Штатне" (staff), "Виконання обов'язків" (acting), "Реферування" (referent/assistant); one staff + one acting + any number of referents per position; a new person on a position sees its information at once.
   - How to switch it on: "Довідники" -> "Організаційна структура" (org structure) -> "Створити", or department row -> tab "Посади" -> "Нова посада +"; "Власник", "Адміністратор" or a configured role.
   - Source: -17, -10, api-glossary
+- **A new position is not neutral** - from the moment it is created, also without a person on it, it has the basic roles, can register documents in every active journal of its department, and it and the other positions of the department can write to each other. A position of a legal structure ("Юридична структура") gets none of this. Say this when the structure is planned; if the position should not register documents, take the right away in the journal's access settings.
+  - How to switch it on: automatic.
+  - Checked against the product (25.12.2026).
 - **Excel import of the organization structure** - download template, fill, upload; repeated import does not duplicate when external keys are used.
   - How to switch it on: organization structure; Власник, Адміністратор or a configured role; exact button: not described in the help.
   - Source: -17
@@ -122,11 +125,12 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
 - **End date of an assignment** - "Змінити призначення" / "Припинити призначення" with date and time; with no other active assignment the person loses access to the company; history is kept.
   - How to switch it on: assignment actions; an employee with the role to manage assignments. An acting person or a referent cannot end their own assignment early: a staff employee or an administrator ends it (product owner, 17.12.2026).
   - Source: -18, -12
-- **Block an employee** - e.g. on suspected compromise or a lost phone; the person loses this company only, other companies and the own account are untouched.
+- **Block an employee** - e.g. on suspected compromise or a lost phone; the person loses this company only, other companies and the own account are untouched. **The person's API keys stop at once too**, so an integration that works with such a key stands still; the keys are not deleted and work again after the block is lifted. Ask which integrations use them before blocking.
   - How to switch it on: employee card -> "Заблокувати"; anyone with the right to change the employees directory, not only the owner or an administrator (a department administrator - for their departments); not oneself.
-  - Source: -18, -10, -6, -11; who may do it - checked against the product (24.12.2026).
+  - Source: -18, -10, -6, -11; who may do it - checked against the product (24.12.2026); API keys - checked on a test server (25.12.2026).
 - **Many people at once, every month** - the upload from Excel only adds new people; it does not change or end those already there. Ending or changing many assignments at once: `ImportDictionaries` through the API, or an exchange with the HR system.
-  - Checked against the product (24.12.2026).
+  - **None of these ways sends invitations.** After the load each new person is invited separately: from the employee card, or by the integration with `SendEmployeeInvitation`, one call per person. An invitation needs the person's e-mail and an assignment already in effect; without an e-mail nobody can be invited, so collect the addresses first.
+  - Checked against the product (25.12.2026).
 - **Their documents and tasks** - see "An employee leaves: hand their work to a successor".
 - Practice: [P9 Staff change](../best-practices.md#hr-documents)
 - **Every path (by hand, template, rule, API, import):** [Put an employee on a position: staff, acting, referent, for a period](../functions/people.md#put-an-employee-on-a-position-staff-acting-referent-for-a-period); [End access: finish an assignment, deactivate or block an employee](../functions/people.md#end-access-finish-an-assignment-deactivate-or-block-an-employee)
@@ -293,8 +297,9 @@ Goals about accounts, company structure, employees, roles, who sees a document, 
   - How to switch it on: "Довідники" -> "Організаційна структура" -> position -> "Змінити доступ до об'єктів"; the position must be active; anyone whose role has the right "Управління доступом до об'єктів" - by default "Власник" and "Адміністратор"; the role "Адміністратор підрозділу" does not have it by default, although the help names it.
   - Source: -17; who may do it - checked against the product (25.12.2026).
 - **Same position, new person** - nothing has to be handed over: documents and tasks belong to the position, and the new holder sees them as soon as the assignment starts. A transfer is needed when the position is closed or its work goes to another position.
-  - How to switch it on: end the old assignment, create the new one.
-  - Source: -17
+  - How to switch it on: first set the end of the old staff assignment, then create the new one. **The new one starts later than the old one ends; the same date and time in both is refused as an overlap.** For example, the old one ends on Sunday at 23:59 and the new one starts on Monday at 00:00. Both can be entered in advance, in this order: while the old assignment has no end date, the new one is refused.
+  - Through the API: the order of the calls and the checks are in [people-writes.md](../people-writes.md#which-change-does-the-person-need).
+  - Source: -17; the dates - checked against the product (25.12.2026).
 - **Liquidate or archive a position** - with transfer of all or part of its documents; can be reactivated with old settings.
   - How to switch it on: position card.
   - Source: -17
