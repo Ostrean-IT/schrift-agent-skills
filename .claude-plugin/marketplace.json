@@ -1,0 +1,22 @@
+{
+  "name": "schrift",
+  "owner": {
+    "name": "Ostrean"
+  },
+  "metadata": {
+    "description": "Skills for working with Schrift, the document management system by Ostrean",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "schrift-api",
+      "description": "Answers questions about work in Schrift; finds, reads and creates tasks and documents, adds notes, messages and files through the External API",
+      "version": "2.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/schrift-api"],
+      "license": "MIT",
+      "keywords": ["schrift", "ostrean", "document-management", "tasks"]
+    }
+  ]
+}
