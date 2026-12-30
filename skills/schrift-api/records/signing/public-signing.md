@@ -39,6 +39,8 @@ none
 
 ## Limits
 - An active group signing excludes other active signing rows, and the reverse.
+- While your company is blocked for non-payment, people read by the link but cannot sign: "Дія тимчасово недоступна. Зверніться до відправника.", without the reason (`../company/renewal-and-debt.md`).
+- **Not on production yet:** this ban. Today signing by a public link works in such a company too.
 
 ## Undo
 - "Зупинити групове підписання" stops new signatures, not reading; deactivate the link to stop reading through it. Existing copies and signatures stay: whoever already signed keeps access to their own copy, and people added by name keep theirs.

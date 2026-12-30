@@ -39,6 +39,9 @@ Other companies' employees wait for admission; any employee of your company with
 ## Limits
 Room ID works 30 days from creation, but for a meeting tied to a calendar event until 30 days after the event (no end for an endless series); up to 200 of your own open meetings; up to 500 employees and 10 guests; the next guest is not admitted until one leaves.
 
+While the company of the meeting is blocked for non-payment, nobody can enter; after 30 days of the block the guest link does not open either (not in a company with encryption). A meeting already going is not cut off. After the payment the same link works again, within about 10 minutes (`../company/renewal-and-debt.md`).
+**Not on production yet:** this ban. Today meetings work in such a company.
+
 ## Undo
 The link of a meeting tied to a calendar event stops working when the whole event is cancelled or deleted; the link of any other meeting cannot be taken back. Removing a guest makes them ask to be admitted again. To keep out an employee of another company, remove them and leave direct entry off. An employee of your own company can return with the same link.
 

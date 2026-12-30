@@ -43,6 +43,8 @@ In the web the position you call from is chosen for you; with several a window "
 - Up to 500 participants.
 - An encrypted call in a browser needs a current Chrome, Edge, Firefox or Safari; an old app has to be updated, or join from a browser.
 - "Неможливо приєднатися до дзвінка" gives no reason; usually the call is already over or you are in another one. End the other call, then call back.
+- While your company is blocked for non-payment, calls cannot be started or joined (`../company/renewal-and-debt.md`).
+- **Not on production yet:** this ban. Today calls work in such a company.
 
 ## Undo
 Hang up; a call cannot be taken back once it rang.

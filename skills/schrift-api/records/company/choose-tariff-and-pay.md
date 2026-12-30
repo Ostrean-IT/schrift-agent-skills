@@ -14,7 +14,7 @@ The right to see "Управління тарифом" opens the tab; ordering n
 - Pro and Premium have no limit of employees and events and include 100 GB (Pro) or 300 GB (Premium) of storage; Enterprise storage has no limit. The card shows the current numbers.
 - Prices are on the plan cards and in "Повний опис тарифу"; the sum to pay is shown before confirming. When Schrift changes the prices or limits of a plan, a company already on it keeps its own until it changes the plan.
 - An unpaid invoice whose term has not passed stops a change (an overdue one is cancelled by a card payment or the free plan): "У вас є несплачений рахунок. Будь ласка, оплатіть його спочатку."
-- Once the payment is overdue, "Банківський переказ" cannot order a new invoice: pay the one already issued (`renewal-and-debt.md`). A card payment in euro and the free plan still work, also while the company is blocked.
+- Once the payment is overdue, "Банківський переказ" cannot order a new invoice: pay the one already issued (`renewal-and-debt.md`). A card payment in euro and the free plan still work, also the whole time while the company is blocked, in the web app.
 
 ## Already filled in
 The period is shown ("Період, який оплачується") and cannot be picked: normally a month or the rest of the paid period. The price per user counts employees with active assignments in the previous billing period. The unused part of the previous paid plan is credited.
@@ -33,7 +33,7 @@ Ordering is not paying: a transfer counts when the money arrives. "Повідо�
 - Enterprise: "Відправити запит" opens "Запит на тариф Enterprise"; sending it changes nothing, Schrift contacts you.
 
 ## Limits
-An individually agreed plan cannot be changed on screen: send a request. If it has an end date, the company then passes by itself to the next agreed plan or the standard one set by Schrift; with more employees than that plan allows it is blocked instead.
+An individually agreed plan cannot be changed on screen: send a request. If it has an end date, the company then passes by itself to the next agreed plan or the standard one set by Schrift; with more employees than that plan allows it is blocked instead, with the same restrictions as for a debt (`renewal-and-debt.md`).
 
 ## Undo
 There is no cancel button for an order. Another plan cannot be chosen while its invoice is unpaid and its term has not passed; contact support.

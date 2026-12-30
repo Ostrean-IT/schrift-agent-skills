@@ -13,6 +13,7 @@ Those who may change "Загальні налаштування" (by default onl
 
 ## Before you start
 **In a company with encryption (Schrift Encryption):** files encrypted with the company key are left out of the archive; they are only listed in a file "_errors.txt" inside it. Such files are downloaded from the documents themselves.
+A company blocked for non-payment can still take the archive in the web app until the company is closed; by an API key it is refused.
 Keep enough disk space and a stable connection: the download runs in the browser.
 
 ## Already filled in
@@ -46,3 +47,4 @@ none. Nothing in the company changes.
 ## Related
 - often before: `close-or-restore-company.md`
 - also: `general-settings.md`
+- overdue payment: `renewal-and-debt.md`
