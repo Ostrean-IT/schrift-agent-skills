@@ -8,6 +8,10 @@
 - The phone app does not create documents, only tasks, chats and meetings.
 - What the refusal `Exceptions.CurrentEmployerOwnerCanDoItOnly` means.
 
+## 2.1.4 - 2026-12-30
+
+- The coming block for an overdue payment in two stages: 30 days of reading, then only payment, users and the archive until the payment. What changes for employees, guests, public signing, calls, meetings and the archive. It is not on production yet; the records say what a blocked company sees today.
+
 ## 2.1.3 - 2026-12-30
 
 - What a new company finds in its directories: document, e-mail, valuables and contact types and storage places.

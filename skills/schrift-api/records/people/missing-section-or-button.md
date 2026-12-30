@@ -28,6 +28,7 @@ none
 8. "Файли" needs no role: it is always on the menu line or under "…" -> `../account/own-profile-and-look.md`.
 9. The button depends on the object itself (signed, registered, archived, no right to edit it): a role does not help there.
 10. "Доступ заборонено: ролі вашої посади не дають потрібного дозволу": no role ticked for the person on the chosen position has the right for this action, and the text does not name the right. Choose another of your positions if it has the right, or tell the administrator exactly what you were doing. Loading directories from a file needs the change right for every kind in the file: "Організаційна структура та Співробітники" for structure and employees, "Контрагенти" for counterparties and contacts.
+11. Almost everything is gone at once and for everybody, or the screen says "Доступ обмежено": the company has not paid for more than 30 days of the block -> `../company/renewal-and-debt.md`. Roles do not help.
 
 ## What it does not do
 - Signing in again does not help: changes act at once.
@@ -40,6 +41,8 @@ none
 
 ## Limits
 Some buttons are absent because of the tariff, not the role: for example "Адміністратори" of a department works from the tariff "Pro".
+
+**Not on production yet:** sections closed for non-payment. Today a company with an overdue payment keeps its sections and can read, so look for the reason in the roles.
 
 ## Undo
 none

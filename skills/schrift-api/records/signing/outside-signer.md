@@ -27,6 +27,7 @@
 3. Send it.
 4. Watch the row state; a signed or refused row returns to you.
 5. They got nothing? Check in this order: the route really has a row with a contact person of the counterparty (changing the template or type may not add it); the row reads "Надіслано"; earlier stages are signed; the document is not blocked; the contact's e-mail is right.
+6. They open the document but cannot sign and see "Дія тимчасово недоступна. Зверніться до відправника.": check whether your own company is blocked for non-payment (`../company/renewal-and-debt.md`). The text does not tell them the reason. After the payment they sign by the same link.
 
 ## What it does not do
 - A guest signs or rejects only their own task; they can also write messages and add files, but cannot withdraw the task or write to people without access.
@@ -39,6 +40,7 @@
 ## Limits
 - If the partner cannot open links, ask for a signature file made in their system and import it.
 - "Ідентифікаційний код у рядку плану вже має інший активний контрагент або організація в цій країні…": the signer's counterparty has no code in its card, so the code typed in the row would be saved there, but another active counterparty or organization already has it. Correct the code in the row, or choose as signer the contact of the counterparty that has this code.
+- **Not on production yet:** this text. Today a guest of a company blocked for non-payment also cannot sign by a personal link, but the refusal reads differently.
 
 ## Undo
 - Recall the row: `recall-from-signing.md`. Close the guest link: deactivate it; a new event to the contact can switch access on again.

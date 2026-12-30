@@ -18,6 +18,9 @@
 
 An owner with a current staff assignment cannot be blocked within 60 minutes of the previous block or unblock; unblocking has no such wait.
 
+In a company blocked for non-payment you can block, but not unblock: the button is grey, "Недоступно, доки послуги не оплачено" (`../company/renewal-and-debt.md`).
+**Not on production yet:** this ban. Today unblocking works in such a company too.
+
 Ask first which integrations use the person's API keys: they stop while the block lasts.
 
 ## Already filled in
