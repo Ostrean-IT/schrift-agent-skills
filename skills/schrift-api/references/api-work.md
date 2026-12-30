@@ -41,7 +41,7 @@ The script reads the key itself. **Never ask the user to paste the API key into 
 
 ## Changing the company's setup
 
-A route, a rule, a template, fields, access by role or journal, people and positions, loading data: read [change-setup.md](change-setup.md) before you propose anything. You do not write them through the API: give the steps in the web app (SKILL.md, Safety). It holds the order of the work, how to replace what is in use, the trial, the way back and the checks before each write.
+A route, a rule, a template, fields, access by role or journal, people and positions, loading data: read [change-setup.md](change-setup.md) before you propose or write anything. It holds the order of the work, how to replace what is in use, the trial, the way back and the checks before each write.
 
 Before any write show what changes and how many objects it touches, counted from the API (if you cannot count, say so), and how to return to the previous state: the old values to write back, the object to delete, the version to restore.
 

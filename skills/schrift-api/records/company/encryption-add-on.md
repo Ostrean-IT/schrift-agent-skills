@@ -1,7 +1,7 @@
 # Buy encryption or request Enterprise
 
 **Asks like:** як увімкнути шифрування, щоб ніхто не бачив наші документи, купил шифрование а документы не зашифрованы, як вимкнути шифрування, что будет если сломается компьютер с ключами, чи прочитає суд або техпідтримка наші документи
-**In short:** Encryption is a paid add-on; paying encrypts nothing until your own agent runs and somebody starts encryption. If the keys are lost, the encrypted data cannot be restored. Encryption also stops mail intake, and decrypting does not bring it back.
+**In short:** Encryption is a paid add-on; paying encrypts nothing until your own agent runs and somebody starts encryption. If the keys and every copy of them are lost, the encrypted data cannot be restored. Encryption also stops mail intake, and decrypting does not bring it back.
 **Not this:** installing the agent -> `install-encryption-agent.md`; checking or moving it -> `move-or-check-encryption-agent.md`; two-factor sign-in -> `../account/require-two-factor.md`.
 
 ## Where
@@ -12,7 +12,7 @@ Buying and cancelling: right to change "Управління тарифом" (by
 
 ## Before you start
 - A paid plan is needed: "Щоб підключити шифрування, перейдіть на платний тариф". An individual plan is changed by request only.
-- **Cannot be undone:** lose both the agent and the copy of its keys, and the encrypted data cannot be restored by anybody, Schrift support included.
+- **Cannot be undone:** lose the agent and every copy of its keys, and the encrypted data cannot be restored by anybody, Schrift support included. A copy is the backup file with its password, the agent's folder, or the private key and the company key saved from an older agent version (`move-or-check-encryption-agent.md`).
 - Turning encryption on erases the saved passwords of connected mailboxes: they have to be entered again (`../mail/company-mailboxes.md`).
 - **Cannot be undone:** turning encryption on switches off the company mailboxes of Schrift (addresses for incoming mail), and decrypting does not switch them back on; mail sent to them while they are off is deleted. After decrypting, connected mailboxes are not read either, and their outgoing mail waits until each is saved again (saving, or connecting a new mailbox, does not restore reading). Ask Schrift support before planning a decryption.
 - An AI assistant connected by a key stops reading: a key "Для ШІ" is refused until decryption, a key without the mark gets only encrypted text, and an AI that writes such text back spoils the data (`../api/own-ai-assistant.md`).

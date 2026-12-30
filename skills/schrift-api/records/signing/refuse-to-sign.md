@@ -2,7 +2,7 @@
 
 **Asks like:** відмовитись підписувати, повернути на доопрацювання, отклонить договор с комментарием, не согласен с суммой как вернуть, що буде з документом після відмови
 **In short:** "Відмовити" returns your row with a comment and stops "Автонаправлення". It does not reject the document, except in exchange: any refusal in a Вчасно document, and a refusal of a document received through ПТАХ, is final for the other side.
-**Not this:** you already signed -> `cancel-own-signature.md`; the sender takes it back -> `recall-from-signing.md`; reject the whole document -> `../documents/reject-document.md`.
+**Not this:** you already signed -> `cancel-own-signature.md`; the sender takes it back, or somebody else signs instead of you -> `recall-from-signing.md`; reject the whole document -> `../documents/reject-document.md`.
 
 ## Where
 Web app: your row in "Процес підписання", button "Відмовити". not verified: whether the mobile app offers the refusal. API: RejectTaskSigning, RejectTaskVisaing, RejectTaskAgreement, RejectTaskApproval.

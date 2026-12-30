@@ -37,7 +37,7 @@ A trusted timestamp is added to every КЕП/УЕП signature made in Schrift (w
 - Formats: CAdES (.p7s: detached - a separate file beside the original; enveloped - the file is packed inside and needs Schrift or a validator to open), XAdES (.xml), PAdES (.pdf, readable by PDF viewers), ASiC-E (.asice, one container with files and signatures).
 - The format is chosen **before** signing, on the expanded row, only when it requires КЕП/УЕП. A signed row is not converted.
 - "Необхідний формат підпису": "КЕП чи УЕП" or "Тільки КЕП"; "Тільки євроалгоритми (RSA, ECDSA)"; "Тільки вибраний формат"; container "Будь-який", "Без контейнера" or "Тільки ASIC-E". The same in a template and a rule.
-- "Поєднувати підписи": "Не поєднувати" - always an own file; "У межах організації" - one file for rows with this setting and the same organisation code; "По всьому документу" - one file for all rows with this setting. Not set: detached signatures are separate files, the other formats are added to the common file. A row without an organisation code gets its own file under "У межах організації". Only the same format combines; a separate XAdES file never does; an imported file arrives separate, and one from another company or Вчасно is never added to.
+- Several signatures in one file or in separate files: `one-signature-file.md`.
 - Signatures combined into one container depend on each other: cancelling one affects the others in it.
 
 ## Undo

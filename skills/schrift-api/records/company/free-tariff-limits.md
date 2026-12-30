@@ -30,7 +30,8 @@ none
 - Fewer than 100 events left: a warning "Вами використовується безкоштовний тарифний план. Ліміт кількості подій закінчується."
 - At the event limit, actions that create records are refused for the whole company ("Перевищений ліміт кількості створених подій …") until the counting period ends (the calendar month, or the billing period while one runs) or a paid plan. The action is not saved.
 - Users: employees with an account and a current assignment, plus invited people whose invitation has not expired. One too many gives "Перевищений ліміт кількості користувачів …". End an assignment or withdraw an invitation.
-- Storage: an upload that does not fit is refused with "Файл не завантажено: він не вміщується в обсяг тарифу …". Files already there stay readable, and files Schrift saves by itself (incoming mail, exchange, copies) are not refused. On Pro and Premium an upload over the included storage is not refused: every extra block (normally 50 GB) is added to the invoice.
+- Storage counts every copy of a file separately, also the same file added to several documents.
+- An upload that does not fit is refused with "Файл не завантажено: він не вміщується в обсяг тарифу …". Files already there stay readable, and files Schrift saves by itself (incoming mail, exchange, copies) are not refused. On Pro and Premium an upload over the included storage is not refused: every extra block (normally 50 GB) is added to the invoice.
 
 ## Limits
 Analytics has one trial of 90 days per company. In the web app, analytics reports stay closed on the free and Pro plans even during the trial.

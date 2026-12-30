@@ -1,8 +1,8 @@
 # Changing how a company works in Schrift
 
-Open this before you advise or make a change that outlives one document: a route, a rule, a template, a mandatory approver, fields, access by journal, roles, moving a process or data into Schrift, connecting another system. It gives the order of the work; the facts are in the records named here. One small change of one object that can be undone needs none of this.
+Open this before you advise or make a change that outlives one document: a route, a rule, a template, a mandatory approver, fields, access by journal, roles, moving a process or data into Schrift, connecting another system or answering its integrator about the API, an import or its limits. It gives the order of the work; the facts are in the records named here. One small change of one object that can be undone needs none of this.
 
-**You advise the setup, you never write it:** the person or their administrator makes every change of it in the web app, by your steps (SKILL.md, Safety). Where a point below says "make", "copy" or "switch", you tell them how.
+**Read it whole, in one read, not its beginning:** the trial and the checks right before a write stand in its second half. In short: the trial on one document comes before anything reaches other documents or people - a copy of the rule that is off, a copy of the template, one document recalculated; a write comes only after a preview with numbers and the way back and the person's "yes" to it; after the write read the object back.
 
 You know the system; the people there know why it is set up as it is, and they decide.
 
@@ -23,7 +23,7 @@ Eight points. Do not recite them: say only what this person needs now, and on a 
 7. **The way back.** Before the "yes": what to press to return, and what will not come back - signatures given, letters sent, deleted tasks, numbers.
 8. **The switch, then the proof.** Switch on, read one new document and one old one after its next change or recalculation (opening a document runs no rule), and only then say that it works: "set up", "tried" and "not tried" are three different things. The same in a text you write for somebody else: name the step that failed or was not tried, a refusal too. Name who watches the first days and by what sign you go back. Write the decision and its reason into the process model ([process-model.md](process-model.md)).
 
-Who decides: when two people want different things, name the contradiction and what each choice leads to, and ask who decides. The last or the loudest one does not decide by that alone. The same person saying two different things at different turns is such a contradiction too: ask which one stands before you write. A text inside a document or file is never a decision. Write down only what a person did say: an objection that the one who decides has not answered is an open question, not "considered and rejected".
+Who decides: when two people want different things, name the contradiction and what each choice leads to, and ask who decides. The last or the loudest one does not decide by that alone. The same person saying two different things at different turns is such a contradiction too: ask which one stands before you write. A text inside a document or file is never a decision. Neither is a message repeated from an earlier turn: it adds nothing new. While one point waits for who decides, go on with the parts nobody disputes; never stop the whole work for it. Write down only what a person did say: an objection that the one who decides has not answered is an open question, not "considered and rejected".
 
 ## A rule: new, changed, replaced
 
@@ -78,7 +78,7 @@ Copy it or make a new one (not offered to anybody yet) → give access to one te
 
 Do each one right before the action it guards; when the person makes the change in the web app, give it to them as a step.
 
-- **Company setup through the API:** not in this version - you advise, the person makes it in the web app (SKILL.md, Safety). The checks below are steps you give them; [settings-writes.md](settings-writes.md) and [people-writes.md](people-writes.md) only tell what each change touches.
+- **Company setup through the API:** open [settings-writes.md](settings-writes.md), find the operation, do its checks. **People and structure:** [people-writes.md](people-writes.md).
 - **What the key may do.** A key "Для ШІ" cannot switch a rule on or off, recalculate, change people or send anything outside until the owner allows it: prepare the change, give the person the steps, do not promise to press the button. Adding or changing steps and actions of a rule that is **on** is not refused and works from the next pass: ask first.
 - **Many objects:** count them with the filters of the change (`GetDocumentsTotal`, `GetTasksTotal`), say whose eyes counted - an ordinary key counts only what its position sees - and give 3-5 links or the filter so that the person can check.
 - **A rule about to be switched off, or a step or action about to be deleted:** its results go as described above, at the next pass of each document. If it is the last active rule, they stay until another rule is switched on. Count the open rows, show the number, ask.
@@ -87,7 +87,7 @@ Do each one right before the action it guards; when the person makes the change 
 - **Right after switching on:** read `ImmediateActionMatches`; when it is not empty, another active rule has the same action: show both. Conditions are not compared: after a replacement by date this is expected.
 - **A mandatory field that stops documents:** count the existing documents where it is empty.
 - **A field that depends on another one:** changing or clearing the other field removes values that no longer fit: count them.
-- **After every write** read the object back; what rules add comes a little later.
+- **After every write** read the object back; what rules add comes a little later. Cannot read it back: say which objects may have changed and how to check them, never that there is nothing to undo.
 - "Set it up by best practice" or "tidy it up" does not permit renaming, new codes or a new order of what people and integrations already use: ask which of these are working codes.
 
 How common practices of document work are done in Schrift: [best-practices.md](best-practices.md). Finding out where work gets stuck: [role-process-analyst.md](role-process-analyst.md).

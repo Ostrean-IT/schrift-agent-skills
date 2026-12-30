@@ -1,13 +1,13 @@
 # Signature stamps and the QR code on the PDF
 
-**Asks like:** де буде штамп підпису, штамп закрыл текст, чому немає QR-коду на документі, як прибрати штампи, пересунути печатку на іншу сторінку
+**Asks like:** де буде штамп підпису, штамп закрыл текст, чому немає QR-коду на документі, отримати PDF зі штампами через API, як прибрати штампи, пересунути печатку на іншу сторінку
 **In short:** Stamps are a drawing over the PDF: moving or hiding them does not change the signature. By default the QR code appears only while the file has no more than one signature.
 **Not this:** download with or without stamps -> `view-download-print.md`; force of signatures -> `../signing/legal-force-of-signatures.md`.
 
 ## Where
 - Company defaults: "Адміністрування" -> "Акаунт компанії" -> "Загальні налаштування" -> block "Штампи": "Ставити штампи підписів", "Ставити штампи печаток", "Найбільше штампів на файлі" ("Без обмеження" is possible), page, "Коли ставити QR-код".
 - One file: open it -> "..." -> "Змінити розташування штампів" -> choose under "Показати штамп" ("Підписи", "Печатки", "QR код") and "Розташування", drag, "Зберегти розташування штампів".
-- API: `UpdateDocumentFileStampLayout`.
+- API: `UpdateDocumentFileStampLayout` moves stamps; `DownloadStampedDocumentFile` gives the PDF of one file with its stamps, as in the web app, in the language and time zone of the company.
 
 ## Who can
 - Company settings: the right "Загальні налаштування" (change; by default only the role "Власник").
@@ -25,7 +25,7 @@ Company defaults of a new company: last page for signatures and seals; "Коли
 
 ## What it does not do
 - Does not affect the force of signatures; with stamps off the document is signed just the same.
-- The original file stays without stamps.
+- The original file stays without stamps. The PDF with stamps is for viewing and printing; a signature is checked by the signature file.
 - The QR code appears after registration (or after group signing is finished), not as soon as everyone has signed.
 - On a copy made by an employee, scanning the code opens the document only for a signed-in person who has access; for a guard or a driver it proves nothing.
 
@@ -36,7 +36,9 @@ Company defaults of a new company: last page for signatures and seals; "Коли
 - **Opens access:** a copy downloaded or printed from the guest page carries a QR code with that guest's own link: treat the copy like the link itself -> `../documents/guest-link.md`.
 
 ## Limits
-"Найбільше штампів на файлі" is "Без обмеження" or 1 to 10; with more signatures the earliest ones are stamped. With "Ставити штампи підписів" off, facsimiles are not shown either.
+- `DownloadStampedDocumentFile`: only the current version of a main file, up to 20 MB.
+- **Does not work when:** by API the file has no stamps (then `AllowWithoutStamps=true` gives the PDF without them), has no PDF view, or the company uses encryption. The refusal is `Exceptions.StampedPdfNotCreated` with the reason in `reasonLabel`; with `retryable` true repeat later.
+- "Найбільше штампів на файлі" is "Без обмеження" or 1 to 10; with more signatures the earliest ones are stamped. With "Ставити штампи підписів" off, facsimiles are not shown either.
 
 ## Undo
 Move the stamps again, or change the setting back.

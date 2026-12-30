@@ -32,7 +32,7 @@ The owner, an administrator, the role "Управління довідникам
 - **Sends a message:** recipients get the document or the task, without a person pressing anything; a recalculation does this for every old document that matches.
 - A vacant position still gets the task unless excluded; it waits for whoever takes the position.
 - **Cannot be undone:** when a step stops applying (conditions no longer hold, the action or rule is removed or switched off), a later pass deletes the task made by "Створити задачу" with everything done in it, finished work included. Exceptions: a task shared between companies, a document with empty required fields, results of an assignment-trigger rule; when no pass runs -> `create-rule.md`.
-- Then the rule also removes its other unfinished rows and sendings; some rows already sent at once stay. Do not count on it to take back what people have seen.
+- Then the rule also removes its other unfinished rows and sendings; some rows already sent at once stay, and in a registered document so do its rows from "Розсилка та резолюції". Do not count on it to take back what people have seen.
 
 ## Limits
 One failing action does not stop the other actions.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 - 2026-12-30
+
+- The assistant changes the company setup itself again: rules, templates and their routes, journals, roles, people and positions, company settings and data loading. It shows a preview with the numbers and the way back, writes only after your "yes" and reads the object back. In 2.0.0 it only gave the steps.
+- A question about the setup now starts with the order of a change: what is under way, a trial on one document, the way back. This also covers a rule that does something nobody wanted, and questions of an integrator about the API.
+- New record: several signatures in one signature file ("Поєднувати підписи"). The next signature joins the latest suitable file, whatever the setting of the earlier rows.
+- New: a PDF with signature stamps through the API, `DownloadStampedDocumentFile`.
+- Corrected: "Скасовувати підписи, щоб зберегти етап" does not move back a row that already stands at or after the last signed stage, even with "Захищений"; a "До виконання" row with a stage in "Процес підписання" holds registration until its task is closed, with any outcome; after a change of the template the files of the old one may stay, so check the list; recalculating a rule performs all its actions on old documents too; which rows of a registered document stay when a rule no longer fits; who gets a reply or a quote; storage counts every copy of a file; which copies of the encryption keys restore the data.
+
 ## 2.0.0 - 2026-12-29
 
 - The knowledge about Schrift is rebuilt: 316 records, one file per thing a person wants to do. Each record is complete in itself: steps, conditions, what happens to others, how to take it back. The assistant opens the record instead of a search hit. The former maps of goals, functions and controls are replaced by the records and their index in `SKILL.md`.

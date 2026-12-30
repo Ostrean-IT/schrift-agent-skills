@@ -1,4 +1,4 @@
-# operationId of every operation in the published API documentation (docum, file storage, webhooks), 2026-12-26.
+# operationId of every operation in the published API documentation (docum, file storage, webhooks), 2026-12-30.
 # Refresh: python tests/update_api_operations.py
 AcceptDocumentFile
 AcceptDocumentFileMainVersion
@@ -291,6 +291,7 @@ DownloadDocumentCard
 DownloadDocumentsArchive
 DownloadFile
 DownloadQualityScoreExcel
+DownloadStampedDocumentFile
 DownloadWorkLogReport
 EnableDocumentEditing
 EnableDocumentFileEditing

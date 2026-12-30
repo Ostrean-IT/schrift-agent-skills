@@ -40,3 +40,4 @@
 ## Related
 - usually next: `several-legal-entities.md` - more than one organisation
 - usually next: `prove-signature.md`
+- signature and seal in one file: `one-signature-file.md`

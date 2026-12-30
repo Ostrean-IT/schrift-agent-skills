@@ -53,3 +53,4 @@
 ## Related
 - usually next: `prove-signature.md`
 - usually next: `outside-signer.md` - ask the partner to sign in Schrift instead
+- one file with the earlier signatures: `one-signature-file.md`

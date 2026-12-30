@@ -21,7 +21,7 @@ An empty mode or journal leaves the document's own value.
 ## Steps
 1. Choose the mode.
 2. Choose the journal or write the formula. If the formula finds several journals, one is taken; if it finds none, the document keeps its own journal and the rest of the action applies.
-3. Save and recalculate -> `recalculate-rules.md`.
+3. Save. Recalculate only if old documents need it -> `recalculate-rules.md`. This performs every action of the rule on old documents too, sending, numbering and removing unsigned rows included: try one document first.
 
 ## What it does not do
 - It does not register at the moment the step runs.

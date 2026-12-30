@@ -26,7 +26,7 @@ Recipients are hidden. In cards the browser remembers your last choice; in "Ко
 
 ## What it does not do
 - A personal chat of two shows no recipient choice: everything goes to the other person, nobody can be added; create another chat for a third.
-- Company default does not affect replies and quotes.
+- The company default does not affect replies and quotes: they start with the recipients of the original message, "Робоча група" included if it was open to the group -> `write-message.md`.
 
 ## What happens by itself and to others
 - **Sends a message:** hidden recipients mean the whole working group, outside contacts included, is notified. Where "Обмін інформацією без обмежень" is off, only those your position may inform.

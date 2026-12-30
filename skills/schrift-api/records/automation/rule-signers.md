@@ -27,23 +27,23 @@ The signing term is "Не встановлений": the company's default appli
 7. Ready formulas: "Усі контакти за заданими умовами" where the contact's counterparty is the one in "Сторони" and the contact is "Основний", or "Має email"; "Усі посади за заданими умовами" where the organization is the one in "Сторони", with "Лише один результат". The same formula in "Фільтр значень (за формулою)" keeps a manual replacement inside that list. "З ієрархією вниз" takes a department with all below it, "З ієрархією вгору" the line above it.
 
 ## What it does not do
-- **Does not work when:** the document is registered: a rule can no longer add, change or remove visas, agreements, approvals and signatures of its stages. It still adds work, information and access rows, creates tasks, and asks for a signature through "Направити документ".
-- A signer added as its own action is only planned: nobody is asked until auto-sending runs on the document ("Запустити автонаправлення" in a rule, or by hand) or a person sends it. A signature type chosen inside "Направити документ" is asked at once, without a stage.
-- A new term or comment alone does not reach an existing row; a new stage does only with "Захищений".
+- **Does not work when:** the document is registered: a rule can no longer add, change or remove signing rows of its stages. It still adds work, information and access rows, tasks, and signature requests by "Направити документ".
+- A signer added as its own action is only planned: nobody is asked until auto-sending runs ("Запустити автонаправлення" in a rule, or by hand) or a person sends it. A signature type chosen inside "Направити документ" is asked at once, without a stage.
+- A new term or comment alone does not reach an existing row; a new stage does only with "Захищений", and not back before given signatures (below).
 - A rule row has no "Високий пріоритет" and no recall after the deadline: set them in the document.
 - While rules work in the document, the screen offers no deletion of a rule's row -> `manual-change-and-rules.md`.
 - "Фільтр значень (за формулою)" limits whom a user may pick by hand in that row, not whom the rule puts in. "Формула лише за значенням основного поля доступна лише в дії підписання": the action is no longer a signing one, so clear "Лише за значенням основного поля" there.
-- The rule does not change closed rows or rows of an inter-company document.
+- The rule does not change closed or inter-company rows.
 
 ## What happens by itself and to others
-- When the sum or another condition no longer fits, the unsigned row goes by itself at the next pass and its request is recalled. A signed row stays, and nothing goes while mandatory fields are empty.
+- When a condition no longer fits, the unsigned row goes by itself at the next pass and its request is recalled. A signed row stays, and nothing goes while mandatory fields are empty.
 - **Cannot be undone:** if that row was the last one still to sign, the document goes to registration, by itself with "Автоматично" - if it already has a signature or a seal, or is incoming. Approvals and reviews alone never register it.
 - A vacant position named in a formula still gets a row unless excluded; an inactive one is a setting error.
-- A row's stage may differ from the rule's: an earlier row of the same person was reused, or the stage was moved behind signatures already given. With stage control on, an unsigned row already at or after the last signed stage keeps its stage when the rule gives a lower one: no signature is cancelled for that. The rule log shows who made it.
-- **Cannot be undone:** "Скасовувати підписи, щоб зберегти етап" (only with stage control on and "Алгоритм етапу" "Не встановлений" or "Захищений", off by default) cancels signatures at later stages, once for a row; the signer and the owner are notified, and auto-sending goes on if it was running.
+- A row's stage may differ from the rule's: an earlier row of the person was reused, or it was moved behind given signatures. The rule log shows who made it.
+- **Cannot be undone:** "Скасовувати підписи, щоб зберегти етап" (stage control on, "Алгоритм етапу" "Не встановлений" or "Захищений"; off by default) **does not move back a row that already stands at or after the last signed stage, even with "Захищений"**: no signature is cancelled for it; cancel the later signatures and move the row by hand. It works for a new row or one standing before the last signature: your company's signatures at later stages are cancelled, once for a row, the signer and the owner are notified, and running auto-sending goes on.
 
 ## Limits
-"Скасовувати підписи, щоб зберегти етап" cancels nothing in a registered document, when a later signature is already in Вчасно or ПТАХ or belongs to an inter-company document, or when it shares a signature file with an earlier one.
+No signature is cancelled in a registered document, when a later signature is already in Вчасно or ПТАХ or belongs to an inter-company document, or when it shares a signature file with an earlier one.
 
 ## Undo
 Change the action back; unsigned rows follow at the next pass, given signatures stay. With the rule off they go too, but not while no document rule is active (`stop-rules.md`). Cancelled signatures do not return.

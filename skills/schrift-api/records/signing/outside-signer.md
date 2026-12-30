@@ -46,3 +46,4 @@
 ## Related
 - usually next: `prove-signature.md`
 - see `mandatory-approver.md`, `send-for-signing.md`
+- one file with the partner's signature: `one-signature-file.md`

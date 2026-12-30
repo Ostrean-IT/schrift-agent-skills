@@ -1,13 +1,13 @@
 # Download documents together with their signature files
 
 **Asks like:** скачати документ з підписами, архів зі штампами і QR, архів для суду, скачать все подписанные договоры, віддати аудитору
-**In short:** There are three archives with different contents. Signature stamps are only in the ones assembled from the card or by ticking documents, not in the archive by filter or through the API.
+**In short:** There are three archives with different contents. Signature stamps are only in the ones assembled from the card or by ticking documents, not in the archive by filter or by `DownloadDocumentsArchive`.
 **Not this:** a list in Excel -> `export-list.md`; everything of a period for the company account -> `../company/download-company-archive.md`; the status "Архів" -> `archive-document.md`.
 
 ## Where
 - One document: tab "Деталі" -> "..." on the tile "Картка документа" -> "Архів документа (без додаткових файлів)" or "Тільки картка"; also under "Завантаження" in the viewer.
 - Many: "Документи" -> menu "⋯" -> "Завантажити архів документів" (the current selection) or "Вибрати для архіву".
-- API: `DownloadDocumentsArchive`, `CountArchiveDocuments`.
+- API: `DownloadDocumentsArchive`, `CountArchiveDocuments`; a PDF with stamps, one file per call - `DownloadStampedDocumentFile` -> `../files/stamps-on-pdf.md`.
 
 ## Who can
 Anyone with access to the document; an outside person with a link too for a single one. A company with encryption is not offered the full archive of one document.

@@ -1,7 +1,7 @@
 # Install the encryption agent
 
 **Asks like:** як встановити агент шифрування, де взяти ключ для агента, нужен ли свой сервер для шифрования, агент не підключається, агент у хмарі або в дата-центрі, яким має бути комп'ютер, что такое API-ключ агента
-**In short:** The agent is your own program that runs in Docker on your computer or virtual machine and holds the keys. Keep a copy of its folder at once and a key backup after encryption: without the keys the encrypted data cannot be restored by anybody.
+**In short:** The agent is your own program that runs in Docker on your computer or virtual machine and holds the keys. Keep a copy of its folder at once and a key backup after encryption: if the keys and every copy of them are lost, the encrypted data cannot be restored by anybody.
 **Not this:** buying the add-on -> `encryption-add-on.md`; checking or moving a working agent -> `move-or-check-encryption-agent.md`; Schrift itself on your server -> `own-server.md`.
 
 ## Where

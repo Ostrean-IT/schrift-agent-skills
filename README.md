@@ -15,7 +15,7 @@ The skill follows the open [Agent Skills](https://agentskills.io) format and wor
 - `references/` - how to call the API, in which order to change a company's setup, how common document-management practices map to Schrift, and the forms of topic notes and of the company's process model;
 - `scripts/schrift.py` - one small Python script that talks to the Schrift External API.
 
-**Company setup is advice only in this version.** For automation rules, templates and their routes, journals, roles and the access they give, people and positions, company settings and data loading the agent explains the change and gives you the steps, but does not make it. Work on one document or task - its card, its route, a task, a message, a file - it does itself.
+**Company setup.** The agent can change automation rules, templates and their routes, journals, roles, people and positions and company settings itself, within the rights of your key. It first shows what will change, how many documents and people it touches and how to go back, and writes only after your "yes". A key marked "Для ШІ" cannot do irreversible things, such as switching a rule on or off, until the owner of the company allows it: then the agent prepares the change and gives you the steps. Try a new rule or template on one test document first; the agent will suggest it.
 
 Questions about how Schrift works need no API key; the agent's search also reads the public help center.
 

@@ -23,7 +23,7 @@ The owner, an administrator, the role "Управління довідникам
 1. "Змінити документ": choose only what must change. "Очистити" empties a field instead of setting it. The subject can be built from text and data: type "/" in the field and pick a system field or your own attribute.
 2. For a new template choose whether to replace values from the previous template and values entered by hand ("Замінювати значення, внесені вручну").
 3. For incoming Вчасно documents that must belong to your signer, take the owner by the formula "Наш підписант Вчасно за email"; general mailboxes are excluded with "Не визначати власника за email" in the Вчасно integration settings. "Записати посаду в атрибут контрагента" fills an empty attribute, adds to one that takes several values, and never overwrites a filled single one. Choose an active counterparty attribute that holds positions; if the list offers none, create it first. Without one the web drops the action on saving, the API answers "Оберіть атрибут, що зберігає посади контрагента".
-4. Save and recalculate -> `recalculate-rules.md`.
+4. Save. Recalculate only if old documents need it -> `recalculate-rules.md`. This performs every action of the rule on old documents too, sending, numbering and removing unsigned rows included: try one document first.
 
 ## What it does not do
 - "Сторони": counterparties are only added, never removed; one removed by hand is added again. The subject search matches the short name as whole words, can hit a common word by chance, and does not work in an encrypted company.
@@ -33,7 +33,7 @@ The owner, an administrator, the role "Управління довідникам
 - A custom status does not change the main one: only "Відхилити документ" makes a document "Відхилено" -> `rule-runs-plan-or-deletes.md`.
 
 ## What happens by itself and to others
-- **Cannot be undone:** a new template on a draft works as a change by hand: with replacing of previous template values, which is preset, files of the old template go to the trash and its unfinished signing and mailing rows are deleted, on every draft the step matches -> `../documents/change-document-template.md`.
+- **Cannot be undone:** a new template on a draft works as a change by hand: with replacing of previous template values, which is preset, unfinished signing and mailing rows of the old template are deleted, on every draft the step matches; its files may stay beside the new ones -> `../documents/change-document-template.md`.
 - **Cannot be undone:** "Змінити власника" also works on signed and registered documents; unanswered signature requests are withdrawn and are not restored; the open registration task is cancelled (a fully signed unregistered document gets a new one).
 - **Sends a message:** the new owner is notified.
 - If the card itself is signed, a new subject or description can break the signatures -> `../signing/signatures-after-change.md`.

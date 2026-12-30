@@ -35,7 +35,7 @@ New rule: "Неактивне", last in the list; trigger "Створення а
 - **Cannot be undone:** if the removed row was the last one still to sign and the others are signed, the document counts as fully signed and goes to registration; with "Автоматично" it gets its number without that signature. Look through documents under way before switching off.
 - Tasks made by the action "Створити задачу" are deleted then too, for good, with everything done in them, finished ones included.
 - **Does not work when:** the last active document-trigger rule was switched off (nothing is taken back until a document rule is active again, also after recalculating a chosen rule), the document has empty required fields, or an assignment-trigger rule made the result: then nothing is taken back, access included.
-- Rows that cannot be deleted stay too: a signing row of a registered document, an inter-company row, a row already passed to Вчасно or another integration.
+- Rows that cannot be deleted stay too: a signing row of a registered document or its row from "Розсилка та резолюції", an inter-company row, a row already passed to Вчасно or another integration.
 
 ## Limits
 Names are unique. When rules make documents slow, according to the help center: merge rules with the same condition, drop access actions that change nothing, split very long rules, and recalculate in bulk outside working hours.

@@ -32,7 +32,7 @@ none
 - With stage control the system also recalls rows already sent that now stand after an unfinished one (company automation must be running).
 
 ## Limits
-A document counts as signed, and can be registered, only when every row of the route is finished, approvals, visas, reviews and "До виконання" tasks in it included, and there is a signature. So an open approval holds the registration, but not the signatures of others; if its row is deleted, nothing waits for that person any more (the lock prevents this).
+A document counts as signed, and can be registered, only when every row of the route is finished, approvals, visas, reviews and "До виконання" tasks in it included, and there is a signature. A "До виконання" row is finished with any outcome of its task, cancellation too -> `inform-or-execute-row.md`. So an open approval holds the registration, but not the signatures of others; if its row is deleted, nothing waits for that person any more (the lock prevents this).
 
 ## Undo
 A position with the right opens the lock, then changes the row; the company owner can switch the control off.

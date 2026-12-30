@@ -5,7 +5,7 @@
 **Not this:** instant notice -> `webhooks.md`; creating -> `create-objects.md`.
 
 ## Where
-- API: `ListDocumentChanges` (change feed), `ListDocumentIdsByEvents`, `ListDocuments`, `GetDocument` and its plans, events and files (`ListDocumentFiles`, then `DownloadFile`), `DownloadDocumentsArchive`, `ListAuditJournal`, `SetDocumentExternalKey`.
+- API: `ListDocumentChanges` (change feed), `ListDocumentIdsByEvents`, `ListDocuments`, `GetDocument` and its plans, events and files (`ListDocumentFiles`, then `DownloadFile`, or `DownloadStampedDocumentFile` for a PDF with signature stamps), `DownloadDocumentsArchive`, `ListAuditJournal`, `SetDocumentExternalKey`.
 
 ## Who can
 The key sees only what its position sees. The audit journal also needs a tariff with extended administration and the right to see "Історія змін у розділі Адміністрування".
@@ -25,6 +25,7 @@ none
 - The feed does not say who did what: read the events list.
 - `DownloadDocumentsArchive` gives current versions of the main files and signature files, not attachments or earlier versions; if an earlier version was signed, its signature comes without that file. Tasks are not selected.
 - A preview of a file carries no signature stamps, and in an encrypted company files come encrypted.
+- **Another way:** `DownloadStampedDocumentFile` gives the PDF of one main file with stamps, not in an encrypted company -> `../files/stamps-on-pdf.md`.
 - `ListDocumentIdsByEvents` leaves out spam and deleted documents.
 - `ListDocuments` gives no total: continue until `IsLastPage`; some filters leave archived documents out.
 
