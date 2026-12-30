@@ -12,8 +12,8 @@ The key is created by those who may change "Загальні налаштува�
 
 ## Before you start
 - Buy the add-on first (`encryption-add-on.md`).
-- A computer that is always on, with internet. amd64 with Docker Engine 25 or newer; no incoming ports are needed. not verified: the help center also names a Mac with Apple M1 or newer and Docker Desktop, while the image is built for amd64 only.
-- **Another way:** no computer of your own is needed: the agent may run on a virtual machine in a data centre or cloud. A container service fits only with a permanent folder for the agent. not verified: the help center advises a server in Germany (where it places the Schrift servers) and, for up to 20 employees, 1 vCPU, 1 GB of memory and 10 GB of disk; ask Schrift support.
+- A computer that is always on, with internet. amd64 with Docker Engine 25 or newer; no incoming ports are needed. The image is built for amd64 only; according to the help center a Mac with Apple M1 or newer and Docker Desktop also fits - try it there before you encrypt.
+- **Another way:** no computer of your own is needed: the agent may run on a virtual machine in a data centre or cloud. A container service fits only with a permanent folder for the agent. According to the help center choose a server in Germany, close to the Schrift servers, and for up to 20 employees 1 vCPU, 1 GB of memory and 10 GB of disk; for a larger company ask Schrift support.
 - The install files are in the help center article about Schrift Encryption (the link "Детальніше" in the encryption block is shown only before the purchase); the settings need "ID компанії" from "Інформація про компанію".
 
 ## Already filled in

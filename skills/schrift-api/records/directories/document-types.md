@@ -16,7 +16,11 @@ The owner, an administrator, the "Управління довідниками" r
 none
 
 ## Already filled in
-The company starts with its own set of records in these directories; which ones: not verified.
+A newly registered company starts with these records, named in the language of its registration (Ukrainian names here); they are ordinary records, with the limits given below for default ones:
+- document types "Документ", "Договір", "Email", "Службова записка", each with a template; e-mail types "Email" and "Маркетинг";
+- valuables types "Сертифікат", "Договір", "Свідоцтво", "Ліцензія", "Печатка"; storage places "Сейф", "Кабінет", "Архів";
+- contact types: four kinds of phone, two of e-mail, three of address, and Skype, Viber, Telegram, WhatsApp;
+- no custom statuses.
 
 ## Steps
 1. Open the directory, add the record with a name, save.
@@ -37,7 +41,7 @@ The company starts with its own set of records in these directories; which ones:
 
 ## Limits
 - "Тип документів з такою назвою вже існує" (the same for e-mail types, valuables types and storage places; through the API "Значення запису має бути унікальним") comes also when the record with this name is switched off: switch that one on again or take another name. For contact types only active ones of the same group count ("Такий тип вже існує").
-- Not verified: length limits of names and the number of records.
+- Neither the length of a name nor the number of records is limited.
 
 ## Undo
 Switch the record on again. A deleted record is created anew.

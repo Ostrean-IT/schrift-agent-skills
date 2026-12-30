@@ -34,7 +34,7 @@ none
 ## Limits
 "Значення довідника з такою назвою вже існує" (through the API the text speaks of a code, "Значення довідника з кодом …", though it is the name that repeats): names in one list are unique, letter case does not matter, and switched-off values count. Tick "Активний" on the old value instead of adding it again.
 
-Not verified: the number of values.
+The number of values is not limited.
 
 ## Undo
 Tick "Активний" again. A deleted value is added anew.

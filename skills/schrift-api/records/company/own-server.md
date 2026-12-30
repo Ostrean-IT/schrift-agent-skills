@@ -1,7 +1,7 @@
 # Can Schrift run on our own server
 
 **Asks like:** чи можна поставити Шрифт на свій сервер, хочемо щоб дані були тільки у нас, можно установить на собственный сервер, чи є коробкова версія
-**In short:** Ordinarily Schrift works as an online service. not verified: installation on the client's own server is offered only by a separate agreement under Enterprise - nothing in the product shows it, ask Schrift with the request below. The product has no self-service download for it.
+**In short:** Ordinarily Schrift works as an online service. The product offers no installation on the client's own server and no download for it; whether and on what terms it is possible, ask Schrift with the Enterprise request below.
 **Not this:** the encryption agent, which does run on your computer but is only the key holder, not Schrift -> `install-encryption-agent.md`.
 
 ## Where
@@ -28,7 +28,7 @@ Sending the request changes nothing in the company and orders nothing.
 **Sends a message:** the request goes to Schrift.
 
 ## Limits
-Price and terms are agreed individually; the card shows "Зв'яжіться з нами". Technical requirements of an own installation are not verified.
+Price and terms are agreed individually; the card shows "Зв'яжіться з нами". The product shows no technical requirements of an own installation: ask for them in the same request.
 
 ## Undo
 none. A sent request has no cancel button; tell the person who answers.

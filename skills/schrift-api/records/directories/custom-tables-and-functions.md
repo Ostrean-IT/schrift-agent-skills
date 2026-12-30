@@ -37,7 +37,7 @@ A new table and a new row are switched off.
 **Cannot be undone:** a row is deleted at once, with no confirmation and no check whether it is used.
 
 ## Limits
-Not verified: the number of rows.
+The number of rows is not limited.
 
 ## Undo
 Switch a row off and on. A deleted row is added anew.

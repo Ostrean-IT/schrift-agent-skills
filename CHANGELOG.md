@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.3 - 2026-12-30
+
+- What a new company finds in its directories: document, e-mail, valuables and contact types and storage places.
+- The number of values in an own list, of rows in a table and of records in these directories is not limited.
+- The phone and desktop apps pick up directory changes by the same signal as the browser, and on return to the app.
+- "Історія змін" gets its record together with the change.
+- The encryption agent: the image is built for amd64 only; the advice on a Mac, server size and place is marked as the help center's.
+- Own server: the product offers no such installation; terms are asked with the Enterprise request.
+
 ## 2.1.2 - 2026-12-30
 
 - The phone and desktop apps are described from the app itself: the tabs at the bottom, the menu behind the company logo, what needs a computer, when an update is offered and what happens below the lowest supported version.

@@ -27,7 +27,7 @@ none
 3. "Розпочати шифрування". The button appears after the service is paid and the key exists, and works only with the agent online and no debt.
 
 ## What it does not do
-- With encryption on, data is decrypted only on your side; the security tab says even the developers of Schrift have no access to it. not verified: the help center adds that the data centre and authorities with a court order cannot read it either; ask Schrift support for a written answer. What you send to a partner company without encryption is readable there.
+- With encryption on, data is decrypted only on your side; the security tab says even the developers of Schrift have no access to it. According to the help center the data centre and authorities with a court order cannot read it either; for a written confirmation ask Schrift support. What you send to a partner company without encryption is readable there.
 - Paying does not encrypt anything.
 - Not everything becomes encrypted: for example, numbers, amounts, dates and yes/no values of attributes stay open.
 - The free-plan switch is refused while encryption is on.
