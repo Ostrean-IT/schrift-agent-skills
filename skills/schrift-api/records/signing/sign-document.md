@@ -13,7 +13,7 @@
 - The performer of the row, holding the right to sign documents: the role "Користувач, усі права" has it, "Користувач, усі права крім підпису" does not. The administrator role does not let you sign another person's row; signing for a position you are not assigned to is `sign-off-position.md`.
 
 ## Before you start
-- **Does not work when:** (no button) the document is blocked or open read-only, your stage waits for earlier stages or rules, or the document is registered: then only an additional signature can be given -> `add-signer.md`.
+- **Does not work when:** (no button) the document is blocked or open read-only, your stage waits for earlier stages (the company's stage control -> `mandatory-approver.md`) or for rules, or the document is registered: then only an additional signature can be given -> `add-signer.md`.
 - A picture, a key file or a cloud key needs nothing installed; a token needs an extra program -> `hardware-token.md`.
 - Key files: .jks, .zs2, .sk, .pk8, .pfx, .dat; the issuer is found automatically.
 - The document owner can sign their own row before sending it.

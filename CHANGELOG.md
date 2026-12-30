@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.7 - 2026-12-30
+
+- "Створити і підписати" with the company's stage control: the button is hidden while an earlier stage before your row is unsigned. It is not on production yet; the record says what a person sees today.
+- No "Підписати" button in a document: the record now names the company setting behind it.
+
 ## 2.1.6 - 2026-12-30
 
 - The places still marked "not verified" are filled in from the code: calendar, signing, letters, valuables, counterparties, people, files, search, automation and the API.

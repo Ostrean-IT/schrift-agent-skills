@@ -32,7 +32,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-VERSION = "2.1.6"
+VERSION = "2.1.7"
 USER_AGENT = "schrift-agent-skill/" + VERSION
 DEFAULT_TIMEOUT = 100
 CHECK_PATH = "External/Documents/Tasks"

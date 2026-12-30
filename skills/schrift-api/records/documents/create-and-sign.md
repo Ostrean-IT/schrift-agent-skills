@@ -13,6 +13,8 @@ The person creating, when their own position is in a signing, visa, agreement or
 
 ## Before you start
 - "Створити і підписати" is shown only with your own signing, visa, agreement or approval row, and not for an incoming document.
+- With the company's stage control ("Увімкнути контроль етапів та правил") it is also hidden while an unsigned row of an earlier stage, a review included, stands before yours: press "Створити" and sign when your stage comes. A row of the same stage does not hide it. The control itself -> `../signing/mandatory-approver.md`.
+- **Not on production yet:** this hiding. Today the button is shown there too, but your row cannot be signed until its stage comes.
 - With registration by another position or automatic registration, choose the registrar or the journal first; while it is empty the button is inactive. When you register it yourself, this is not needed.
 - The other conditions of "Створити" apply too: `create-document.md`.
 
