@@ -30,7 +30,7 @@ The list loads in parts; a search and a period narrow it.
 Nothing.
 
 ## Limits
-`not verified`: whether changes of contact persons and contact details all appear in this list.
+Changes of the contact persons and of phones, e-mails and addresses, theirs included, are in this list too.
 
 ## Undo
 none

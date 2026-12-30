@@ -31,7 +31,7 @@ Without an account and without a live invitation:
 - **Another way:** the position can have an acting employee with an account; then it works through them.
 - When the invitation expires, the person stops being offered again.
 - One shared account for several people is not a way out: everybody who knows the password sees all that the account sees, a dismissed person keeps the password, and the history does not show who did what. Each person needs their own e-mail.
-- Such a person can still be chosen in a document card field of the type employee, also without a position; only blocked and archived people are not offered. How reports show them: not verified.
+- Such a person can still be chosen in a document card field of the type employee, also without a position; only blocked and archived people are not offered. Reports are built from what was done on positions (reading, signing, tasks), so a person who does not work in Schrift has nothing to show there.
 
 ## Limits
 Free tariff: a person without an account and without a live invitation is not counted as a user.

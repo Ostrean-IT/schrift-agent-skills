@@ -24,7 +24,7 @@ The next number of the chosen journal.
 
 ## What it does not do
 - Does not register the document and does not start the mailing.
-- Does not put the number into the text of the file by itself (automatic filling of content fields: not verified here).
+- Does not change a number typed into the file as plain text. A content field "Номер документа" takes the reserved number, before registration too: open the file and press "Зберегти поля" -> `../automation/template-content-fields.md`.
 
 ## What happens by itself and to others
 - Registration, by hand or automatic, uses the reserved number.

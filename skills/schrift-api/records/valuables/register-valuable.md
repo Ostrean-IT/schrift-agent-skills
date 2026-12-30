@@ -36,7 +36,7 @@ The new valuable appears in an open inventory task of its holder.
 "Копіювати" opens the creation window with the data of an existing valuable.
 
 ## Undo
-Deletion and restore work as for other objects. Not verified: whether the number is reused after deletion.
+Deletion and restore work as for other objects. The next valuable takes the highest number in use plus one, so the number of a deleted valuable goes to the next one if it was the last; a gap in the middle stays.
 
 ## Related
 - `hand-over-or-write-off.md`

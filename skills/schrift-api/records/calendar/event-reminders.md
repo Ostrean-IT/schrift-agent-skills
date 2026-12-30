@@ -34,7 +34,7 @@ A new event starts with one reminder 15 minutes before, for its creator. Other p
 - The reminder belongs to the position that set it, not to the person's other positions.
 
 ## Limits
-not verified: how many reminders one event may have.
+The number of reminders on one event is not limited.
 
 ## Undo
 Delete the reminder; the waiting signal is then cancelled.

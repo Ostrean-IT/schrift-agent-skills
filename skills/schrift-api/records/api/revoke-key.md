@@ -28,7 +28,7 @@ none
 - Does not undo what was done with the key.
 - Does not remove the person's other keys or their rights.
 - Changing the password or ending the person's sessions does not stop a key; neither does signing out of Schrift.
-- **Does not work when:** you only remove the connector in Claude or ChatGPT: the key in Schrift can stay (not verified, from the help center). Delete the key named after the application here.
+- **Does not work when:** you only remove the connector in Claude or ChatGPT: the key stays in Schrift and has no end date of its own. Delete the key named after the application here.
 
 ## What happens by itself and to others
 - **Cannot be undone:** the key is refused with 401; its webhooks are removed together with their delivery log.

@@ -7,7 +7,7 @@
 ## Where
 - Signing panel -> "КЕП / УЕП (Сертифікат)" -> tab "Хмарний ключ"; the menu "..." switches between Ukrainian and European keys, but no European cloud provider is offered yet.
 - Ukrainian providers: Дія.Підпис, ПриватБанк SmartID, Вчасно.КЕП, АЦСК Україна.
-- API: not verified: whether the public API drives a cloud provider; look for the operation in the OpenAPI file.
+- API: the signing operations take a signature file that is already made; confirming in the app of the provider stays with the person.
 
 ## Who can
 - The same as for any signature: the performer of the row with the right to sign (`sign-document.md`).

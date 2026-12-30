@@ -34,7 +34,7 @@ none
 none
 
 ## Limits
-not verified: how far back and how many results the text search goes.
+The search has no limit by age of messages. Results come newest first and load in parts as you scroll.
 
 ## Undo
 none

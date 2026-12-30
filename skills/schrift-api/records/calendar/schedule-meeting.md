@@ -46,7 +46,7 @@ Needs the right "Об'єкти - Дії". Where "Обмін інформаціє
 
 ## Limits
 - Access to the event is the base one; from the card a participant can answer but not manage it.
-- not verified: a limit on the number of invited participants (none was found); the video meeting has its own limit -> `../communications/meeting-room.md`.
+- The number of people invited to an event is not limited; its video meeting admits only so many, and the invitation does not warn about it -> `../communications/meeting-room.md`.
 
 ## Undo
 Cancel the event from its menu; a cancellation made by mistake can be taken back only for a short time -> `answer-or-move-meeting.md`, "Undo". Cancelling sends participants no message: tell them yourself.

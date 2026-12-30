@@ -9,7 +9,7 @@
 - Then on the Schrift page "Підключити … до «Шрифту»?".
 
 ## Who can
-You connect it to your own position. not verified (from the help center): in a Team or Enterprise plan of Claude the organization owner adds the connector first, in a ChatGPT workspace an administrator or owner.
+You connect it to your own position. In a Team or Enterprise plan of Claude an owner of the organization adds the connector first (in Enterprise also a member whose role allows it); in a ChatGPT workspace an administrator or owner, in Enterprise and Edu also a member they allowed.
 
 ## Before you start
 - A position that is not ticked in the positions menu cannot be chosen ("API-ключі доступні після вибору цієї посади в меню посад"). Tick it and connect again. If the role of the position cannot change "Об'єкти - Дії", it cannot connect either; the page then only says "Не вдалося підключити застосунок. Спробуйте ще раз."
@@ -20,8 +20,8 @@ You connect it to your own position. not verified (from the help center): in a T
 Both permissions, to change and to sign, are off.
 
 ## Steps
-1. Claude (not verified, steps from the help center): Customize -> Connectors -> "+ Add" -> "Add custom connector", paste the address, "Continue", "Add", "Connect".
-2. ChatGPT, web version only (not verified, steps from the help center): chatgpt.com/plugins -> "+" -> "Add custom MCP server", paste the address, sign-in OAuth, "Create as a plugin". In a new chat type @ and choose it.
+1. Claude, own plan: Customize -> Connectors -> "+ Add" -> "Add custom connector", paste the address, "Continue", "Add", "Connect"; the free plan allows one such connector. Team or Enterprise: the owner does it in Organization settings -> Connectors -> "Add" -> "Custom" -> "Web"; then each member finds it in their own connectors and presses "Connect". These screens belong to Claude and may change.
+2. ChatGPT, web version only: chatgpt.com/plugins -> "+" -> "Add custom MCP server", give a name, paste the address, sign-in OAuth, "Create as a plugin", then install it. In a new chat type @ and choose it. OpenAI names the plans Business, Enterprise and Edu for this; on another plan look whether the button is there. These screens belong to ChatGPT and may change.
 3. On the Schrift page give the company address, sign in, choose the position.
 4. To let it write, tick "Дозволити створювати й змінювати документи, створювати задачі й надсилати повідомлення від імені цієї посади"; to let it sign, also "Дозволити підписувати від мого імені". Press "Дозволити".
 5. Check in a new chat: ask what you have to do this week.
@@ -44,7 +44,7 @@ Both permissions, to change and to sign, are off.
 - An encrypted company cannot use it (`own-ai-assistant.md`).
 
 ## Undo
-Delete the key named after the application (`revoke-key.md`), then remove the connector there. Removing only the connector can leave the key, and signing out of Schrift does not disconnect it. To change the position or the permissions, delete the key and connect again.
+Delete the key named after the application (`revoke-key.md`), then remove the connector there. Removing only the connector leaves the key, and signing out of Schrift does not disconnect it. To change the position or the permissions, delete the key and connect again.
 
 ## Related
 - `own-ai-assistant.md`

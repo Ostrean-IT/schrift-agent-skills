@@ -36,7 +36,7 @@ Not hidden.
 - **Opens access:** whatever you open stays with them once downloaded or signed.
 
 ## Limits
-`not verified`: what exactly a partner still sees of documents exchanged before hiding was switched on.
+Hiding works on earlier documents too for a guest: they see only the legal names. A partner who works in Schrift may still see the former names in documents they received before hiding was switched on.
 
 ## Undo
 Switch hiding off; the data is sent again.

@@ -23,7 +23,7 @@ none
 3. After saving wait for "Файл збережено на Google Диску."; "Не вдалося зберегти файл на Google Диску." means there is no copy.
 
 ## What it does not do
-- Does not keep the two copies in step: a later change in Schrift or on Drive does not reach the other. An automatic backup to Drive: not verified.
+- Does not keep the two copies in step: a later change in Schrift or on Drive does not reach the other. There is no automatic backup to Drive; a copy of all documents -> `../company/download-company-archive.md`.
 - Saves the original file, without signature stamps; a PDF with stamps -> `view-download-print.md`, then upload it to Drive by hand.
 - **Does not work when:** the company has encryption: the saved copy may stay encrypted and not open. Download the file and upload it to Drive by hand.
 
@@ -32,7 +32,7 @@ none
 - The copy saved to Drive lives under the sharing settings of the Google account: who has access to the document in Schrift does not limit it there.
 
 ## Limits
-not verified: size limits for files taken from Drive.
+A file taken from Drive has the same size limit as one from the computer -> `add-or-create-file.md`.
 
 ## Undo
 Delete the copy where it was saved. Schrift has no button to disconnect Drive: take the permission back in the settings of the Google account.

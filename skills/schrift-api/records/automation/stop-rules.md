@@ -32,7 +32,7 @@ The checkbox is ticked (rules work).
 
 ## What happens by itself and to others
 - Everyone sees a banner about the company stop. The system can stop it itself when rules keep repeating a change, for example one action changing the same document ten times within five minutes. People's own changes and appointment rules do not count.
-- After such a stop "Журнал правила" of the guilty rule shows the reason; a loop left in place stops automation again soon after the start. A typical cause (not verified, from the help center): two actions give one position both a signature and an approval.
+- After such a stop "Журнал правила" of the guilty rule shows the reason; a loop left in place stops automation again soon after the start. Look for actions that keep changing the same thing back and forth.
 - A document stop is recorded in its history and the owner is told; rows made by rules can then be edited and deleted by hand, and a block can be lifted by a position with "Особливі права в документах".
 - While the company is stopped, a document changed meanwhile (just signed, for example) cannot be registered by hand either: its rules have to run first.
 - After the start, queued work is processed. A document waiting with "Автоматично" is registered then: with the date already set in it if that is not before the last signature or in the future, otherwise with the day of processing, not the day of signing. Where "Дозволити встановлення будь-якої дати та номера реєстрації документа" is on, it gets the date of the last signature, unless its number is reserved. Restarting a document runs its rules at once: rows you deleted and values you changed can return. Missed appointment rules of that document are caught up.

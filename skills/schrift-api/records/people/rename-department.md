@@ -30,7 +30,7 @@ The current name and code.
 ## What happens by itself and to others
 - The new code is carried into the codes of all child departments.
 - The change is written to the tab "Історія змін" of the department.
-- Captions of who sent or did something keep the department name of that moment; new actions show the new name. Files already generated from templates: not verified.
+- Captions of who sent or did something keep the department name of that moment; new actions show the new name. Files already saved are not changed by a rename: correct the name in them by hand where it matters.
 
 ## Limits
 Names and codes may repeat: Schrift does not compare them with other departments.

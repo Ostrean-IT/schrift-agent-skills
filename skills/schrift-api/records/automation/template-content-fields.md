@@ -40,7 +40,7 @@ Ready fields: "Номер документа", "Назва документа", 
 - The signing window does not let a signer sign until the fields they may change are filled in; an unticked checkbox does not hold it back.
 - What people type into their own fields stays in the file: it is not written to the document's card, so filters and rules do not see it.
 - Closing without saving asks "Закрити без збереження?".
-- A changed template file reaches only documents created later. not verified: according to the help center, changing or deleting a field offered to all templates does not touch files where it already stands.
+- A changed template file reaches only documents created later. Changing or deleting a field offered to all templates does not touch files where it already stands: there it stays as it was and is still filled; nothing warns that it is in use.
 
 ## Limits
 Saving fields changes the file: after signatures -> `../signing/signatures-after-change.md`.

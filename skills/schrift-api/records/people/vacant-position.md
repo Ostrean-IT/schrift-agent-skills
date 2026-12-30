@@ -32,7 +32,7 @@ none
 - As soon as a person is assigned, the position acts again with the roles of that assignment.
 
 ## Limits
-not verified
+A vacant position takes no place in the tariff: employees are counted, not positions. The number of vacant positions is not limited.
 
 ## Undo
 Assign a person.

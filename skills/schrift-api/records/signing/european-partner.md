@@ -25,7 +25,7 @@
 3. After signing, check both signatures (`prove-signature.md`), and if needed on the European Commission validator or czo.gov.ua.
 
 ## What it does not do
-- not verified: which providers' keys are recognised in a given EU country. According to the help center, Ukraine and the EU meanwhile treat each other's qualified signature as an advanced one: ask a lawyer before relying on it.
+- Schrift does not tell whether the provider of a key is recognised in a given EU country: check it on the European Commission validator (step 3). According to the help center, Ukraine and the EU meanwhile treat each other's qualified signature as an advanced one: ask a lawyer before relying on it.
 
 ## What happens by itself and to others
 - A key that cannot satisfy the required format is refused.

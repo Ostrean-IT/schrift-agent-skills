@@ -5,7 +5,7 @@
 **Not this:** signing inside a company -> `sign-document.md`; sending a company document to a partner -> `outside-signer.md`; one link for everybody -> `public-signing.md`.
 
 ## Where
-The site public.ostrean.com. API: not verified; look for the operation in the OpenAPI file.
+The site public.ostrean.com. An API key belongs to a company, and this site works without one: a program works with documents of a company instead (`../api/create-objects.md`).
 
 ## Who can
 Anybody. Signing your own file needs no login. An e-mail is confirmed (a code or Google) at the first "Надіслати", a move to a company or a deletion. The window first checks that you are a person: until that passes, no letter with a code is sent.

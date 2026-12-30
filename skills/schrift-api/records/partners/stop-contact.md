@@ -37,7 +37,7 @@ Close a public link "for everyone" separately: nothing below closes it.
 - Deactivating closes the guest accesses of the company and its persons; for a Schrift partner it also stops new messages and sending from the whole company.
 
 ## Limits
-`not verified`: what happens to unsigned rows already sent to a blocked or deactivated partner; recall them yourself.
+Unsigned rows already sent stay in the route and wait: neither a block nor deactivation cancels them. Recall them yourself (`../signing/recall-from-signing.md`). A guest whose contact is deactivated cannot open the link to sign; a block leaves the link open.
 
 "Одержувач не має такого доступу" on closing a partner's access: it is already closed. Refresh the document.
 

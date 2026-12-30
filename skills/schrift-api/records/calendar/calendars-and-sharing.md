@@ -39,7 +39,7 @@ Which calendars are ticked is remembered in the browser, not for your account.
 - The availability schedule shows busy time of others without opening their events.
 
 ## Limits
-not verified: how many calendars one person may have.
+The number of calendars of one person is not limited.
 
 ## Undo
 Open the calendar's details (the icon beside its name) and close the person's access there. Meetings where they are a participant stay with them, and as your acting person or referent they still work with your calendar.

@@ -31,7 +31,7 @@ The new document gets the letter's title as subject, the letter text as body, an
 The new document is linked to the letter, and whoever opens the document sees the link.
 
 ## Limits
-not verified: whether there are limits on the files carried over
+The attachments of the letter come into the document without a limit of their own on number or size. Pictures placed inside the text of the letter are not carried over as files.
 
 ## Undo
 The created document is removed like any document (see `../documents/delete-document.md`); the letter is not affected.

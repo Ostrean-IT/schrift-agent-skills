@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.6 - 2026-12-30
+
+- The places still marked "not verified" are filled in from the code: calendar, signing, letters, valuables, counterparties, people, files, search, automation and the API.
+- Connecting Claude and ChatGPT: the steps follow the current pages of both; who adds the connector in a Team, Enterprise or ChatGPT workspace, and which ChatGPT plans OpenAI names.
+- Removing the connector in Claude or ChatGPT leaves the key in Schrift: delete it there.
+- Unsigned rows sent to a blocked or deactivated partner stay and wait: recall them.
+- The number of a deleted valuable goes to the next one if it was the last.
+- Dropped: a signature and an approval for one position as a typical cause of rules stopping by themselves.
+
 ## 2.1.5 - 2026-12-30
 
 - Fields in a template's file: a field without a value shows its own name in the document, unless "Не показувати назву, якщо значення немає" is ticked; a new ready field "Власник документа: email авторизації".

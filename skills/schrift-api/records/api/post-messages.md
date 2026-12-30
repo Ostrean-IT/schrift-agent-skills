@@ -32,7 +32,7 @@ none
 - The message is shown as made by the position of the key, with the key's name in history.
 
 ## Limits
-- More than 1500 visible characters or 20 lines is refused with 422; not checked for encrypted text.
+- More than 1500 visible characters or 20 lines is refused with 422; in an encrypted company this is not checked.
 - Put the full text into a file in the same request and keep the beginning as the message.
 - Company limits apply.
 
