@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.5 - 2026-12-30
+
+- Fields in a template's file: a field without a value shows its own name in the document, unless "Не показувати назву, якщо значення немає" is ticked; a new ready field "Власник документа: email авторизації".
+- An ERP or another program can take a file with signature stamps as one ready PDF: now said in plain words.
+- The order of chats: pinned ones are dragged into the order you need, on the phone too; the rest go by the latest events.
+- The phone app does not create documents, only tasks, chats and meetings.
+- What the refusal `Exceptions.CurrentEmployerOwnerCanDoItOnly` means.
+
 ## 2.1.3 - 2026-12-30
 
 - What a new company finds in its directories: document, e-mail, valuables and contact types and storage places.

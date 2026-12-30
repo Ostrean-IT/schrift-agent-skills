@@ -1,7 +1,7 @@
 # Signature stamps and the QR code on the PDF
 
-**Asks like:** де буде штамп підпису, штамп закрыл текст, чому немає QR-коду на документі, отримати PDF зі штампами через API, як прибрати штампи, пересунути печатку на іншу сторінку
-**In short:** Stamps are a drawing over the PDF: moving or hiding them does not change the signature. By default the QR code appears only while the file has no more than one signature.
+**Asks like:** де буде штамп підпису, штамп закрыл текст, чому немає QR-коду на документі, отримати PDF зі штампами через API, передавати в ERP файл уже з підписами, як прибрати штампи, пересунути печатку на іншу сторінку
+**In short:** Stamps are a drawing over the PDF: moving or hiding them does not change the signature. Another program (an ERP, a CRM) can take a file to sign as one ready PDF with the stamps on it, through the Schrift API. By default the QR code appears only while the file has no more than one signature.
 **Not this:** download with or without stamps -> `view-download-print.md`; force of signatures -> `../signing/legal-force-of-signatures.md`.
 
 ## Where

@@ -1,6 +1,6 @@
 # Chats and "Нотатки для себе"
 
-**Asks like:** створити чат, написати колезі особисто, видалити чат, переименовать групповой чат, чому новое повідомлення потрапило у старий чат, замітки для себе
+**Asks like:** створити чат, написати колезі особисто, видалити чат, переименовать групповой чат, чому новое повідомлення потрапило у старий чат, замітки для себе, перенести потрібний чат на перше місце, змінити порядок чатів
 **In short:** A chat is a conversation with fixed participants outside a document. The most costly slip: if you give no topic, the web app reuses a chat that already has exactly the same people, so the message lands in the old one (for a group that may be a chat with its own topic).
 **Not this:** discussing a document -> `write-message.md`; company announcements -> `company-news.md`; calls -> `calls.md`.
 
@@ -35,7 +35,7 @@ An empty topic makes the participants' names the title.
 - **Sends a message:** participants are notified of messages, outside contacts included.
 - **Opens access:** someone added later gets access to what the group sees.
 - **Opens access:** a contact without a Schrift account gets guest access to the chat and, if an e-mail address is on the card, a letter with a link.
-- "Нотатки для себе" can be pinned like other chats.
+- The list goes by the latest events. To keep chats on top in your own order, pin them and drag the pinned ones -> `clear-unread.md`; "Нотатки для себе" can be pinned too.
 
 ## Limits
 Deleting a chat is in its card menu (...), offered to its owner only while nobody else has written or acted in it, the chat is not shared with another company, and, once others have access, within the company term for changes (no term for a position with the change right "Загальні налаштування" (by default only the owner)). Deleting removes it for all participants.

@@ -1,6 +1,6 @@
 # Work from the phone
 
-**Asks like:** є мобільний додаток Шрифт?, як поставити на телефон, работать с телефона, як підписати з телефону, не приходять сповіщення на телефон, що можна робити в мобільному застосунку
+**Asks like:** є мобільний додаток Шрифт?, як поставити на телефон, работать с телефона, як підписати з телефону, не приходять сповіщення на телефон, що можна робити в мобільному застосунку, створити документ з телефону
 **In short:** Schrift has a mobile application, "SCHRIFT DMS", for daily work: messages, tasks and signing. Push notifications come only to a phone where the app is installed and you are signed in.
 **Not this:** signing on the phone -> `../signing/sign-from-phone.md`; no push or too many -> `../communications/push-and-live-signals.md`; a lost phone -> `lost-phone-or-stranger-in-account.md`.
 
@@ -24,6 +24,7 @@ none
 
 ## What it does not do
 - It has no "Адміністрування": set up the company, templates, roles and journals on a computer.
+- It does not create documents: only tasks, chats and meetings. Create a document in the browser, then work with it on the phone.
 - It has no separate tab for documents: open a document from communications, a task or the search.
 - A status "Не турбувати" does not silence the phone.
 

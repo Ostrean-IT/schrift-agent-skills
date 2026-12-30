@@ -1,6 +1,6 @@
 # Read, remove, postpone and pin in the feed
 
-**Asks like:** прочитати все одразу, прибрати прочитані з вхідних, як відкласти повідомлення, закрепить чат наверху, чому всі повідомлення стали прочитаними
+**Asks like:** прочитати все одразу, прибрати прочитані з вхідних, як відкласти повідомлення, закрепить чат наверху, змінити порядок закріплених чатів, чому всі повідомлення стали прочитаними
 **In short:** Bulk and per-row actions clear the feed. The most costly slip: "Прочитати все" and removing rows mark things read for the senders, with no undo.
 **Not this:** choosing the lists you see -> `incoming-feed.md`; deleting a message -> `change-or-delete-message.md`; a favourite star is a personal selection, not a pin.
 
@@ -23,7 +23,7 @@ none
 3. "Прибрати з вхідних" on a row: the object leaves "Вхідні" and its unread events become read.
 4. "Прибрати все" in "Розібрати": asks to confirm, removes everything matching except postponed ones and marks what it removes as read.
 5. "Відкласти" (flag) on an event, "Готово" to finish. "Відкладені" lists them; in "Розбираю події" they stay in "Розібрати".
-6. "Закріпити" keeps an object above "Усі"; "Відкріпити" removes it. Drag pinned objects to change their order.
+6. "Закріпити" keeps an object above "Усі"; "Відкріпити" removes it. Drag pinned objects to change their order (on the phone press and hold, then drag); the others go by their latest events and cannot be arranged by hand.
 
 ## What it does not do
 - Nothing is deleted; removed objects stay in "Усі".

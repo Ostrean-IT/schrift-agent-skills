@@ -45,6 +45,7 @@ To take away signing: leave "Користувач, усі права крім п
 
 ## Limits
 At least one basic role stays on an assignment: "Роль "{роль}" не може бути вимкнена, тому що дає дозвіл для "{співробітник}" виконувати основні дії".
+A refusal `Exceptions.CurrentEmployerOwnerCanDoItOnly` when a program or a person takes "Власник" off somebody, or ends such an assignment, is the protection of an owner: what to do is in `owner-role.md`.
 
 ## Undo
 Tick the role again.
