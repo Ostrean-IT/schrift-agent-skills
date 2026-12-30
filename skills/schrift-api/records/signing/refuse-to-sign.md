@@ -5,7 +5,7 @@
 **Not this:** you already signed -> `cancel-own-signature.md`; the sender takes it back, or somebody else signs instead of you -> `recall-from-signing.md`; reject the whole document -> `../documents/reject-document.md`.
 
 ## Where
-Web app: your row in "Процес підписання", button "Відмовити". not verified: whether the mobile app offers the refusal. API: RejectTaskSigning, RejectTaskVisaing, RejectTaskAgreement, RejectTaskApproval.
+Web app: your row in "Процес підписання", button "Відмовити". Mobile app: "Відмовити" on the document or while viewing its files. API: RejectTaskSigning, RejectTaskVisaing, RejectTaskAgreement, RejectTaskApproval.
 
 ## Who can
 The signer of a sent row. No button when you are the document owner and the row is your own, whoever sent it (a document received from another company or through exchange is an exception): recall the row instead (before deleting it read `recall-from-signing.md`).

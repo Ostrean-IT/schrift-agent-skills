@@ -24,9 +24,11 @@ none
 1. Ukrainian token: plug it in, choose "Тип носія", press "Зчитати носій", choose "Підключений носій" (its "Серійний №" helps to tell two apart), enter the PIN, press "Зчитати ключ".
 2. European key: on the first connection compare the code with the one in the Fortify window and press Approve there; insert the token, enter the PIN and choose the certificate.
 3. Sign.
+4. Next document: enter the PIN again, even if the token stays plugged in. To enter it once for several documents, tick them in the list and sign together -> `sign-many.md`.
 
 ## What it does not do
 - **Does not work when:** the token is found but the type is wrong ("Носій не підключено, або вказано неправильний тип носія"), or the program was installed without restarting the browser.
+- A token is not read in the mobile app -> `sign-from-phone.md`.
 - For a European key only certificates for a signature or a seal are listed; one meant for signing in to sites is not.
 - **Another way:** with no token at hand or no right to install programs, a personal signature can be made with a cloud key -> `cloud-key.md`, or elsewhere and loaded as a file -> `import-signature.md`. If the row says "Тільки КЕП", a key file does not pass.
 
@@ -34,6 +36,8 @@ none
 The private key and PIN are not sent to Schrift: it gets the signature and the certificate. The result on the row is the same as with any certificate key.
 
 ## Limits
+- After a page refresh, or if the token was unplugged, read the key again.
+
 What to do by message:
 - "Апаратні носії ключа не знайдено. Підключіть та виберіть відповідний тип носія." - plug in, choose the type, read again.
 - "Помилка апаратного носія. Реконнектніть (перепідключіть) токен та спробуйте знову." - unplug and plug in again.

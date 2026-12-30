@@ -35,7 +35,7 @@
 - The row's format choices ("КЕП чи УЕП" by default, "Тільки КЕП") can be changed only before a valid signature exists on the row.
 
 ## Undo
-- Switch the setting off; rows that require a key by themselves keep requiring it, and so may rows added or saved while the switch was on: check the row. Redrawn facsimiles: not verified that the old picture returns.
+- Switch the setting off; rows that require a key by themselves keep requiring it, and so may rows added or saved while the switch was on: check the row. A redrawn facsimile stays in the company font: each person makes their former picture again -> `own-facsimile.md`.
 
 ## Related
 - usually next: `cloud-key.md` - give people keys

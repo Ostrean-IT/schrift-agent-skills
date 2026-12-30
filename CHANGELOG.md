@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1 - 2026-12-30
+
+- Signing on the phone is described from the app itself: a simple signature, a key file and four cloud keys work; a token, a "Тільки КЕП" row and signing several documents in one pass need a computer; the refusal is in the app too.
+- A token asks for the PIN for every document signed separately; several documents ticked in the list are signed with one entry.
+- Switching off the one-font setting does not bring former facsimiles back.
+
 ## 2.1.0 - 2026-12-30
 
 - The assistant changes the company setup itself again: rules, templates and their routes, journals, roles, people and positions, company settings and data loading. It shows a preview with the numbers and the way back, writes only after your "yes" and reads the object back. In 2.0.0 it only gave the steps.
