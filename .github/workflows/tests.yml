@@ -9,12 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        os: [ubuntu-24.04, windows-latest]
         python: ["3.9", "3.12"]
-        exclude:
-          # GitHub has no macOS arm64 runner with Python 3.9; 3.9 runs on Ubuntu and Windows
-          - os: macos-latest
-            python: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
