@@ -38,7 +38,7 @@ The same address and language as last time.
 - Both actions are written to the change history.
 
 ## Limits
-7 days from the last sending. A limit on the number of repeated sendings: not verified.
+7 days from the last sending. The number of repeated sendings is not limited.
 
 ## Undo
 A cancelled invitation is not restored: send a new one, the link will be new. An expired one: "Надіслати повторно" makes the same link valid again. To cancel an expired one, use `RevokeEmployeeInvitation` or replace the e-mail.

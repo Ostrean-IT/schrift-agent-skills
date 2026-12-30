@@ -30,10 +30,10 @@ The current name and code.
 ## What happens by itself and to others
 - The new code is carried into the codes of all child departments.
 - The change is written to the tab "Історія змін" of the department.
-- Whether already registered documents and printed forms show the old or the new name: not verified.
+- Captions of who sent or did something keep the department name of that moment; new actions show the new name. Files already generated from templates: not verified.
 
 ## Limits
-not verified
+Names and codes may repeat: Schrift does not compare them with other departments.
 
 ## Undo
 Type the old value again; the codes below are recalculated again.

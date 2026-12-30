@@ -38,7 +38,9 @@ Move:
 - Where the international name is filled in, a colleague sees it instead of the main one by country and interface language: with the Ukrainian or Russian interface - for every country except Ukraine, with any other language - for every country except Great Britain and the USA. No country set: the main name.
 
 ## Limits
-not verified
+- An emptied name is not saved: the former one stays.
+- Names may repeat: another position may have the same name.
+- Each change is written to "Історія змін" of the position.
 
 ## Undo
 Rename or move back; journals and rules changed by hand are returned by hand.

@@ -36,7 +36,7 @@ The administrators-only option is inactive while the all-employees one is ticked
 - КЕП identification is valid for one sign-in: every browser and app asks separately, and asks again after signing out. In a browser where the person stays signed in it is not asked again until the "Ліміт" runs out, if one is set. File, cloud and hardware keys fit. Enabling it or setting or shortening the limit applies to people already signed in: whoever has no fresh enough identification in this sign-in is asked for it again. A change of the limit is saved without further questions.
 
 ## Limits
-A list of employees without two-factor: `not verified`.
+The employee list does not show who has two-factor on. Turning it on and off is recorded in the company's action journal (API `ListAuditJournal`; a paid tariff and the right "Історія змін у розділі Адміністрування"), so before switching the requirement on ask the employees.
 
 ## Undo
 Untick the checkbox and confirm: sign-in works without the requirement again.

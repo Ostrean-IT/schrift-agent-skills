@@ -22,8 +22,8 @@ none
 2. What support cannot do: delete the company, create, restore or download backups, download the document archive or files as ZIP, switch encryption ("Недоступно для техпідтримки").
 3. Who inside can read: access to documents is given by participation, roles and journals.
 4. Sign-in protection: two-factor, КЕП identification, SSO.
-5. not verified: the help center says the data is on servers in Germany, encrypted with AES-256, copied to several separate servers, sent over TLS 1.2 or higher, and that the service complies with GDPR; for a written confirmation ask Schrift support (`ask-support.md`).
-6. not verified: the help center links ISO/IEC 27001:2022 certificates, check the date on the file or ask support: https://g.ostrean.com/?c=GdllQXmBFkuNgH-xmvNBnw&tab=files&
+5. According to the help center the data is on servers in Germany, encrypted with AES-256, copied to several separate servers, sent over TLS 1.2 or higher, and that the service complies with GDPR; for a written confirmation ask Schrift support (`ask-support.md`).
+6. The help center links ISO/IEC 27001:2022 certificates; check the date on the file or ask support: https://g.ostrean.com/?c=GdllQXmBFkuNgH-xmvNBnw&tab=files&
 7. Who did what: on a paid tariff the owner and administrators see "Історія підключень" (people, devices, places) and "Історія змін" in the "Адміністрування" menu ("Історія змін" is also a tab of the company account). Wrong passwords and codes, sign-in blocks, two-factor and password changes of employees are in the company's action journal, read through the API (paid tariff, right to see "Історія змін у розділі Адміністрування").
 
 ## What it does not do

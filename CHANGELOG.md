@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.2 - 2026-12-30
+
+- The phone and desktop apps are described from the app itself: the tabs at the bottom, the menu behind the company logo, what needs a computer, when an update is offered and what happens below the lowest supported version.
+- Corrected: "Ще компанії" and "Ще посади" on the phone are the buttons that show the rest of a list longer than three, not sections of the menu.
+- An organization created by hand is refused, too, when its code repeats an active organization or counterparty of the same country.
+- Several positions ticked together: lists open by the rights of all of them, an action inside a document needs the right of the position it goes from. At the first entry all current positions are ticked.
+- Switching off free communication or free tasks takes back nothing already sent; the rules are checked when something new is sent.
+- Also filled in: what a department rename leaves unchanged, limits on renaming positions and employees, choosing an employee without an account in a card field, repeated invitations, reopening a closed personal chat.
+
 ## 2.1.1 - 2026-12-30
 
 - Signing on the phone is described from the app itself: a simple signature, a key file and four cloud keys work; a token, a "Тільки КЕП" row and signing several documents in one pass need a computer; the refusal is in the app too.

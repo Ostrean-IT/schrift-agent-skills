@@ -26,7 +26,7 @@ The feedback window has no choice of the kind of message.
 
 ## What it does not do
 - Sending a message does not by itself give support access to your documents: how support enters a company is in `security-for-auditor.md`.
-- A response time is not promised: `not verified`.
+- The product shows no promised response time.
 
 ## What happens by itself and to others
 **Sends a message:** the text and attached files go to the Schrift support team.

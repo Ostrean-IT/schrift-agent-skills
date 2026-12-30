@@ -5,7 +5,7 @@
 **Not this:** a position with nobody on it -> `vacant-position.md`; a blocked person -> `block-employee.md`.
 
 ## Where
-"Адміністрування" -> "Довідники" -> "Співробітники": the filter "Призначені, не працюють" shows people who have a position but do not work yet, "Без призначень" - people without a position. API: `ListEmployees`; the same filter there: not verified.
+"Адміністрування" -> "Довідники" -> "Співробітники": the filter "Призначені, не працюють" shows people who have a position but do not work yet, "Без призначень" - people without a position. API: `ListEmployees` filters by id, external key and code; to get the same lists, compare the employees without `UserId` with `ListAssignments`.
 
 ## Who can
 Seeing the directory needs the read right "Організаційна структура та Співробітники".
@@ -31,7 +31,7 @@ Without an account and without a live invitation:
 - **Another way:** the position can have an acting employee with an account; then it works through them.
 - When the invitation expires, the person stops being offered again.
 - One shared account for several people is not a way out: everybody who knows the password sees all that the account sees, a dismissed person keeps the password, and the history does not show who did what. Each person needs their own e-mail.
-- Use of such a person in card fields and reports: not verified.
+- Such a person can still be chosen in a document card field of the type employee, also without a position; only blocked and archived people are not offered. How reports show them: not verified.
 
 ## Limits
 Free tariff: a person without an account and without a live invitation is not counted as a user.

@@ -21,7 +21,7 @@ The positions chosen before are ticked again. Each position shows its type, the 
 2. Tick the needed positions.
 3. Press "Застосувати". It is inactive while nothing is ticked or nothing changed.
 4. For another company choose it in the company menu; it opens in a new tab.
-5. On the phone, not verified (the app's code is not here): tap the company logo at the top left - the menu lists companies ("Ще компанії") and positions ("Ще посади").
+5. On the phone: tap the company logo at the top left. The menu lists your companies and positions; when there are more than three, "Ще компанії" and "Ще посади" show the rest. Tick the positions and close the menu: the choice is applied then.
 
 ## What it does not do
 - Unticking does not end the assignment and takes nothing away for good.

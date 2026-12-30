@@ -34,7 +34,7 @@ Both switches are on by default: everybody may write to everybody and give every
 - **Does not work when:** a message goes to a working group with members the sender may not write to: they are silently left out, there is no refusal.
 
 ## Limits
-Whether switching off changes anything already sent or already opened: `not verified`. For counterparties a separate company setting "Автоматично призначати роль «Зовнішні комунікації» новим посадам" exists.
+Switching off takes back nothing: messages and tasks already sent and access already given stay. The rules are checked when something new is sent, a scheduled message at the moment of sending. In an existing conversation a reply to the participants of that message still goes; a new message to a position without a rule is refused. For counterparties a separate company setting "Автоматично призначати роль «Зовнішні комунікації» новим посадам" exists.
 
 ## Undo
 Tick the switches again, both of them: ticking only "Обмін інформацією без обмежень" does not return "Вільна постановка задач" (ticking free tasks returns both). Or add the rule back on the position.

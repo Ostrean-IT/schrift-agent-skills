@@ -37,7 +37,7 @@ The country is taken from the company. "Юридична структура" is 
 - **Opens access:** an organization created with "Юридична структура" takes part in inter-company exchange at once and partner companies see it. An ordinary one does not: the exchange is switched on for it separately. For a linked position the switch of the official organization decides, not of the working one.
 
 ## Limits
-The organization code must not repeat the code of another active organization of the same country when organizations are loaded from a file; for manual creation this is `not verified`.
+The code must not repeat the code of another active organization or counterparty (company) of the same country, whether the organization is created by hand or loaded from a file: "Контрагент або організація з таким ідентифікаційним кодом у цій країні вже є серед активних, тому зберегти неможливо". A record without a country is compared with every country; archived records and private persons are not compared. The same check runs when the code or country is changed and when the organization is activated again.
 
 ## Undo
 - The checkbox "Юридична структура" cannot be changed after creation. Ticked by mistake: create the organization again without it and archive the wrong one.

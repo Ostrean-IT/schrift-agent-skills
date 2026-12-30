@@ -15,7 +15,7 @@ Anyone whose acting or referent assignment has started. What they may do is set 
 The start date has come. The employee has entered the company (invitation accepted).
 
 ## Already filled in
-The menu keeps the earlier selection of the employee, so a newly added position is not ticked until the employee ticks it. The very first entry with no earlier selection: not verified.
+The menu keeps the earlier selection of the employee, so a newly added position is not ticked until the employee ticks it. At the very first entry, or when none of the earlier ticked positions is available any more, all current positions are ticked, acting and referent ones too.
 
 ## Steps
 1. Open the positions menu and tick the position; several can be ticked together.

@@ -36,7 +36,7 @@ The current data.
 - After a new surname only new actions show it: events and signatures made before keep the name of that moment. A qualified signature (КЕП) takes the surname from its certificate, so a new certificate is needed, according to the help center.
 
 ## Limits
-not verified
+Surname, first name, international name and e-mail take up to 100 characters each on the screen.
 
 ## Undo
 Type the former value again; "Історія змін" shows it.

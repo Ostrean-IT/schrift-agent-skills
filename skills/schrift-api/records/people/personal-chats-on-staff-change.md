@@ -38,7 +38,7 @@ A chat of two active positions has no place for a third: "Особистий ч�
 "Особистий чат: не вдалося визначити його початковий склад": Schrift does not know how many participants this chat had, so it is skipped, and repeating gives the same. The chat is not lost: its participants keep it and can pass on what is needed in a new chat with the new holder.
 
 ## Undo
-Turning the setting off opens nothing. A closed chat can be opened to another position; returning it to the same position: not verified.
+Turning the setting off opens nothing. A closed chat can be opened to another position; it cannot be opened back to the same position this way, because the source position cannot be chosen as the target.
 
 ## Related
 - `hand-over-position-work.md`, `employee-leaves.md`

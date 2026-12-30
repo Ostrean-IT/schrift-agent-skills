@@ -26,7 +26,7 @@ Each window has its own defaults: see the records of the steps.
 
 ## What it does not do
 - The first job does not change: each position keeps its own documents, roles and level.
-- With both ticked, rights are counted for the whole selection; whether a role of one then acts on documents of the other: not verified.
+- With both ticked, lists and sections open by the rights of all ticked positions together. An action inside a document goes from one position and needs the right of that position: a role of the other one does not help.
 
 ## What happens by itself and to others
 - Colleagues see two addressees and choose the position they write to.
@@ -34,7 +34,7 @@ Each window has its own defaults: see the records of the steps.
 - An API key belongs to one assignment.
 
 ## Limits
-No two overlapping assignments on the same position. A limit of positions per person: not verified.
+No two overlapping assignments on the same position. The number of positions per person is not limited; the tariff counts people, not positions.
 
 ## Undo
 End the second assignment; its work stays on that position.
